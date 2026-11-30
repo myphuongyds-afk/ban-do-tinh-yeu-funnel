@@ -124,6 +124,18 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
   .help-box { margin-top: 14px; padding: 14px 16px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--border); font-size: 13.5px; line-height: 1.6; color: var(--text); text-align: left; }
   .help-box[hidden] { display: none; }
   .help-box a { color: var(--accent-deep); font-weight: 700; text-decoration: underline; }
+  .stepper { list-style: none; display: flex; align-items: flex-start; justify-content: space-between; max-width: 640px; margin: 0 auto 26px; padding: 0; position: relative; }
+  .stepper li { flex: 1; text-align: center; position: relative; font-size: 12.5px; color: var(--text-muted); }
+  .stepper li::before { content: ""; position: absolute; top: 11px; left: -50%; width: 100%; height: 2px; background: var(--border); z-index: 0; }
+  .stepper li:first-child::before { display: none; }
+  .stepper .dot { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border); color: #fff; font-size: 13px; font-weight: 700; }
+  .stepper .lbl { display: block; margin-top: 6px; line-height: 1.3; }
+  .stepper li.active { color: var(--accent-deep); font-weight: 700; }
+  .stepper li.active .dot { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .stepper li.active .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .stepper li.done { color: var(--text); }
+  .stepper li.done .dot { background: var(--accent); border-color: var(--accent); }
+  .stepper li.done::before, .stepper li.active::before { background: var(--accent); }
 </style>
 </head>
 <body>
@@ -131,6 +143,13 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
 <div class="topbar"><div class="topbar-inner">Bản Đồ Tình Yêu</div></div>
 
 <div class="page">
+  <ol class="stepper" id="stepper" aria-label="Các bước đăng ký">
+    <li class="done"><span class="dot">✓</span><span class="lbl">Chọn vé</span></li>
+    <li class="active" id="stInfo"><span class="dot"></span><span class="lbl">Thông tin</span></li>
+    <li id="stPay"><span class="dot"></span><span class="lbl">Thanh toán</span></li>
+    <li id="stDone"><span class="dot"></span><span class="lbl">Hoàn tất</span></li>
+  </ol>
+
   <div class="layout">
 
     <!-- SIDEBAR -->
@@ -443,6 +462,36 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
       if (box.classList.contains('paid')) { help.hidden = true; return; }
       if (Date.now() - shownAt >= 120000) help.hidden = false;
     }, 5000);
+  })();
+</script>
+<script>
+  // Thanh các bước: chỉ đổi giao diện theo trạng thái trang, không đụng vào phần tạo đơn / thanh toán.
+  (function () {
+    var info = document.getElementById('stInfo');
+    var pay = document.getElementById('stPay');
+    var fin = document.getElementById('stDone');
+    var step2 = document.getElementById('step2Vip');
+    var box = document.getElementById('statusBox');
+    if (!info || !pay || !fin || !step2) return;
+    function setState(el, state) {
+      el.classList.remove('done', 'active');
+      var dot = el.querySelector('.dot');
+      if (state) el.classList.add(state);
+      dot.textContent = state === 'done' ? '✓' : '';
+    }
+    function update() {
+      var onPay = !step2.classList.contains('hidden');
+      var paid = box && box.classList.contains('paid');
+      setState(info, onPay ? 'done' : 'active');
+      setState(pay, paid ? 'done' : (onPay ? 'active' : ''));
+      setState(fin, paid ? 'active' : '');
+    }
+    update();
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(update);
+      mo.observe(step2, { attributes: true, attributeFilter: ['class'] });
+      if (box) mo.observe(box, { attributes: true, attributeFilter: ['class'] });
+    }
   })();
 </script>
 </body>
