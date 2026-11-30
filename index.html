@@ -62,7 +62,7 @@ html { scroll-behavior: smooth; }
 body {
   font-family: var(--font-b); font-weight: 300; font-variant-numeric: lining-nums; background: var(--bg); color: var(--text);
   line-height: 1.7; -webkit-font-smoothing: antialiased;
-  padding-top: 56px; overflow-x: hidden;
+  padding-top: 94px; overflow-x: hidden;
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -203,6 +203,25 @@ p { color: var(--text-muted); }
 }
 .top-bar-text { display: none; font-size: 1rem; color: #FFFFFF; font-weight: 700; }
 @media (min-width: 700px) { .top-bar-text { display: block; } }
+/* Đồng hồ đếm ngược đến buổi workshop (hàng mảnh ngay dưới thanh trên cùng) */
+.top-bar { padding-bottom: 0; }
+.top-bar .container { padding-bottom: 12px; }
+.countdown { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 7px 12px; background: var(--text); color: #FBF1EE; }
+.countdown .cd-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #F0B9C4; margin-right: 4px; }
+.countdown .cd-label-short { display: none; }
+.countdown .cd-box { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 9px; border-radius: 8px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(240, 185, 196, 0.35); font-variant-numeric: tabular-nums; }
+.countdown .cd-box b { font-size: 1rem; font-weight: 700; color: #FFFFFF; min-width: 1.3em; text-align: right; }
+.countdown .cd-box i { font-style: normal; font-size: 0.62rem; letter-spacing: 0.04em; text-transform: uppercase; color: #F0B9C4; }
+body.no-cd .countdown { display: none; }
+body.no-cd { padding-top: 56px; }
+@media (max-width: 560px) {
+  .countdown { gap: 5px; padding: 4px 8px; }
+  .countdown .cd-label-long { display: none; }
+  .countdown .cd-label-short { display: inline; font-size: 0.6rem; margin-right: 1px; }
+  .countdown .cd-box { padding: 1px 6px; gap: 3px; }
+  .countdown .cd-box b { font-size: 0.9rem; }
+  .countdown .cd-box i { font-size: 0.55rem; }
+}
 
 /* Hero */
 .hero {
@@ -278,6 +297,8 @@ p { color: var(--text-muted); }
   .eyebrow-sub::before, .eyebrow-sub::after { width: 22px; }
   .eyebrow-sub .es-wish, .eyebrow-sub .es-do { font-size: 1.45rem; }
   .eyebrow-sub .es-ring { width: 28px; height: 28px; }
+  .eyebrow-sub::before, .eyebrow-sub::after { display: none; }
+  .eyebrow-sub .es-wish, .eyebrow-sub .es-do, .eyebrow-sub .es-small { white-space: nowrap; }
   .hero-date { font-size: 0.76rem; letter-spacing: 0.03em; margin: 4px 0 16px; }
   .pillar-chips { gap: 6px; margin-top: 18px; }
   .pillar-chip { padding: 7px 12px; font-size: 0.78rem; }
@@ -743,6 +764,14 @@ footer p { color: inherit; }
     </div>
     <span class="top-bar-text">Workshop Online · 11 & 12/12/2026</span>
     <a href="#benefits" class="btn-primary">Giữ Chỗ Ngay</a>
+  </div>
+  <div class="countdown" id="countdown" role="timer" aria-label="Thời gian còn lại đến khi workshop bắt đầu">
+    <span class="cd-label cd-label-long">Workshop bắt đầu sau</span>
+    <span class="cd-label cd-label-short">Còn</span>
+    <span class="cd-box"><b id="cdD">--</b><i>ngày</i></span>
+    <span class="cd-box"><b id="cdH">--</b><i>giờ</i></span>
+    <span class="cd-box"><b id="cdM">--</b><i>phút</i></span>
+    <span class="cd-box"><b id="cdS">--</b><i>giây</i></span>
   </div>
 </div>
 
@@ -1605,5 +1634,32 @@ Bạn sẽ mang về một bản đồ và hệ quy chiếu để tiếp tục s
   })();
 </script>
 
+<script>
+  // Đếm ngược đến 20h00 ngày 11/12/2026 (giờ Việt Nam). Hết giờ thì tự ẩn.
+  (function () {
+    var target = new Date('2026-12-11T20:00:00+07:00').getTime();
+    var bar = document.getElementById('countdown');
+    if (!bar || isNaN(target)) return;
+    var d = document.getElementById('cdD'), h = document.getElementById('cdH'),
+        m = document.getElementById('cdM'), s = document.getElementById('cdS');
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+    var timer;
+    function tick() {
+      var diff = target - Date.now();
+      if (diff <= 0) {
+        document.body.classList.add('no-cd');
+        clearInterval(timer);
+        return;
+      }
+      var sec = Math.floor(diff / 1000);
+      d.textContent = pad(Math.floor(sec / 86400));
+      h.textContent = pad(Math.floor(sec % 86400 / 3600));
+      m.textContent = pad(Math.floor(sec % 3600 / 60));
+      s.textContent = pad(sec % 60);
+    }
+    tick();
+    timer = setInterval(tick, 1000);
+  })();
+</script>
 </body>
 </html>
