@@ -97,6 +97,23 @@ b,strong{font-weight:600;color:var(--text)}
 .vs-yes li{color:var(--text)}
 .vs-yes li::before{content:"\2713";position:absolute;left:3px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:.7rem;line-height:20px;text-align:center}
 .vs-yes li b{color:var(--accent-deep)}
+.fw{max-width:860px;margin:0 auto;display:grid;gap:16px}
+.fw-item{display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:22px;padding:26px 28px;border:1px solid rgba(198,93,123,.18);box-shadow:0 14px 38px rgba(162,69,101,.09)}
+.fw-no{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;font-family:var(--font-h);font-size:1.1rem;line-height:48px;text-align:center;box-shadow:0 8px 20px rgba(162,69,101,.28)}
+.fw-item h3{font-family:var(--font-h);font-weight:500;font-size:1.18rem;line-height:1.45;margin-bottom:8px;color:var(--text)}
+.fw-item p{font-size:.96rem;line-height:1.75;color:var(--text-muted)}
+.fw-end{max-width:640px;margin:34px auto 0;text-align:center;font-family:var(--font-h);font-size:clamp(1.1rem,2.5vw,1.35rem);line-height:1.6}
+@media(max-width:640px){.fw-item{padding:20px 18px;gap:14px}.fw-no{width:40px;height:40px;line-height:40px;font-size:1rem}}
+.faq-list{max-width:800px;margin:0 auto;display:grid;gap:12px}
+.faq-list details{background:#fff;border:1px solid rgba(198,93,123,.2);border-radius:18px;box-shadow:0 10px 28px rgba(162,69,101,.07);overflow:hidden}
+.faq-list summary{list-style:none;cursor:pointer;position:relative;padding:20px 58px 20px 24px;font-family:var(--font-h);font-size:1.06rem;line-height:1.5;color:var(--text)}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--surface-2);color:var(--accent-deep);font-family:var(--font-b);font-size:1.2rem;line-height:27px;text-align:center}
+.faq-list details[open] summary::after{content:"\2212";background:var(--accent);color:#fff}
+.faq-list details[open] summary{color:var(--accent-deep)}
+.faq-a{padding:0 24px 22px;font-size:.96rem;line-height:1.75;color:var(--text-muted)}
+.faq-a p+p{margin-top:10px}
+.faq-a a{color:var(--accent-deep);font-weight:600}
 .vs-end{max-width:660px;margin:0 auto;font-family:var(--font-h);font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.6}
 /* testimonial */
 .testi{columns:2;column-gap:20px;margin-top:8px}
@@ -534,6 +551,22 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
   </div>
 </section>
 
+<!-- FOR WHO -->
+<section class="section alt" id="danh-cho-ai">
+  <div class="container">
+    <div class="sec-head"><span class="eyebrow">Dành cho ai</span><h2>BECOME HER – Nàng Rạng Rỡ <span class="ac">dành cho ai?</span></h2>
+      <p>BECOME HER dành cho những người phụ nữ độc thân (chưa kết hôn) mong muốn trở thành <span class="mk">phiên bản rạng rỡ nhất của chính mình</span>, nuôi dưỡng sức hút tự nhiên và <span class="mk">sẵn sàng cho một tình yêu đẹp</span>.</p></div>
+    <p class="center" style="margin:-14px 0 26px;font-weight:600;color:var(--accent-deep)">Chương trình đặc biệt dành cho nàng nếu:</p>
+    <div class="fw">
+      <div class="fw-item"><span class="fw-no">01</span><div><h3>Nàng muốn trở thành người phụ nữ rạng rỡ, tự tin và cuốn hút hơn.</h3><p>Nàng mong muốn khám phá vẻ đẹp, giá trị và sức mạnh riêng; trở nên tự tin, duyên dáng, tinh tế hơn trong phong thái và cách hiện diện, nhưng vẫn chưa thật sự rõ mình muốn trở thành người phụ nữ như thế nào.</p></div></div>
+      <div class="fw-item"><span class="fw-no">02</span><div><h3>Nàng khao khát một tình yêu đẹp nhưng không muốn đánh mất chính mình.</h3><p>Nàng mong được yêu thương, trân trọng và nghiêm túc lựa chọn. Nàng muốn hiểu rõ giá trị bản thân, xây dựng những nguyên tắc và ranh giới lành mạnh để có thể mở lòng đón nhận tình yêu mà vẫn giữ được bản sắc riêng.</p></div></div>
+      <div class="fw-item"><span class="fw-no">03</span><div><h3>Nàng muốn nuôi dưỡng vẻ đẹp và sức hút từ bên trong.</h3><p>Nàng hiểu rằng sức hút của một người phụ nữ không chỉ đến từ diện mạo, mà còn từ nội tâm, trí tuệ cảm xúc, năng lượng tính nữ, phong thái và cách nàng đối đãi với chính mình cũng như những người xung quanh.</p></div></div>
+      <div class="fw-item"><span class="fw-no">04</span><div><h3>Nàng mong muốn tận hưởng cuộc sống và hạnh phúc ngay cả khi đang độc thân.</h3><p>Nàng không muốn đặt toàn bộ niềm vui và giá trị của mình vào việc có người yêu hay kết hôn. Nàng muốn xây dựng một cuộc sống ý nghĩa, biết chăm sóc bản thân, tận hưởng những điều mình yêu thích và cảm thấy hạnh phúc từ bên trong.</p></div></div>
+      <div class="fw-item"><span class="fw-no">05</span><div><h3>Nàng muốn chuẩn bị cho một tình yêu nghiêm túc và xứng đáng.</h3><p>Nàng mong muốn trở thành người phụ nữ có phẩm chất, trí tuệ và sức hút riêng; biết mình trân trọng điều gì, mong muốn một mối quan hệ như thế nào và sẵn sàng cùng người phù hợp xây dựng tình yêu bền vững.</p></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- JOURNEY -->
 <section class="section" id="hanh-trinh">
   <div class="container" style="max-width:900px">
@@ -657,7 +690,7 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
       </div>
     </div>
 
-    <p class="center vs-end">Hành trình này không chỉ ở tầng nhận thức, mà còn ở <span class="mk">cảm xúc, lối sống và căn tính</span> của người phụ nữ rạng rỡ mà nàng muốn trở thành.</p>
+    <p class="center vs-end">Hành trình này không chỉ ở tầng nhận thức, mà còn ở <span class="mk">cảm xúc, lối sống và nhân dạng</span> của người phụ nữ rạng rỡ mà nàng muốn trở thành.</p>
   </div>
 </section>
 
@@ -677,7 +710,7 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
       <div class="story-grid">
         <blockquote class="story-card">
           <svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>
-          <p>Mối quan hệ với gia đình cải thiện hơn, mình dần hòa thuận trong cuộc sống chung với mẹ và em gái, bớt đi nhiều những bất hòa lặt vặt. Cảm thấy yêu thương nhau và ngọt ngào với nhau hơn. Mình biết ơn mẹ vì đã không chê trách mình mà sẵn sàng chăm sóc mình trong thời gian mình chông chênh này, cũng gần 10 tháng rồi ấy.</p>
+          <p>Mối quan hệ với gia đình cải thiện hơn, mình dần hòa thuận trong cuộc sống chung với mẹ và em gái, bớt đi nhiều những bất hòa lặt vặt. Cảm thấy yêu thương nhau và ngọt ngào với nhau hơn.</p>
         </blockquote>
         <blockquote class="story-card">
           <svg class="ico" aria-hidden="true"><use href="#i-flower"/></svg>
@@ -754,6 +787,7 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
       <span class="eyebrow">Cam kết hoàn tiền</span>
       <h2 style="font-size:clamp(1.4rem,3.4vw,2rem)">Và nàng có thể an tâm khi bắt đầu</h2>
       <p style="margin-top:18px">BECOME HER có chính sách cam kết hoàn tiền nếu nàng tham gia 2 buổi học nhưng cảm thấy không hài lòng với chương trình.</p>
+      <p>Sau 2 buổi học, nếu nàng chưa hài lòng, Phương sẽ <span class="mk">hoàn lại 100% học phí ngay lập tức</span>, mà không cần nàng giải thích hay phải trả lời thêm câu hỏi nào.</p>
       <p>Mình mong rằng nàng có thể đưa ra quyết định này với sự an tâm, bởi hành trình phát triển bản thân xứng đáng được bắt đầu bằng sự tự nguyện và niềm tin.</p>
       <p>Nàng không cần phải bắt đầu hành trình này với sự lo lắng hay cảm giác bị thúc ép.</p>
       <p>Hãy bắt đầu khi nàng thật sự cảm thấy đây là điều mình mong muốn dành cho bản thân.</p>
@@ -761,6 +795,51 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
   </div>
 </section>
 
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="sec-head"><span class="eyebrow">Câu hỏi thường gặp</span><h2>Nàng có thể đang <span class="ac">thắc mắc…</span></h2></div>
+    <div class="faq-list">
+      <details>
+        <summary>Đặt cọc 500.000 VNĐ để làm gì?</summary>
+        <div class="faq-a"><p>Đặt cọc là một lựa chọn riêng, giúp nàng giữ chỗ và giữ mức giá Beta khi nàng cần thêm thời gian. Khoản cọc chưa phải là đóng đủ học phí, nàng cần hoàn tất phần học phí còn lại trong vòng 3 – 7 ngày.</p></div>
+      </details>
+      <details>
+        <summary>Khi nào nàng được vào học?</summary>
+        <div class="faq-a"><p>Nàng sẽ được vào học khi đã đóng đủ học phí. Với nàng chọn thanh toán trọn gói, nàng hoàn tất ngay khi đăng ký. Với nàng đặt cọc, chỗ của nàng được giữ, và nàng vào học sau khi hoàn tất phần còn lại.</p></div>
+      </details>
+      <details>
+        <summary>Sau khi đăng ký, nàng sẽ nhận được gì?</summary>
+        <div class="faq-a"><p>Nàng sẽ nhận email xác nhận và được mời vào nhóm Zalo của lớp. Lịch học và tài liệu chuẩn bị sẽ được gửi trong nhóm và qua email.</p></div>
+      </details>
+      <details>
+        <summary>Nếu tham gia mà chưa hài lòng thì sao?</summary>
+        <div class="faq-a"><p>Nếu sau 2 buổi học nàng cảm thấy chưa hài lòng với chương trình, Phương sẽ hoàn lại 100% học phí ngay lập tức, mà không cần nàng giải thích hay phải trả lời thêm câu hỏi nào.</p></div>
+      </details>
+      <details>
+        <summary>Mỗi ngày nàng cần dành khoảng bao lâu? Nếu quá bận rộn có tham gia được không?</summary>
+        <div class="faq-a"><p>Nàng không cần dành nhiều thời gian đâu. Khóa học được thiết kế theo hướng ứng dụng thực tiễn, với những bài tập nhỏ, đơn giản, dễ thực hiện và không nặng nề. Mỗi ngày nàng chỉ cần khoảng 15 – 30 phút, từng chút một sẽ dần trở thành lối sống của nàng, nhẹ nhàng và không áp lực.</p><p>Hành trình gồm 9 chuyên đề trải trong 6 tuần, lịch học được gửi trước để nàng chủ động sắp xếp thời gian. Mỗi buổi học đều có recording để nàng xem lại bất cứ khi nào cần, và đội ngũ luôn đồng hành hỗ trợ nàng suốt hành trình. Nếu lịch của nàng đang quá bận, nàng cứ nhắn cho Phương để được hỗ trợ nhé.</p></div>
+      </details>
+      <details>
+        <summary>Nếu mình đang có người yêu thì có tham gia được không?</summary>
+        <div class="faq-a"><p>Được nàng nhé. Dù nàng chưa có hay đang có người yêu, hành trình đều phù hợp, bởi nền tảng của một tình yêu đẹp luôn bắt đầu từ chính nàng: yêu thương bản thân, hiểu giá trị riêng, nuôi dưỡng năng lượng tính nữ và trí tuệ cảm xúc. Nàng chưa có người yêu sẽ chuẩn bị cho tình yêu mình xứng đáng. Nàng đang có người yêu có thể ứng dụng những điều đã học để thêm thấu hiểu, gắn kết và hạnh phúc hơn.</p></div>
+      </details>
+      <details>
+        <summary>Nàng thanh toán như thế nào?</summary>
+        <div class="faq-a"><p>Nàng điền thông tin ở trang đăng ký, chọn thanh toán trọn gói hoặc đặt cọc, rồi quét mã QR để chuyển khoản. Hệ thống sẽ tự xác nhận và gửi email xác nhận đến nàng.</p></div>
+      </details>
+      <details>
+        <summary>Ngoài các buổi học, nàng còn được kết nối với ai?</summary>
+        <div class="faq-a"><p>Nàng sẽ là thành viên của She Blossom Circle, một không gian để nàng học hỏi, thực hành, chia sẻ và kết nối với những người phụ nữ cùng hướng đến hạnh phúc, đồng thời nhận những buổi chia sẻ độc quyền từ Phương.</p></div>
+      </details>
+      <details>
+        <summary>Nàng còn thắc mắc hoặc cần được tư vấn thêm?</summary>
+        <div class="faq-a"><p>Nàng nhắn cho Phương để được hỗ trợ nhé, Phương cũng sẽ giúp nàng giữ ưu đãi trong lúc nàng cân nhắc. <a href="https://zalo.me/0334793060" target="_blank" rel="noopener">Nhắn tin cho Phương</a></p></div>
+      </details>
+    </div>
+  </div>
+</section>
 
 <!-- CLOSE -->
 <section class="section" id="tham-gia">
