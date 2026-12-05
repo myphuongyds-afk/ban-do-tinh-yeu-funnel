@@ -23,10 +23,10 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--font-b);font-weight:300;background:var(--bg);color:var(--text);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-top:60px}
+body{font-family:var(--font-b);font-weight:400;background:var(--bg);color:var(--text);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-top:60px}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{font-family:var(--font-h);font-weight:400;line-height:1.25;color:var(--text)}
-h2{font-size:clamp(1.6rem,3.8vw,2.5rem);letter-spacing:-.01em}
+h2{text-wrap:balance;font-size:clamp(1.75rem,4.2vw,2.7rem);letter-spacing:-.01em;line-height:1.22}
 h3{font-size:clamp(1.1rem,2.2vw,1.35rem)}
 p{color:var(--text-muted)}
 p+p{margin-top:14px}
@@ -72,14 +72,20 @@ b,strong{font-weight:600;color:var(--text)}
 .hero{position:relative;padding:clamp(48px,8vw,100px) 0 clamp(48px,8vw,90px);overflow:hidden;background:radial-gradient(900px 420px at 50% 0%,#F7E4E3 0%,transparent 70%)}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,72px);align-items:center}
 .hero .tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-deep);border:1px solid var(--accent);padding:8px 18px;border-radius:99px}
-.hero h1{font-size:clamp(2.6rem,8vw,5rem);letter-spacing:.02em;margin:24px 0 6px;font-weight:400}
+.hero h1{font-size:clamp(2.4rem,6.4vw,4.6rem);letter-spacing:.02em;margin:24px 0 6px;font-weight:400;white-space:nowrap}
 .hero h1 span{font-style:italic;color:var(--accent)}
 .hero .sub{font-family:var(--font-h);font-size:clamp(1.05rem,2.4vw,1.5rem);letter-spacing:.32em;text-transform:uppercase;color:var(--accent-deep)}
 .hero .kicker{margin-top:24px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--text-muted)}
-.hero .tagline{max-width:600px;margin-top:20px;font-family:var(--font-h);font-size:clamp(1.1rem,2.4vw,1.4rem);color:var(--text);line-height:1.6}
+.hero .tagline{text-wrap:balance;max-width:600px;margin-top:20px;font-family:var(--font-h);font-size:clamp(1.1rem,2.4vw,1.4rem);color:var(--text);line-height:1.6}
+.hl{color:var(--text);font-weight:600;font-style:italic;padding:.04em .42em .1em;margin:0 .04em;border-radius:.55em .9em .5em .85em;background:linear-gradient(104deg,rgba(244,150,180,0) 0%,rgba(244,150,180,.62) 3%,rgba(255,196,212,.7) 50%,rgba(244,150,180,.6) 97%,rgba(244,150,180,0) 100%);-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:0 0 .6em rgba(255,255,255,.55)}
 .hero .hero-lead{max-width:560px;margin-top:16px}
 .hero .cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
 .hero-photo{aspect-ratio:4/5;max-width:400px;margin:0 auto;width:100%}
+.hero-bg{position:absolute;top:0;right:0;bottom:0;width:62%;height:100%;object-fit:cover;object-position:center 22%;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%);mask-image:linear-gradient(90deg,transparent 0%,#000 42%)}
+.hero>.container{position:relative;z-index:1}
+.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.hero .facts{background:rgba(251,245,242,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
 .facts{display:grid;grid-template-columns:repeat(4,1fr);max-width:860px;margin:48px auto 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .facts div{padding:20px 8px;text-align:center}
 .facts div+div{border-left:1px solid var(--border)}
@@ -114,15 +120,31 @@ b,strong{font-weight:600;color:var(--text)}
 .grid{display:grid;gap:22px}
 .g2{grid-template-columns:repeat(2,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
+.bonus:last-child:nth-child(odd){grid-column:1/-1}
 .bonus{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:28px 26px}
 .bonus .en{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-deep)}
 .bonus h3{margin:8px 0 10px}
 .bonus p{font-size:.95rem}
 .gift{display:grid;grid-template-columns:34px 1fr;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px}
+.gift .gimg{grid-column:1/-1;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px}
 .gift i{font-style:normal;color:var(--gold);font-size:1.5rem;line-height:1}
 .gift b{font-family:var(--font-h);font-weight:500;display:block;font-size:1.02rem;margin-bottom:4px}
 .gift .t{display:block;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:6px}
 .gift p{font-size:.93rem}
+
+
+/* icons */
+.ico{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.facts .ico{display:block;width:30px;height:30px;margin:0 auto 10px;color:var(--accent)}
+.bubble{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--surface-2);color:var(--accent-deep)}
+.bubble .ico{width:56%;height:56%}
+.phase-head .bubble{width:44px;height:44px;align-self:center}
+.bonus .bubble,.term .bubble{display:flex}
+.bonus .bubble{width:46px;height:46px;margin-bottom:14px}
+.bonus .bimg{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:12px;display:block;margin-bottom:20px}
+.term .bubble{width:42px;height:42px;margin-bottom:14px}
+.gift i .ico{width:30px;height:30px;color:var(--gold)}
+.refund .shield .ico{width:46px;height:46px;margin:0 auto;color:var(--gold);stroke-width:1.4}
 
 /* value + price */
 .value-box{max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:34px 32px}
@@ -148,11 +170,34 @@ b,strong{font-weight:600;color:var(--text)}
 .refund .shield{display:block;color:var(--gold);font-size:2rem;line-height:1;margin-bottom:12px}
 
 /* closing */
-.letter{max-width:700px;margin:0 auto}
-.letter .quote{font-size:clamp(1.15rem,2.4vw,1.45rem)}
-.letter .wish{list-style:none;margin:18px 0}
-.letter .wish li{font-family:var(--font-h);font-size:1.08rem;color:var(--text);padding:8px 0 8px 26px;position:relative}
-.letter .wish li::before{content:"\2727";position:absolute;left:0;color:var(--gold)}
+.letter{max-width:960px;margin:0 auto;background:linear-gradient(160deg,#fff 0%,var(--surface-2) 140%);border:1px solid var(--border);border-radius:28px;padding:56px 52px;box-shadow:0 26px 70px rgba(162,69,101,.12);position:relative}
+.letter::before{content:"";position:absolute;inset:10px;border:1px solid rgba(197,162,85,.35);border-radius:20px;pointer-events:none}
+.letter-top{display:grid;grid-template-columns:1.25fr .85fr;gap:44px;align-items:center}
+.letter-top .photo{max-width:300px;margin:0 auto}
+.letter .dear{font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.2;margin-bottom:14px}
+.letter .quote{font-size:clamp(1.1rem,2.2vw,1.35rem)}
+.letter .wish{list-style:none;margin:36px 0 8px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.letter .wish li{display:flex;gap:14px;align-items:flex-start;font-family:var(--font-h);font-size:1.02rem;line-height:1.55;color:var(--text);background:rgba(255,255,255,.75);border:1px solid var(--border);border-radius:16px;padding:18px 18px}
+.letter .wish .bubble{flex:none;width:40px;height:40px;display:flex}
+.letter .wish li span.t{padding-top:2px}
+.letter-end{text-align:center;max-width:620px;margin:0 auto}
+.letter .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 0}
+.letter .chips span{font-family:var(--font-h);font-style:italic;color:var(--accent-deep);background:#fff;border:1px solid rgba(198,93,123,.35);border-radius:99px;padding:9px 18px;font-size:1rem;box-shadow:0 6px 18px rgba(162,69,101,.08)}
+.letter .invite{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;text-align:left;background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px 26px;margin:38px 0 22px;box-shadow:0 14px 36px rgba(162,69,101,.1)}
+.letter .invite .num{width:104px;height:104px;border-radius:50%;border:1.5px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:linear-gradient(160deg,#fff,var(--surface-2))}
+.letter .invite .num b{font-family:var(--font-h);font-weight:500;font-size:2.6rem;color:var(--accent-deep)}
+.letter .invite .num small{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-top:6px;max-width:64px;line-height:1.3}
+.letter .invite p{margin:0;font-size:1rem}
+.letter .invite p b{color:var(--accent-deep)}
+.letter .newyear{background:linear-gradient(135deg,#D97A93 0%,#A24565 100%);color:#FFF8F6;border-radius:22px;padding:32px 34px;margin:0 0 34px;box-shadow:0 20px 48px rgba(162,69,101,.28)}
+.letter .newyear .ny-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;border:1px solid rgba(255,248,246,.6);border-radius:99px;padding:6px 16px;margin-bottom:16px}
+.letter .newyear p{font-family:var(--font-h);font-size:clamp(1.08rem,2.3vw,1.35rem);line-height:1.65;color:#FFF8F6;margin:0}
+.letter .newyear b{color:#fff;font-weight:600;border-bottom:1.5px solid rgba(255,248,246,.7)}
+.letter .newyear em{font-style:italic;color:#FFE9D8}
+.letter .ready{text-wrap:balance;font-family:var(--font-h);font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.5;color:var(--text)}
+.letter .ready .script{display:block}
+.letter .tagend{margin-top:6px}
+.letter-end .divider{display:block;color:var(--gold);letter-spacing:.6em;margin:34px 0 22px}
 .sign{margin-top:30px;font-family:var(--font-h);font-style:italic;font-size:clamp(1.15rem,2.4vw,1.4rem);color:var(--accent)}
 .final{text-align:center;background:linear-gradient(180deg,var(--bg),var(--surface-2))}
 .final .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
@@ -160,22 +205,71 @@ footer{background:#3A1E2A;color:#E9D3D2;text-align:center;padding:40px 24px;font
 footer b{display:block;font-family:var(--font-h);font-weight:400;font-size:1rem;letter-spacing:.1em;text-transform:none;color:#fff;margin-bottom:8px}
 footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02em;font-size:.88rem;margin-top:10px;color:#E9D3D2}
 
+
+/* hierarchy additions */
+.split h2{margin-bottom:20px}
+.hero-offer{margin-top:18px;font-size:.88rem;color:var(--text-muted)}
+.sub-h{text-align:center;font-size:clamp(1.15rem,2.4vw,1.45rem);margin:0 0 22px}
+.sub-p{text-align:center;max-width:620px;margin:-10px auto 26px}
+.hero-offer b{color:var(--accent-deep);font-weight:700}
+.hero-offer s{opacity:.7}
+.hero-offer .dot{display:inline-block;margin:0 8px;opacity:.5}
+.pivot{background:linear-gradient(160deg,#4B2539,#3A1E2A);text-align:center;padding:var(--py) 0;color:#fff}
+.pivot .lead-in{font-family:var(--font-h);font-style:italic;color:#F1B6C4;font-size:clamp(1.15rem,2.6vw,1.5rem)}
+.pivot .big{font-family:var(--font-h);color:#fff;font-size:clamp(1.65rem,4.8vw,2.9rem);line-height:1.35;max-width:840px;margin:16px auto 0;font-weight:400}
+.pivot .big span{color:#F1B6C4;font-style:italic}
+.cta-band{text-align:center;margin:56px auto 0;max-width:720px;padding:34px 26px;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 14px 34px rgba(58,30,42,.07)}
+.cta-band .quote{font-size:clamp(1.15rem,2.6vw,1.5rem);margin-bottom:22px}
+.cta-band .small{margin-top:14px;font-size:.85rem}
+.stack{list-style:none;display:grid;gap:0}
+.stack li{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--border)}
+.stack b{font-family:var(--font-h);font-weight:500;font-size:1.05rem;flex:0 0 auto;max-width:46%}
+.stack span{font-size:.9rem;color:var(--text-muted);text-align:right}
+.value-box .total{border-bottom:0;padding:22px 0 0;margin:0}
+.ladder-note{text-align:center;margin-top:16px;font-family:var(--font-h);font-style:italic;font-size:1.05rem;color:var(--accent-deep)}
+.ladder{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:560px;margin:34px auto 0}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 14px;text-align:center}
+.step span{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--text-muted)}
+.step b{display:block;font-family:var(--font-h);font-weight:400;font-size:1.3rem;margin-top:6px;color:var(--text)}
+.step.on{background:var(--accent-deep);border-color:var(--accent-deep)}
+.step.on span{color:#F8D3DC}
+.step.on b{color:#fff;font-size:1.5rem}
+.price-card .btn{margin-top:24px}
+.price-card .fine{margin-top:16px;font-size:.88rem}
+.linkbtn{display:inline-block;margin-top:10px;font-weight:600;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep);border-bottom:1.5px solid var(--accent)}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,245,242,.97);backdrop-filter:blur(8px);border-top:1px solid var(--border);box-shadow:0 -8px 24px rgba(58,30,42,.08);transform:translateY(110%);transition:transform .3s}
+.sticky-cta.show{transform:none}
+.sticky-cta .p{line-height:1.25}
+.sticky-cta .p b{display:block;font-family:var(--font-h);font-weight:500;font-size:1.05rem;color:var(--accent-deep)}
+.sticky-cta .p span{font-size:.72rem;color:var(--text-muted)}
+.sticky-cta .btn{padding:12px 18px;font-size:.74rem;box-shadow:none}
 @media(max-width:860px){
   .hero-grid,.split{grid-template-columns:1fr}
   .hero-grid{text-align:center}
   .hero .cta{justify-content:center}
   .hero .tagline,.hero .hero-lead{margin-left:auto;margin-right:auto}
-  .hero-photo{max-width:280px;order:-1}
+  .hero{padding-top:0}
+  .hero-bg{position:relative;display:block;width:100%;height:clamp(300px,82vw,440px);object-position:center 20%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+  .hero-grid{grid-template-columns:1fr;margin-top:-24px}
+  .hero>.container{max-width:none}
   .split.rev .photo{order:0}
   .tall{max-width:320px}
   .banner{aspect-ratio:16/10}
   .g3,.terms{grid-template-columns:1fr}
+  .sticky-cta{display:flex}
+  body{padding-bottom:72px}
   .facts{grid-template-columns:repeat(2,1fr)}
   .facts div:nth-child(3){border-left:0}
   .facts div:nth-child(n+3){border-top:1px solid var(--border)}
 }
 @media(max-width:640px){
   .g2{grid-template-columns:1fr}
+  .letter{padding:38px 22px;border-radius:22px}
+  .letter-top{grid-template-columns:1fr;gap:28px;text-align:center}
+  .letter .wish{grid-template-columns:1fr}
+  .letter .wish li{text-align:left}
+  .letter .invite{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .letter .newyear{padding:26px 22px}
   .topic{grid-template-columns:1fr;gap:6px;padding:22px 20px}
   .topic .n{font-size:1.7rem}
   .brand small{display:none}
@@ -183,41 +277,94 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
   .banner figcaption{font-size:1rem}
   .value-box,.refund,.price-card{padding:28px 20px}
   .btn-lg{padding:16px 26px;width:100%}
+  .stack li{flex-direction:column;gap:4px}
+  .stack b{max-width:none}
+  .stack span{text-align:left}
+  .ladder{grid-template-columns:1fr}
   .hero .cta .btn{width:100%}
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 18.2c-2.2-1.5-3-2.6-3-3.7a1.6 1.6 0 0 1 3-.7 1.6 1.6 0 0 1 3 .7c0 1.1-.8 2.2-3 3.7z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M10.5 4l1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6L3 11.5l5.6-1.9z"/><path d="M19 3.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11.5h16V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M3 7.5h18v4H3zM12 7.5V21"/><path d="M12 7.5C9.8 7.5 7.4 7 7.4 5.2S10.2 3.4 12 7.5zM12 7.5c2.2 0 4.6-.5 4.6-2.3S13.8 3.4 12 7.5z"/></symbol>
+<symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 3.5v3M4.8 7l2.1 2.1M19.2 7l-2.1 2.1M2.5 17.5h19"/><path d="M7 17.5a5 5 0 0 1 10 0"/><path d="M8.5 21h7"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5C5 15.5 3 12 3 8.8A4.8 4.8 0 0 1 12 6.5a4.8 4.8 0 0 1 9 2.3c0 3.2-2 6.7-9 11.7z"/></symbol>
+<symbol id="i-flower" viewBox="0 0 24 24"><g><ellipse cx="12" cy="6.2" rx="2.5" ry="3.5"/><ellipse cx="12" cy="6.2" rx="2.5" ry="3.5" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.2" rx="2.5" ry="3.5" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.2" rx="2.5" ry="3.5" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.2" rx="2.5" ry="3.5" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="1.6"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6.5 7.5-6.5 0 4-3 6.5-7.5 6.5z"/><path d="M12 15c0-3-2.5-5-6.5-5 0 3 2.5 5 6.5 5z"/></symbol>
+<symbol id="i-mirror" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.2"/><path d="M12 15.2V21M9 21h6"/><path d="M9.2 7.2a3.4 3.4 0 0 1 2-1.2"/></symbol>
+<symbol id="i-lipstick" viewBox="0 0 24 24"><rect x="8" y="13" width="8" height="8" rx="1.3"/><rect x="9" y="10" width="6" height="3"/><path d="M10 10V6.2L14 3v7"/></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.2 14c.9 1.6 2.3 2.4 3.8 2.4s2.9-.8 3.8-2.4"/><path d="M9 9.8h.01M15 9.8h.01" stroke-width="2.2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14.6c2.8.1 5 1.8 5 5"/></symbol>
+<symbol id="i-notebook" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M9 3v18M12.5 8H16M12.5 12H16"/></symbol>
+<symbol id="i-letter" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.6"/><path d="M3.8 7.2l8.2 6.3 8.2-6.3"/></symbol>
+<symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 4c2.2 2.3 3 4.8 3 7.2S13.8 15.5 12 17c-1.8-1.5-3-3.4-3-5.8S9.8 6.3 12 4z"/><path d="M8.3 12.2C5.8 12 4 12.6 2.5 13.6c.7 3.4 3.4 5.4 7.2 5.4"/><path d="M15.7 12.2c2.5-.2 4.3.4 5.8 1.4-.7 3.4-3.4 5.4-7.2 5.4"/><path d="M9.7 19h4.6"/></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="5.8" r="2.6"/><circle cx="5.6" cy="16.8" r="2.6"/><circle cx="18.4" cy="16.8" r="2.6"/><path d="M10.7 8.1L7 14.4M13.3 8.1L17 14.4M8.9 17h6.2"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.6"/><path d="M2.5 10h19M6 15h3.5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.2A2.7 2.7 0 0 1 6.7 3.5h10.6A2.7 2.7 0 0 1 20 6.2v7.1a2.7 2.7 0 0 1-2.7 2.7H11l-4.4 3.8V16A2.7 2.7 0 0 1 4 13.3z"/><path d="M8.5 9h7M8.5 12h4.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3 7.8-7.5 9.5-4.5-1.7-7.5-5-7.5-9.5V6z"/><path d="M8.8 12l2.4 2.4 4.2-4.6"/></symbol>
+</defs></svg>
+
 
 <header class="nav">
   <div class="container">
     <a class="brand" href="#top">BECOME HER<small>She Blossoms</small></a>
-    <a class="btn btn-sm" href="https://zalo.me/0334793060" target="_blank" rel="noopener">Đăng ký tham gia</a>
+    <a class="btn btn-sm" href="/become-her-dang-ky">Đăng ký tham gia</a>
   </div>
 </header>
 
 <!-- HERO -->
 <section class="hero" id="top">
+  <img class="hero-bg" src="img/become-her/gift-community.jpg" alt="Người phụ nữ mỉm cười, tay chạm nhẹ lên mái tóc, cầm chùm hoa cúc" fetchpriority="high">
   <div class="container">
     <div class="hero-grid">
       <div>
         <span class="tag">Beta First Edition · Workshop Special</span>
         <h1>BECOME <span>HER</span></h1>
         <div class="sub">Nàng Rạng Rỡ</div>
-        <p class="tagline">Mở khóa phiên bản rạng rỡ nhất của chính nàng,<br>để đón nhận tình yêu mà Nàng xứng đáng.</p>
-        <p class="hero-lead">Một hành trình 6 tuần dành riêng cho nàng, để yêu thương chính mình sâu sắc hơn, nuôi dưỡng vẻ đẹp nội tâm và đánh thức sức hút nữ tính của người phụ nữ mà nàng luôn mong muốn trở thành.</p>
+        <p class="tagline">Mở khóa <span class="hl">phiên bản rạng rỡ nhất</span> của chính nàng, để đón nhận tình yêu mà Nàng xứng đáng.</p>
+        <p class="hero-lead">Hành trình 6 tuần để nàng nuôi dưỡng vẻ đẹp rạng rỡ từ bên trong, đánh thức năng lượng trong trẻo và hạnh phúc. Từ đó, sức hút tự nhiên của nàng lan tỏa, để người bạn đời phù hợp bước vào cuộc đời nàng, và trái tim nàng đã sẵn sàng mở ra đón nhận, cùng người ấy xây dựng một gia đình hạnh phúc, được yêu thương và trân trọng.</p>
         <div class="cta">
-          <a class="btn" href="https://zalo.me/0334793060" target="_blank" rel="noopener">Đăng ký tham gia BECOME HER</a>
-          <a class="btn btn-ghost" href="#gia">Xem ưu đãi</a>
+          <a class="btn" href="/become-her-dang-ky">Đăng ký tham gia BECOME HER</a>
+          <a class="btn btn-ghost" href="#hanh-trinh">Xem hành trình</a>
         </div>
+        <p class="hero-offer"><b data-bh="price">3.300.000 VNĐ</b> <s>8.500.000 VNĐ</s><span class="dot">·</span><span data-bh="label">Ưu đãi trong 3 ngày workshop</span><span class="dot">·</span>Chỉ nhận tối đa 20 nàng</p>
       </div>
-      <figure class="photo arch hero-photo"><img src="https://drive.google.com/thumbnail?id=1nOauj2br3G0wFcgbQVfvUsm_x36yuhkW&sz=w900" alt="Đóa tulip hồng nở dịu dàng" fetchpriority="high"></figure>
+      
     </div>
     <div class="facts">
-      <div><b>9</b><span>Chuyên đề cốt lõi</span></div>
-      <div><b>4</b><span>Bonus đặc biệt</span></div>
-      <div><b>4</b><span>Món quà đồng hành</span></div>
-      <div><b>20</b><span>Nàng đầu tiên</span></div>
+      <div><svg class="ico " aria-hidden="true"><use href="#i-calendar"/></svg><b>6</b><span>Tuần đồng hành</span></div>
+      <div><svg class="ico " aria-hidden="true"><use href="#i-book"/></svg><b>9</b><span>Chuyên đề cốt lõi</span></div>
+      <div><svg class="ico " aria-hidden="true"><use href="#i-sparkles"/></svg><b>2</b><span>Buổi học cùng chuyên gia</span></div>
+      <div><svg class="ico " aria-hidden="true"><use href="#i-gift"/></svg><b>4</b><span>Món quà đồng hành</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHATIS -->
+<section class="section">
+  <div class="narrow">
+    <div class="sec-head" style="margin-bottom:28px"><span class="eyebrow">Chương trình</span><h2>BECOME HER – Nàng Rạng Rỡ <span class="ac" style="white-space:nowrap">là gì?</span></h2></div>
+    <p class="lead"><b>BECOME HER – NÀNG RẠNG RỠ</b> là hành trình phát triển bản thân dành cho phụ nữ, giúp nàng khám phá và đánh thức phiên bản rạng rỡ nhất của chính mình: một người phụ nữ tỏa sáng từ bên trong, với năng lượng trong trẻo, hạnh phúc và sức hút đến một cách tự nhiên.</p>
+    <p class="lead">Bởi một đời sống tinh thần hạnh phúc chính là nền tảng để nàng có <b>một tình yêu đẹp và một mối quan hệ hạnh phúc, nơi nàng được yêu thương và trân trọng.</b></p>
+    <p style="margin-top:22px"><b>Thông qua 9 chuyên đề cốt lõi, cùng những trải nghiệm thực hành, tài liệu và cộng đồng đồng hành, nàng từng bước:</b></p>
+    <ul class="checks" style="margin-top:14px">
+      <li>Khám phá phiên bản rạng rỡ nhất của chính nàng.</li>
+      <li>Nuôi dưỡng những niềm tin lành mạnh về bản thân và tình yêu.</li>
+      <li>Học cách yêu thương, trân trọng và chăm sóc chính mình.</li>
+      <li>Nuôi dưỡng sức khỏe, vẻ đẹp và năng lượng sống tích cực.</li>
+      <li>Phát triển trí tuệ cảm xúc và khả năng kết nối.</li>
+      <li>Đánh thức vẻ đẹp tính nữ, sự mềm mại, duyên dáng và sức hút riêng.</li>
+      <li>Học cách đón nhận yêu thương mà vẫn giữ được sự tự chủ và ranh giới.</li>
+      <li>Nuôi dưỡng phẩm hạnh, nguyên tắc sống và những tiêu chuẩn hướng đến một tình yêu đẹp.</li>
+    </ul>
+    <div class="callout" style="margin-top:40px">
+      <p>Sức hút thật sự không đến từ việc cố gắng trở nên thu hút hơn trong mắt một ai đó.</p>
+      <p><b>Đây là hành trình để nàng trở thành người phụ nữ mà chính nàng yêu mến, tự hào và hạnh phúc khi được sống trong con người ấy:</b> một người phụ nữ rạng rỡ từ bên trong và sẵn sàng đón nhận một tình yêu mà Nàng xứng đáng.</p>
     </div>
   </div>
 </section>
@@ -226,9 +373,9 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
 <section class="section alt">
   <div class="container">
     <div class="split rev">
-      <figure class="photo arch tall"><img src="https://drive.google.com/thumbnail?id=1skQ28CV7TUjI0vHfWwY4ey3wA__k1pzP&sz=w900" alt="Cuốn sổ hồng bên những đóa hồng" loading="lazy"></figure>
+      <figure class="photo arch tall"><img src="https://drive.google.com/thumbnail?id=1hHWn7_X8MmuOP3Fwmfku-JCM_bjkSvyi&sz=w900" alt="Người phụ nữ mỉm cười bên những cành hoa" loading="lazy"></figure>
       <div>
-        <span class="eyebrow">Có bao giờ nàng tự hỏi…</span>
+        <h2>Có bao giờ nàng <span class="ac">tự hỏi…</span></h2>
         <ul class="questions">
           <li>Mình muốn trở thành người phụ nữ như thế nào?</li>
           <li>Một người phụ nữ tự tin, rạng rỡ, biết yêu thương và trân trọng chính mình?</li>
@@ -244,95 +391,110 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
   </div>
 </section>
 
+<!-- PIVOT -->
+<section class="pivot">
+  <div class="narrow">
+    <p class="lead-in">Nhưng nàng yêu dấu…</p>
+    <p class="big">Một tình yêu đẹp bắt đầu từ <span>một người phụ nữ hạnh phúc</span> với chính mình.</p>
+  </div>
+</section>
+
 <!-- BELIEF -->
 <section class="section">
   <div class="narrow">
-    <p class="script center" style="font-size:clamp(1.2rem,2.6vw,1.5rem)">Nhưng nàng yêu dấu…</p>
-    <p class="quote c" style="margin-top:10px">Một tình yêu đẹp bắt đầu từ một người phụ nữ hạnh phúc với chính mình.</p>
-    <div class="center" style="margin:48px 0 22px"><span class="eyebrow" style="margin:0">Một tình yêu tuyệt vời đòi hỏi những con người tuyệt vời</span></div>
-    <p class="lead">Một mối quan hệ tuyệt vời đòi hỏi những con người tuyệt vời. Bạn cần sẵn lòng trở thành điều mà bạn mong muốn có được.</p>
-    <p>Bạn không thể mong đợi một mối quan hệ hạnh phúc, lành mạnh khi chính mình luôn chìm trong những suy nghĩ tiêu cực, u ám và chưa biết cách vun bồi hạnh phúc bên trong.</p>
-    <p>Thay vì chỉ tập trung vào việc chờ đợi một tình yêu tuyệt vời hay tìm kiếm một người xứng đáng, hãy chuyển sự tập trung và năng lượng về chính mình: khám phá những giá trị tốt đẹp bên trong, nuôi dưỡng suy nghĩ tích cực, học cách yêu thương và trân trọng bản thân, sống hạnh phúc hơn và không ngừng phát triển những phẩm chất tốt đẹp.</p>
-    <p>Bởi khi bạn trở thành phiên bản rạng rỡ, hạnh phúc và trưởng thành hơn, bạn không chỉ thay đổi cách mình nhìn nhận cuộc sống, mà còn thay đổi cách mình kết nối, yêu thương và xây dựng những mối quan hệ xung quanh.</p>
-    <div class="callout"><p>Hãy trở thành người phụ nữ có thể cùng một người tuyệt vời xây dựng một tình yêu tuyệt vời.</p><p>Bởi tình yêu đẹp không chỉ bắt đầu từ việc gặp đúng người, mà còn từ chính con người bạn lựa chọn trở thành.</p></div>
+    <h2 class="center" style="margin-bottom:26px">Bởi một mối quan hệ tuyệt vời đòi hỏi <span class="ac">những con người tuyệt vời</span></h2>
+    <p class="lead">Nàng cần sẵn lòng trở thành điều mà nàng mong muốn có được.</p>
+    <p>Nàng khó có thể mong một mối quan hệ hạnh phúc, lành mạnh khi chính mình vẫn đang chìm trong những suy nghĩ tiêu cực, u ám và chưa biết cách vun bồi hạnh phúc bên trong.</p>
+    <p><b>Vì vậy,</b> thay vì chỉ chờ đợi một tình yêu tuyệt vời hay tìm kiếm một người xứng đáng, hãy đưa sự tập trung và năng lượng về chính mình: khám phá những giá trị tốt đẹp bên trong, nuôi dưỡng suy nghĩ tích cực, học cách yêu thương và trân trọng bản thân, sống hạnh phúc hơn và không ngừng phát triển những phẩm chất tốt đẹp.</p>
+    <p>Bởi khi nàng trở thành phiên bản rạng rỡ, hạnh phúc và trưởng thành hơn, nàng không chỉ thay đổi cách nhìn nhận cuộc sống, mà còn thay đổi cách mình kết nối, yêu thương và xây dựng những mối quan hệ xung quanh.</p>
+    <div class="callout"><p>Tình yêu đẹp không chỉ bắt đầu từ việc gặp đúng người, mà còn từ chính con người nàng lựa chọn trở thành.</p><p><b>Hãy trở thành người phụ nữ có thể cùng một người tuyệt vời xây dựng một tình yêu tuyệt vời.</b></p></div>
   </div>
 </section>
 
 
+
+<!-- SUC HUT -->
+<section class="section alt" id="suc-hut">
+  <div class="narrow">
+    <div class="sec-head" style="margin-bottom:28px"><span class="eyebrow">Sức hút từ bên trong</span><h2>Vậy sức hút thực sự đến từ <span class="ac" style="white-space:nowrap">đâu?</span></h2></div>
+    <p class="lead">Có những cô gái không sở hữu vẻ đẹp nổi bật theo những tiêu chuẩn thông thường, nhưng ở bên họ, ta cảm thấy rất dễ chịu.</p>
+    <p>Họ có sự tự tin vào chính mình, nét duyên dáng tự nhiên, sự ấm áp và chân thành. Đó có thể là cách họ mỉm cười, ánh mắt khi trò chuyện, sự thoải mái khi thể hiện bản thân, cách họ lắng nghe hay niềm vui họ dành cho cuộc sống: một cách hiện diện khiến người đối diện muốn được ở bên và cảm thấy bình yên.</p>
+    <p>Vì vậy, điều khiến một chàng trai cảm thấy cuốn hút không chỉ là ngoại hình, mà là <b>cảm giác anh ấy có khi ở bên một người</b>, là trải nghiệm cảm xúc mà hai người có được khi ở bên nhau.</p>
+    <div class="callout" style="text-align:center"><p><b>Một nội tâm bình yên và sự tự tin thầm lặng</b> chính là sức hút lớn nhất của người phụ nữ, mà không một loại nước hoa nào có thể sánh bằng. <span style="color:var(--accent)">♡</span></p></div>
+
+    <h3 class="center" style="margin:46px 0 16px;font-family:var(--font-h);font-weight:500;font-size:clamp(1.3rem,3vw,1.7rem)">Sức hút của người phụ nữ giống như <span class="ac">một đóa hoa</span></h3>
+    <p>Một đóa hoa muốn rạng rỡ và tỏa hương không chỉ cần được chăm chút ở những cánh hoa bên ngoài, mà còn cần một bộ rễ khỏe mạnh, được nuôi dưỡng trong điều kiện phù hợp. Nền tảng để vẻ đẹp tính nữ được tự do tỏa rạng chính là <b>cảm giác an toàn từ bên trong.</b></p>
+    <p>Vì thế, hành trình nuôi dưỡng sức hút không phải là cố phá bỏ mọi bức tường hay ép mình phải cởi mở ngay lập tức, mà là từng bước <b>khơi mở dòng chảy tình yêu bên trong mình:</b></p>
+    <ul class="checks" style="margin-top:14px">
+      <li>Nhận diện những tảng đá đang khiến nàng khép lòng, hoài nghi về giá trị bản thân.</li>
+      <li>Hiểu và ôm ấp những cảm xúc, những nỗi sợ đang khiến nàng dè dặt trước tình yêu.</li>
+      <li>Nhìn lại những trải nghiệm cũ để biết điều gì cần được chăm sóc, và điều gì nàng muốn lựa chọn khác đi trong những mối quan hệ tiếp theo.</li>
+      <li>Nuôi dưỡng thế giới riêng rạng rỡ, tràn đầy tình yêu dành cho bản thân, xây dựng sự tự tin vào giá trị của mình và vững tin rằng mình xứng đáng.</li>
+    </ul>
+    <p style="margin-top:22px">Khi cảm giác an toàn từ bên trong được nuôi dưỡng, sự rạng rỡ, sức hút tự nhiên và năng lượng hạnh phúc cũng theo đó mà lan tỏa. Nàng trở nên cuốn hút hơn trong cách sống, cách yêu và cách kết nối, từ đó mở ra cơ hội đón nhận những mối quan hệ tốt đẹp bước vào cuộc sống.</p>
+    <p>Bởi khi gốc rễ đủ khỏe mạnh, đóa hoa sẽ tự nhiên sinh trưởng, rạng rỡ và tỏa hương.</p>
+
+    <p class="quote c" style="margin-top:34px;font-style:italic">“Don’t waste your time chasing butterflies. Mend your garden, and the butterflies will come.”</p>
+    <p class="center" style="text-align:center;font-size:.92rem;color:var(--text-muted);margin-top:8px">Đừng phí thời gian đuổi theo những cánh bướm. Hãy chăm sóc khu vườn của mình, và bướm sẽ tự tìm đến.</p>
+    <p style="margin-top:30px">Và có lẽ, món quà đẹp nhất của hành trình ấy không chỉ là cơ hội gặp được một người phù hợp, mà còn là việc nàng có thể yêu thương, trân trọng chính mình và tận hưởng hành trình tìm kiếm tình yêu bằng <b>một tâm thế bình an, vững vàng và rạng rỡ.</b></p>
+  </div>
+</section>
+
 <!-- IMAGINE -->
-<section class="section alt">
+<section class="section">
   <div class="container">
     <div class="split">
       <div>
-        <span class="eyebrow">Hãy hình dung…</span>
-        <p class="lead">Một buổi sáng, nàng thức dậy và không còn tự hỏi bao giờ mình mới gặp được người đàn ông phù hợp.</p>
-        <p>Thay vào đó, nàng mỉm cười, cảm thấy hân hoan và biết ơn vì biết hôm nay mình có thể làm một điều gì đó để trở thành người phụ nữ mà chính mình yêu quý và tự hào.</p>
+        <h2>Hãy <span class="ac">hình dung…</span></h2>
+        <p class="lead">Một buổi sáng, nàng thức dậy với nụ cười trên môi, với cảm giác hân hoan và biết ơn, vì biết hôm nay mình có thể làm một điều gì đó để trở thành người phụ nữ mà chính mình yêu quý và tự hào.</p>
         <p>Nàng bắt đầu tận hưởng hành trình khám phá bản thân, háo hức với những điều mình đang học hỏi, những phẩm chất mình đang vun bồi và từng bước chuyển mình mỗi ngày.</p>
         <p>Nàng không còn đặt hạnh phúc của mình vào một người chưa xuất hiện, mà chủ động tạo nên một cuộc sống đáng yêu ngay từ hiện tại.</p>
-        <p class="quote" style="font-size:clamp(1.1rem,2.3vw,1.35rem);margin-top:22px">Điều tuyệt vời là: nàng không còn sống trong tâm thế chờ đợi tình yêu đến để cuộc đời trở nên đẹp hơn. Nàng đang làm cho cuộc đời mình trở nên đẹp đẽ hơn, và <span class="script">sẵn sàng để tình yêu tuyệt vời bước vào.</span></p>
+        <p class="quote" style="font-size:clamp(1.1rem,2.3vw,1.35rem);margin-top:22px">Nàng đang làm cho cuộc đời mình trở nên đẹp đẽ hơn, và <span class="script">sẵn sàng để tình yêu tuyệt vời bước vào.</span></p>
       </div>
-      <figure class="photo arch tall"><img src="https://drive.google.com/thumbnail?id=1GihzlaKdIpbvEM_kYbXCpeUEyWwZmfaY&sz=w900" alt="Bông cúc hồng nở rạng rỡ" loading="lazy"></figure>
+      <figure class="photo arch tall"><img src="https://drive.google.com/thumbnail?id=1I9FDdHgITuF3gEWLeSuNAqs8PssbUZS7&sz=w900" alt="Người phụ nữ thảnh thơi tựa lưng vào gốc cây, ôm cuốn sách" loading="lazy"></figure>
     </div>
     <div class="narrow center" style="margin-top:56px">
       <p class="lead">Và đó chính là hành trình mà <b>BECOME HER – Nàng Rạng Rỡ</b> mong muốn đồng hành cùng nàng.</p>
-      <p>Không phải để nàng trở thành một người phụ nữ hoàn hảo.</p>
-      <p>Mà để nàng khám phá, nuôi dưỡng và đánh thức phiên bản rạng rỡ nhất của chính mình: một người phụ nữ hạnh phúc, tự tin, biết yêu thương và trân trọng bản thân, sẵn sàng đón nhận và kiến tạo một tình yêu xứng đáng.</p>
+      <p>Không phải để nàng trở thành một người phụ nữ hoàn hảo, mà để nàng khám phá, nuôi dưỡng và đánh thức phiên bản rạng rỡ nhất của chính mình.</p>
+      
     </div>
-  </div>
-</section>
-
-<!-- WHATIS -->
-<section class="section">
-  <div class="narrow">
-    <div class="sec-head" style="margin-bottom:28px"><span class="eyebrow">BECOME HER – Nàng Rạng Rỡ là gì?</span>
-      <p>BECOME HER là hành trình phát triển bản thân dành cho phụ nữ, giúp nàng khám phá và đánh thức phiên bản rạng rỡ nhất của chính mình.</p>
-      <p>Trong 6 tuần, thông qua 9 chuyên đề cốt lõi, nàng sẽ từng bước:</p></div>
-    <ul class="checks">
-      <li>Khám phá hình ảnh người phụ nữ mình mong muốn trở thành.</li>
-      <li>Nuôi dưỡng những niềm tin lành mạnh về bản thân và tình yêu.</li>
-      <li>Học cách yêu thương, trân trọng và chăm sóc chính mình.</li>
-      <li>Nuôi dưỡng sức khỏe, vẻ đẹp và năng lượng sống tích cực.</li>
-      <li>Phát triển trí tuệ cảm xúc và khả năng kết nối.</li>
-      <li>Đánh thức vẻ đẹp tính nữ, sự mềm mại, duyên dáng và sức hút riêng.</li>
-      <li>Học cách đón nhận yêu thương mà vẫn giữ được sự tự chủ và ranh giới.</li>
-      <li>Nuôi dưỡng phẩm hạnh, nguyên tắc sống và những tiêu chuẩn hướng đến một tình yêu đẹp.</li>
-    </ul>
-    <p class="quote c" style="margin-top:44px;font-size:clamp(1.1rem,2.4vw,1.4rem)">Đây không phải hành trình để nàng trở thành một người phụ nữ hoàn hảo.<br>Đây là hành trình để nàng trở thành người phụ nữ mà <span class="ac">chính mình yêu mến, tự hào</span> và hạnh phúc khi được sống trong con người ấy.</p>
   </div>
 </section>
 
 <!-- JOURNEY -->
-<section class="section alt" id="hanh-trinh">
+<section class="section" id="hanh-trinh">
   <div class="container" style="max-width:900px">
     <div class="sec-head" style="margin-bottom:0"><span class="eyebrow">Hành trình 6 tuần</span><h2>9 chuyên đề cốt lõi</h2></div>
 
     <div class="phase">
-      <div class="phase-head"><span class="pn">Phase 01</span><h3>Awakening</h3><p>Khai mở và định hình phiên bản rạng rỡ nhất của chính nàng</p></div>
+      <div class="phase-head"><span class="bubble"><svg class="ico " aria-hidden="true"><use href="#i-sunrise"/></svg></span><span class="pn">Phase 01</span><h3>Awakening</h3><p>Khai mở và định hình phiên bản rạng rỡ nhất của chính nàng</p></div>
       <div class="topic"><div class="n">01</div><div><span class="en">Meet your inner bloom</span><h4>Gặp gỡ phiên bản rạng rỡ nhất của chính nàng</h4>
-        <p>Nàng khám phá hình ảnh người phụ nữ mình mong muốn trở thành, những giá trị cốt lõi và tầm nhìn về một cuộc sống hạnh phúc.</p>
-        <p>Từ những mong muốn còn mơ hồ, nàng bắt đầu nhìn thấy rõ hơn phiên bản mà mình muốn vun bồi: một người phụ nữ nàng yêu mến, tự hào và hạnh phúc khi được sống trong con người ấy.</p></div></div>
+        <p>Nàng khám phá những phẩm chất và giá trị cốt lõi của người phụ nữ mình muốn trở thành, tương ứng với hạnh phúc và tình yêu mà nàng mong muốn có.</p>
+        <p>Từ những mong muốn còn mơ hồ, nàng nhìn rõ phiên bản của mình và xác định những bước đầu tiên để trở thành người phụ nữ mang những phẩm chất, giá trị ấy.</p></div></div>
       <div class="topic"><div class="n">02</div><div><span class="en">Beliefs that bloom</span><h4>Nuôi dưỡng những niềm tin giúp tình yêu nở rộ</h4>
         <p>Nàng nhận diện những niềm tin về bản thân, tình yêu và các mối quan hệ; nhẹ nhàng soi chiếu những niềm tin không còn nâng đỡ mình, từ đó nuôi dưỡng góc nhìn lành mạnh, sáng rõ và rộng mở hơn.</p>
         <p>Nàng bắt đầu nhìn tình yêu bằng một tâm thế mới: không phải từ sự thiếu hụt hay nỗi sợ, mà từ sự trân trọng giá trị của chính mình.</p></div></div>
     </div>
 
     <div class="phase">
-      <div class="phase-head"><span class="pn">Phase 02</span><h3>Inner Bloom</h3><p>Nuôi dưỡng vẻ đẹp bên trong</p></div>
-      <div class="topic"><div class="n">03</div><div><span class="en">The art of self-love</span><h4>Nghệ thuật yêu thương và trân quý chính mình</h4>
+      <div class="phase-head"><span class="bubble"><svg class="ico " aria-hidden="true"><use href="#i-heart"/></svg></span><span class="pn">Phase 02</span><h3>Inner Bloom</h3><p>Nuôi dưỡng vẻ đẹp bên trong</p></div>
+      <div class="topic"><div class="n">03</div><div><span class="en">The art of self-love</span><h4>Yêu thương bản thân là bí mật tạo nên một mối quan hệ tuyệt vời</h4>
         <p>Nàng học cách yêu thương, chấp nhận và trân trọng bản thân; nhận diện nhu cầu của mình, nuôi dưỡng lòng tự trọng và xây dựng những ranh giới lành mạnh.</p>
         <p>Nàng biết quan tâm đến mình mà không cảm thấy ích kỷ; biết yêu thương người khác nhưng không bỏ quên bản thân.</p>
-        <p>Từng bước, nàng trở thành người phụ nữ biết nâng niu chính mình, không phải vì nàng hoàn hảo, mà bởi nàng xứng đáng được yêu thương ngay cả khi chưa hoàn hảo.</p></div></div>
+        <p>Từng bước, nàng trở thành người phụ nữ biết nâng niu chính mình, không phải vì nàng hoàn hảo, mà bởi nàng xứng đáng được yêu thương ngay cả khi chưa hoàn hảo.</p>
+        <p><b>Yêu bản thân không khiến nàng cần tình yêu ít đi. Nó giúp nàng không còn phải đánh đổi chính mình để có được tình yêu.</b></p></div></div>
       <div class="topic"><div class="n">04</div><div><span class="en">Wellness in bloom</span><h4>Nuôi dưỡng sức khỏe, đánh thức vẻ đẹp và sức sống từ bên trong</h4>
         <p>Sức khỏe là tài sản vô giá và là nền móng của một cuộc sống hạnh phúc, thành công và trọn vẹn.</p>
         <p>Nàng khám phá cách nuôi dưỡng sự hài hòa giữa thể chất, cảm xúc, tinh thần và đời sống nội tâm thông qua việc chăm sóc cơ thể, giấc ngủ, dinh dưỡng, vận động phù hợp và những lựa chọn tích cực.</p>
         <p>Để nàng cảm nhận rõ hơn sự tươi tắn, sức sống, vẻ đẹp tự nhiên và nguồn năng lượng tích cực trong cách mình hiện diện mỗi ngày.</p></div></div>
       <div class="topic"><div class="n">05</div><div><span class="en">Emotional beauty</span><h4>Vẻ đẹp của trí tuệ cảm xúc</h4>
         <p>Nàng học cách nhận diện, thấu hiểu và điều hòa cảm xúc; khám phá những nhu cầu phía sau cảm xúc; thực hành phản hồi thay vì phản ứng và giao tiếp bằng sự thấu cảm.</p>
-        <p>Nàng dần hiểu mình hơn, biết cách bày tỏ những điều mình cảm nhận và mong muốn, đồng thời tạo dựng những kết nối sâu sắc, chân thành và tinh tế hơn.</p></div></div>
+        <p>Nàng dần hiểu mình hơn, biết cách bày tỏ những điều mình cảm nhận và mong muốn, đồng thời tạo dựng những kết nối sâu sắc, chân thành và tinh tế hơn.</p>
+        <p>Nàng biết lắng nghe cảm xúc của mình khi ở bên một người, để sáng suốt nhận ra mối quan hệ nào thật sự phù hợp.</p></div></div>
     </div>
 
     <div class="phase">
-      <div class="phase-head"><span class="pn">Phase 03</span><h3>Feminine Bloom</h3><p>Đánh thức vẻ đẹp tính nữ và sức hút riêng</p></div>
+      <div class="phase-head"><span class="bubble"><svg class="ico " aria-hidden="true"><use href="#i-flower"/></svg></span><span class="pn">Phase 03</span><h3>Feminine Bloom</h3><p>Đánh thức vẻ đẹp tính nữ và sức hút riêng</p></div>
       <div class="topic"><div class="n">06</div><div><span class="en">Feminine blossoming</span><h4>Đánh thức vẻ đẹp tính nữ</h4>
         <p>Nàng tìm hiểu về năng lượng tính nữ và kết nối sâu sắc hơn với trái tim, cơ thể của mình.</p>
         <p>Nàng khám phá dòng chảy nữ tính bên trong, nuôi dưỡng sự mềm mại, dịu dàng, cởi mở và khả năng đón nhận.</p>
@@ -348,83 +510,92 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
     </div>
 
     <div class="phase">
-      <div class="phase-head"><span class="pn">Phase 04</span><h3>Life in Bloom</h3><p>Nuôi dưỡng phẩm hạnh và lối sống hướng đến tình yêu đẹp</p></div>
+      <div class="phase-head"><span class="bubble"><svg class="ico " aria-hidden="true"><use href="#i-sprout"/></svg></span><span class="pn">Phase 04</span><h3>Life in Bloom</h3><p>Nuôi dưỡng phẩm hạnh và lối sống hướng đến tình yêu đẹp</p></div>
       <div class="topic"><div class="n">09</div><div><span class="en">Love worthy</span><h4>Nuôi dưỡng phẩm hạnh, nâng cao phẩm giá và lối sống hướng đến tình yêu đẹp</h4>
         <p>Nàng nuôi dưỡng phẩm hạnh, sự chung thủy và lối sống trong sáng, đoan trang theo những giá trị nàng lựa chọn.</p>
         <p>Nàng xây dựng nguyên tắc và ranh giới rõ ràng trong tình yêu; biết trân trọng giá trị bản thân, không duy trì những mối quan hệ mập mờ hay đi ngược lại giá trị sống.</p>
-        <p>Nàng hiểu rõ mình mong muốn điều gì trong một mối quan hệ và tự tin lựa chọn tình yêu phù hợp với những giá trị mà mình gìn giữ.</p></div></div>
+        <p>Nàng hiểu rõ mình mong muốn điều gì trong một mối quan hệ và tự tin lựa chọn tình yêu phù hợp với những giá trị mà mình gìn giữ, dành tình yêu và sự chân thành cho người nghiêm túc, muốn cùng nàng xây dựng một mối quan hệ tốt đẹp và tương lai bền vững.</p></div></div>
+    </div>
+    <div class="cta-band">
+      <p class="quote">Nàng đã sẵn sàng trở thành phiên bản rạng rỡ nhất của chính mình chưa?</p>
+      <a class="btn btn-lg" href="/become-her-dang-ky">Đăng ký tham gia BECOME HER</a>
+      <p class="small"><b data-bh="price">3.300.000 VNĐ</b> · <span data-bh="label">Ưu đãi trong 3 ngày workshop</span> · Chỉ nhận tối đa 20 nàng</p>
     </div>
   </div>
 </section>
+
 
 
 <!-- BONUS -->
-<section class="section">
-  <div class="container">
-    <div class="sec-head"><span class="eyebrow">Bonus</span><h2>Và nàng sẽ không phải <span class="ac">đi một mình…</span></h2>
-      <p>Khi tham gia BECOME HER, nàng còn được trải nghiệm những BONUS đặc biệt.</p></div>
-    <div class="grid g2">
-      <div class="bonus"><span class="en">Bonus 01 · Awaken your beauty</span><h3>Đánh thức vẻ đẹp diện mạo</h3><p>Khám phá nét đẹp riêng, chăm sóc diện mạo và nuôi dưỡng sự tự tin khi xuất hiện.</p><p>Để nàng có thể nhìn mình bằng ánh mắt yêu thương hơn, tự tin hơn với vẻ đẹp tự nhiên và phong thái riêng.</p></div>
-      <div class="bonus"><span class="en">Bonus 02 · The art of makeup</span><h3>Nghệ thuật trang điểm</h3><p>Học cách tạo nên diện mạo tự nhiên, thanh lịch và tươi tắn phù hợp với vẻ đẹp của chính nàng.</p><p>Từ những bước trang điểm thực tế, nàng có thể chăm chút cho diện mạo mỗi ngày và tự tin hơn khi hiện diện trong cuộc sống.</p></div>
-      <div class="bonus"><span class="en">Bonus 03 · Emotional intelligence practice</span><h3>Thực hành trí tuệ cảm xúc</h3><p>Một buổi thực hành giúp nàng đưa những hiểu biết về cảm xúc và nhu cầu vào đời sống thực tế.</p><p>Nàng có cơ hội hiểu mình sâu hơn, thực hành điều hòa cảm xúc, biểu đạt một cách rõ ràng và tinh tế, đồng thời nâng cao khả năng lắng nghe, thấu cảm và kết nối.</p></div>
-      <div class="bonus"><span class="en">Bonus 04 · She Blossom Circle</span><h3>Vòng tròn kết nối cùng Coach My Phương</h3><p>Một không gian gần gũi để nàng chia sẻ, hỏi đáp, khai vấn, được lắng nghe và kết nối với những người phụ nữ cùng hành trình.</p><p>Nàng có cơ hội nhìn lại trải nghiệm của mình qua những góc nhìn mới, nhận sự đồng hành và cùng học hỏi, thực hành, nâng đỡ nhau trên hành trình nở hoa.</p></div>
-    </div>
-  </div>
-</section>
-
-
-<!-- GIFTS -->
 <section class="section alt">
   <div class="container">
-    <div class="sec-head"><span class="eyebrow">Quà tặng</span><h2>4 món quà đồng hành <span class="ac">dành cho nàng</span></h2>
-      <p>Bên cạnh hành trình cốt lõi và các bonus, nàng còn nhận được 4 món quà đặc biệt:</p></div>
+    <div class="sec-head"><span class="eyebrow">Bonus &amp; quà tặng</span><h2>Và nàng sẽ không phải <span class="ac" style="white-space:nowrap">đi một mình…</span></h2>
+      <p>Khi tham gia BECOME HER, nàng còn được tham gia 2 buổi học cùng chuyên gia, nhận 4 món quà đồng hành và một vòng tròn kết nối cùng Coach My Phương.</p></div>
+    <h3 class="sub-h">2 buổi học cùng chuyên gia</h3>
+    <div class="grid g2">
+      <div class="bonus"><img class="bimg" src="img/become-her/bonus-beauty.jpg" alt="Người phụ nữ nhẹ nhàng chăm sóc làn da với serum hồng" loading="lazy" style="object-position:center 28%"><span class="bubble"><svg class="ico " aria-hidden="true"><use href="#i-mirror"/></svg></span><span class="en">Bonus 01 · Awaken your beauty</span><h3>Đánh thức vẻ đẹp diện mạo</h3><p>Khám phá nét đẹp riêng, chăm sóc diện mạo và nuôi dưỡng sự tự tin khi xuất hiện.</p><p>Để nàng có thể nhìn mình bằng ánh mắt yêu thương hơn, tự tin hơn với vẻ đẹp tự nhiên và phong thái riêng.</p></div>
+      <div class="bonus"><img class="bimg" src="img/become-her/bonus-makeup.jpg" alt="Bộ mỹ phẩm trang điểm tông hồng nhẹ" loading="lazy" style="object-position:center"><span class="bubble"><svg class="ico " aria-hidden="true"><use href="#i-lipstick"/></svg></span><span class="en">Bonus 02 · The art of makeup</span><h3>Nghệ thuật trang điểm</h3><p>Học cách tạo nên diện mạo tự nhiên, thanh lịch và tươi tắn phù hợp với vẻ đẹp của chính nàng.</p><p>Từ những bước trang điểm thực tế, nàng có thể chăm chút cho diện mạo mỗi ngày và tự tin hơn khi hiện diện trong cuộc sống.</p></div>
+    </div>
+
+    <h3 class="sub-h" style="margin-top:64px">4 món quà đồng hành dành cho nàng</h3>
     <figure class="photo banner"><img src="https://drive.google.com/thumbnail?id=1X4bsHOw6a2HgD6zgueKsSEl6BNwiIyUg&sz=w1200" alt="Những người phụ nữ cùng nhau quây quần giữa đồng cỏ, cầm những chùm hoa trắng" loading="lazy"><figcaption>She Blossom Community</figcaption></figure>
     <div class="grid g2">
-      <div class="gift"><i>✧</i><div><span class="t">01 · Become Her Workbook</span><b>Workbook đồng hành cùng nàng</b><p>Giúp nàng lưu lại những khám phá, suy ngẫm, trải nghiệm và bài thực hành xuyên suốt hành trình.</p></div></div>
-      <div class="gift"><i>✧</i><div><span class="t">02 · Souletter</span><b>Những lá thư khai mở niềm tin giới hạn</b><p>Những lá thư nhẹ nhàng giúp nàng kết nối với chính mình, nhìn lại hành trình bằng sự dịu dàng và nuôi dưỡng những niềm tin đẹp.</p></div></div>
-      <div class="gift"><i>✧</i><div><span class="t">03 · Exclusive Guided Meditations</span><b>Những bài thiền dẫn độc quyền</b><p>Những trải nghiệm thiền dẫn để nàng dành thời gian quay về với chính mình, thư giãn tâm trí, kết nối với cảm xúc và nuôi dưỡng sự bình an.</p></div></div>
-      <div class="gift"><i>✧</i><div><span class="t">04 · She Blossom Community</span><b>Cộng đồng những người phụ nữ cùng nhau nở hoa</b><p>Một không gian để nàng học hỏi, thực hành, chia sẻ và kết nối với những người phụ nữ cùng hướng đến hạnh phúc và kiến tạo cuộc sống, mối quan hệ tốt đẹp.</p></div></div>
+      <div class="gift"><img class="gimg" src="img/become-her/gift-workbook.jpg" alt="Cuốn sổ hồng bên những đóa hồng" loading="lazy" style="object-position:center"><i><svg class="ico " aria-hidden="true"><use href="#i-notebook"/></svg></i><div><span class="t">01 · Become Her Workbook</span><b>Workbook đồng hành cùng nàng</b><p>Giúp nàng lưu lại những khám phá, suy ngẫm, trải nghiệm và bài thực hành xuyên suốt hành trình.</p></div></div>
+      <div class="gift"><img class="gimg" src="img/become-her/gift-souletter.jpg" alt="Món quà gói giấy caro hồng thắt nơ lụa" loading="lazy" style="object-position:center"><i><svg class="ico " aria-hidden="true"><use href="#i-letter"/></svg></i><div><span class="t">02 · Souletter</span><b>Những lá thư khai mở niềm tin giới hạn</b><p>Những lá thư nhẹ nhàng giúp nàng kết nối với chính mình, nhìn lại hành trình bằng sự dịu dàng và nuôi dưỡng những niềm tin đẹp.</p></div></div>
+      <div class="gift"><img class="gimg" src="img/become-her/gift-meditation.jpg" alt="Người phụ nữ ngồi thiền dưới nắng" loading="lazy" style="object-position:center 30%"><i><svg class="ico " aria-hidden="true"><use href="#i-lotus"/></svg></i><div><span class="t">03 · Exclusive Guided Meditations</span><b>Những bài thiền dẫn độc quyền</b><p>Những trải nghiệm thiền dẫn để nàng dành thời gian quay về với chính mình, thư giãn tâm trí, kết nối với cảm xúc và nuôi dưỡng sự bình an.</p></div></div>
+      <div class="gift"><img class="gimg" src="https://drive.google.com/thumbnail?id=1nOauj2br3G0wFcgbQVfvUsm_x36yuhkW&sz=w900" alt="Đóa tulip hồng nở dịu dàng" loading="lazy" style="object-position:center 40%"><i><svg class="ico " aria-hidden="true"><use href="#i-circle"/></svg></i><div><span class="t">04 · She Blossom Community</span><b>Cộng đồng những người phụ nữ cùng nhau tỏa rạng</b><p>Một không gian để nàng học hỏi, thực hành, chia sẻ và kết nối với những người phụ nữ cùng hướng đến hạnh phúc và kiến tạo cuộc sống, mối quan hệ tốt đẹp.</p></div></div>
+    </div>
+    <h3 class="sub-h" style="margin-top:64px">Và một vòng tròn kết nối dành riêng cho nàng</h3>
+    <div class="grid g2">
+      <div class="bonus"><span class="bubble"><svg class="ico " aria-hidden="true"><use href="#i-users"/></svg></span><span class="en">She Blossom Circle</span><h3>Vòng tròn kết nối cùng Coach My Phương</h3><p>Một không gian gần gũi để nàng chia sẻ, hỏi đáp, khai vấn, được lắng nghe và kết nối với những người phụ nữ cùng hành trình.</p><p>Nàng có cơ hội nhìn lại trải nghiệm của mình qua những góc nhìn mới, nhận sự đồng hành và cùng học hỏi, thực hành, nâng đỡ nhau trên hành trình tỏa rạng.</p></div>
     </div>
   </div>
 </section>
 
-
-<!-- VALUE -->
-<section class="section">
+<!-- OFFER -->
+<section class="section" id="gia">
   <div class="container">
+    <div class="sec-head"><span class="eyebrow">Beta First Edition · Workshop Special</span><h2>Tất cả những điều nàng sẽ <span class="ac" style="white-space:nowrap">nhận được</span></h2></div>
     <div class="value-box">
+      <ul class="stack">
+        <li><b>Hành trình 6 tuần</b><span>9 chuyên đề cốt lõi</span></li>
+        <li><b>2 buổi học cùng chuyên gia</b><span>Đánh thức vẻ đẹp diện mạo · Nghệ thuật trang điểm</span></li>
+        <li><b>4 món quà đồng hành</b><span>Workbook · Souletter · Thiền dẫn · Cộng đồng</span></li>
+        <li><b>Vòng tròn kết nối</b><span>She Blossom Circle cùng Coach My Phương</span></li>
+      </ul>
       <div class="total"><span>Tổng giá trị các thành phần</span><b>8.500.000 VNĐ</b></div>
-      <p class="center" style="margin-top:20px">Một hành trình 6 tuần với 9 chuyên đề cốt lõi, 4 bonus đặc biệt và 4 món quà đồng hành.</p>
-      <p class="center">Nhưng trong lần mở đầu tiên của BECOME HER – phiên bản Beta, mình muốn dành cho nàng một cơ hội đặc biệt.</p>
     </div>
-  </div>
-</section>
+    <figure class="photo arch tall" style="margin:44px auto 34px;max-width:240px"><img src="img/become-her/gift-box-tulip.jpg" alt="Hộp quà gói giấy hồng thắt nơ lụa bên những đóa tulip" loading="lazy"></figure>
+    <p class="center lead" style="max-width:640px;margin:0 auto 28px">Nhưng trong lần mở đầu tiên của BECOME HER – phiên bản Beta, mình muốn dành cho nàng một cơ hội đặc biệt.</p>
 
-<!-- PRICE -->
-<section class="section alt" id="gia">
-  <div class="container">
     <div class="price-card">
       <span class="tag">Beta First Edition · Workshop Special</span>
-      <div class="old">Giá bán thông thường 5.300.000 VNĐ</div>
-      <div class="now">3.300.000 VNĐ</div>
-      <span class="save">Tiết kiệm 2.000.000 VNĐ</span>
-      <p style="margin-top:22px">Ưu đãi đặc biệt dành cho những nàng đăng ký và chuyển khoản trong 3 ngày workshop.</p>
+      <div class="old">Tổng giá trị 8.500.000 VNĐ</div>
+      <div class="now" data-bh="price">3.300.000 VNĐ</div>
+      <span class="save" data-bh="save">Tiết kiệm 5.200.000 VNĐ</span>
+      <a class="btn btn-lg" href="/become-her-dang-ky">Đăng ký BECOME HER – <span data-bh="price">3.300.000 VNĐ</span></a>
+      <p class="fine" data-bh="fine">Ưu đãi trong 3 ngày workshop, dành cho những nàng đăng ký và chuyển khoản trong thời gian này.</p>
     </div>
 
-    <div class="terms">
-      <div class="term"><h4>Ưu đãi workshop chỉ trong 3 ngày</h4><p>Nếu nàng cần thêm thời gian để được tư vấn, nàng có thể nhắn tin để được hỗ trợ và giữ ưu đãi.</p><p>Sau thời gian này, mức giá sẽ chuyển sang 4.300.000 VNĐ trong giai đoạn ưu đãi 7 ngày, trước khi trở về mức giá thông thường 5.300.000 VNĐ.</p></div>
-      <div class="term"><h4>Chỉ tối đa 20 nàng trong phiên bản Beta</h4><p>BECOME HER phiên bản Beta chỉ nhận tối đa 20 nàng, để đảm bảo chất lượng đồng hành và sự hỗ trợ dành cho mỗi người phụ nữ trong hành trình này.</p></div>
-      <div class="term"><h4>Phương thức thanh toán</h4><p>Nàng có thể thanh toán trọn gói hoặc đặt cọc 500.000 VNĐ để giữ mức giá Beta.</p></div>
+    <div class="ladder">
+      <div class="step on" data-bh-step="1"><span>Trong 3 ngày workshop</span><b data-bh="price">3.300.000 VNĐ</b></div>
+      <div class="step" data-bh-step="2"><span>4 ngày tiếp theo</span><b>4.300.000 VNĐ</b></div>
     </div>
-    <div class="center" style="margin-top:36px"><a class="btn btn-lg" href="https://zalo.me/0334793060" target="_blank" rel="noopener">Đăng ký BECOME HER – 3.300.000 VNĐ</a></div>
+    <p class="ladder-note">Sau 7 ngày, link đăng ký sẽ đóng.</p>
+
+    <div class="terms">
+      <div class="term"><span class="bubble"><svg class="ico " aria-hidden="true"><use href="#i-users"/></svg></span><h4>Chỉ tối đa 20 nàng trong phiên bản Beta</h4><p>BECOME HER phiên bản Beta chỉ nhận tối đa 20 nàng, để đảm bảo chất lượng đồng hành và sự hỗ trợ dành cho mỗi người phụ nữ trong hành trình này.</p></div>
+      <div class="term"><span class="bubble"><svg class="ico " aria-hidden="true"><use href="#i-card"/></svg></span><h4>Phương thức thanh toán</h4><p>Nàng có thể thanh toán trọn gói hoặc đặt cọc 500.000 VNĐ để giữ mức giá Beta.</p></div>
+      <div class="term"><span class="bubble"><svg class="ico " aria-hidden="true"><use href="#i-chat"/></svg></span><h4>Cần thêm thời gian?</h4><p>Nếu nàng cần thêm thời gian để được tư vấn, nàng có thể nhắn tin để được hỗ trợ và giữ ưu đãi.</p><a class="linkbtn" href="https://zalo.me/0334793060" target="_blank" rel="noopener">Nhắn tin để được tư vấn</a></div>
+    </div>
   </div>
 </section>
 
 <!-- REFUND -->
-<section class="section">
+<section class="section alt">
   <div class="container">
     <div class="refund">
-      <span class="shield">✧</span>
+      <span class="shield"><svg class="ico " aria-hidden="true"><use href="#i-shield"/></svg></span>
       <span class="eyebrow">Cam kết hoàn tiền</span>
       <h2 style="font-size:clamp(1.4rem,3.4vw,2rem)">Và nàng có thể an tâm khi bắt đầu</h2>
       <p style="margin-top:18px">BECOME HER có chính sách cam kết hoàn tiền nếu nàng tham gia 2 buổi học nhưng cảm thấy không hài lòng với chương trình.</p>
@@ -437,33 +608,86 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
 
 
 <!-- CLOSE -->
-<section class="section alt" id="tham-gia">
+<section class="section" id="tham-gia">
   <div class="letter">
-    <span class="eyebrow center">Lời mời dành cho nàng</span>
-    <p class="script" style="font-size:clamp(1.2rem,2.6vw,1.5rem)">Nàng yêu dấu,</p>
-    <p class="quote" style="margin-top:10px">Có thể nàng đã dành rất nhiều thời gian để chăm sóc người khác, cố gắng trong công việc, mong muốn được yêu thương và tìm kiếm một cuộc sống đẹp hơn.</p>
-    <p class="lead" style="margin-top:20px">Và giờ đây, có lẽ đã đến lúc nàng dành một khoảng không gian cho chính mình.</p>
-    <ul class="wish">
-      <li>Để hiểu mình hơn.</li>
-      <li>Để yêu thương mình nhiều hơn.</li>
-      <li>Để nuôi dưỡng vẻ đẹp, sự tự tin, bình an và sức hút riêng.</li>
-      <li>Để không còn cảm thấy mình cần phải trở thành một ai khác mới xứng đáng được yêu thương.</li>
-    </ul>
-    <figure class="photo arch tall" style="margin:34px auto"><img src="https://drive.google.com/thumbnail?id=1y-ZlOEgxTL2960ixddqzlv47xcMPTkJl&sz=w900" alt="Hai bàn tay nắm lấy nhau, chiếc nhẫn lấp lánh trên ngón tay" loading="lazy"></figure>
-    <p class="quote">Và để khi tình yêu gõ cửa, nàng có thể mở lòng đón nhận bằng <span class="script">một trái tim ấm áp, một tâm thế sáng rõ</span> và sự trân trọng dành cho chính mình.</p>
-    <p style="margin-top:22px">Nếu nàng cảm thấy trái tim mình đang hướng về hành trình này, mình mời nàng trở thành một trong 20 nàng đầu tiên của BECOME HER – Nàng Rạng Rỡ phiên bản Beta.</p>
-    <div class="callout">
-      <span class="upper">Beta First Edition · Workshop Special</span>
-      <p style="margin-top:8px"><b>Ưu đãi workshop chỉ trong 3 ngày · 3.300.000 VNĐ</b></p>
-      <p>Nàng có thể thanh toán trọn gói hoặc đặt cọc 500.000 VNĐ để giữ mức giá Beta.</p>
+    <div class="letter-top">
+      <div>
+        <span class="eyebrow">Lời mời dành cho nàng</span>
+        <p class="script dear">Nàng yêu dấu,</p>
+        <p class="quote">Có thể nàng đã nỗ lực rất nhiều cho công việc và cuộc sống, vẫn luôn mong được yêu thương và hướng đến một cuộc sống đẹp hơn.</p>
+        <p class="lead" style="margin-top:20px">Và giờ đây, có lẽ đã đến lúc nàng dành một khoảng không gian cho chính mình.</p>
+      </div>
+      <figure class="photo arch tall"><img src="https://drive.google.com/thumbnail?id=1y-ZlOEgxTL2960ixddqzlv47xcMPTkJl&sz=w900" alt="Hai bàn tay nắm lấy nhau, chiếc nhẫn lấp lánh trên ngón tay" loading="lazy"></figure>
     </div>
-    <p class="quote" style="margin-top:30px">Hãy để hành trình nở hoa của nàng bắt đầu từ chính hôm nay.</p>
-    <div class="sign">BECOME HER – Nàng Rạng Rỡ</div>
-    <p style="margin-top:6px">Một tình yêu đẹp bắt đầu từ một người phụ nữ hạnh phúc với chính mình. <span style="color:var(--accent)">♡</span></p>
-    <div class="center" style="margin-top:34px"><a class="btn btn-lg" href="https://zalo.me/0334793060" target="_blank" rel="noopener">Đăng ký tham gia BECOME HER</a></div>
+    <ul class="wish">
+      <li><span class="bubble"><svg class="ico" aria-hidden="true"><use href="#i-mirror"/></svg></span><span class="t">Để hiểu mình hơn.</span></li>
+      <li><span class="bubble"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="t">Để yêu thương mình nhiều hơn.</span></li>
+      <li><span class="bubble"><svg class="ico" aria-hidden="true"><use href="#i-flower"/></svg></span><span class="t">Để nuôi dưỡng vẻ đẹp, sự tự tin, bình an và sức hút riêng.</span></li>
+      <li><span class="bubble"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg></span><span class="t">Để không còn cảm thấy mình cần phải trở thành một ai khác mới xứng đáng được yêu thương.</span></li>
+    </ul>
+    <div class="letter-end">
+      <span class="divider">✧ ✧ ✧</span>
+      <p class="quote">Và để khi tình yêu gõ cửa, nàng có thể mở lòng đón nhận bằng</p>
+      <div class="chips"><span>Một trái tim ấm áp</span><span>Một tâm thế sáng rõ</span><span>Sự trân trọng dành cho chính mình</span></div>
+
+      <div class="invite">
+        <div class="num"><b>20</b><small>nàng đầu tiên</small></div>
+        <p>Nếu nàng cảm thấy trái tim mình đang hướng về hành trình này, mình mời nàng trở thành một trong <b>20 nàng đầu tiên</b> của BECOME HER – Nàng Rạng Rỡ phiên bản Beta.</p>
+      </div>
+
+      <div class="newyear">
+        <span class="ny-tag">Năm mới · 2027</span>
+        <p>Năm mới đang đến gần, và đây là <b>cơ hội cuối cùng</b> để nàng bước vào 2027 với <em>một phiên bản mới rạng rỡ</em>, đón chào những điều tốt đẹp, mối quan hệ hạnh phúc đang đến với mình.</p>
+      </div>
+
+      <p class="ready">Nếu nàng đã sẵn sàng, hãy để hành trình tỏa rạng của nàng <span class="script">bắt đầu từ chính hôm nay.</span></p>
+      <div class="sign">BECOME HER – Nàng Rạng Rỡ</div>
+      <p class="tagend">Một tình yêu đẹp bắt đầu từ một người phụ nữ hạnh phúc với chính mình. <span style="color:var(--accent)">♡</span></p>
+      <div class="center" style="margin-top:34px"><a class="btn btn-lg" href="/become-her-dang-ky">Đăng ký tham gia BECOME HER</a><p class="small" style="margin-top:14px;font-size:.88rem"><b data-bh="price">3.300.000 VNĐ</b> · <span data-bh="label">Ưu đãi trong 3 ngày workshop</span> · Thanh toán trọn gói hoặc đặt cọc 500.000 VNĐ</p></div>
+    </div>
   </div>
 </section>
 
+
+<div class="sticky-cta" id="stickyCta" aria-hidden="true">
+  <div class="p"><b data-bh="price">3.300.000 VNĐ</b><span data-bh="short">Ưu đãi 3 ngày · Tối đa 20 nàng</span></div>
+  <a class="btn" href="/become-her-dang-ky">Đăng ký</a>
+</div>
+<script>
+/* Giá hiển thị tự đổi theo ngày (giờ Việt Nam). Giá chính thức luôn do máy chủ tính khi đăng ký. */
+(function(){
+  var T1=new Date('2026-12-15T00:00:00+07:00'), CLOSE=new Date('2026-12-19T00:00:00+07:00'), now=new Date();
+  var tier = now>=CLOSE ? 0 : (now>=T1 ? 2 : 1);
+  if(tier===1) return;
+  function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  if(tier===2){
+    all('[data-bh=price]').forEach(function(e){ e.textContent='4.300.000 VNĐ'; });
+    all('[data-bh=label]').forEach(function(e){ e.textContent='Mức giá 4 ngày tiếp theo'; });
+    all('[data-bh=short]').forEach(function(e){ e.textContent='4 ngày tiếp theo · Tối đa 20 nàng'; });
+    all('[data-bh=save]').forEach(function(e){ e.textContent='Tiết kiệm 4.200.000 VNĐ'; });
+    all('[data-bh=fine]').forEach(function(e){ e.textContent='Mức giá dành cho những nàng đăng ký và chuyển khoản trong 4 ngày tiếp theo, sau đó đóng đăng ký.'; });
+    all('[data-bh-step]').forEach(function(e){ e.classList.toggle('on', e.getAttribute('data-bh-step')==='2'); });
+  } else {
+    all('a[href="/become-her-dang-ky"]').forEach(function(a){ a.href='https://zalo.me/0334793060'; a.target='_blank'; a.rel='noopener'; a.textContent='Đăng ký đã đóng · Nhắn Phương qua Zalo'; });
+    all('[data-bh=label]').forEach(function(e){ e.textContent='Đăng ký đã đóng'; });
+    all('[data-bh=short]').forEach(function(e){ e.textContent='Đăng ký đã đóng'; });
+    all('[data-bh=fine]').forEach(function(e){ e.textContent='Đăng ký BECOME HER phiên bản Beta đã đóng. Nàng nhắn Phương qua Zalo để được hỗ trợ.'; });
+    all('[data-bh-step]').forEach(function(e){ e.classList.remove('on'); });
+    all('.ladder-note').forEach(function(e){ e.textContent='Đăng ký đã đóng.'; });
+  }
+})();
+</script>
+<script>
+(function(){
+  var bar=document.getElementById('stickyCta');
+  var hero=document.getElementById('top'), offer=document.getElementById('gia'), close=document.getElementById('tham-gia');
+  if(!bar||!('IntersectionObserver' in window))return;
+  var vis={hero:true,offer:false,close:false};
+  function upd(){ var hide=vis.hero||vis.offer||vis.close; bar.classList.toggle('show',!hide); bar.setAttribute('aria-hidden',hide?'true':'false'); }
+  function watch(el,key){ if(!el)return; new IntersectionObserver(function(e){vis[key]=e[0].isIntersecting;upd();},{threshold:0.15}).observe(el); }
+  watch(hero,'hero'); watch(offer,'offer'); watch(close,'close');
+})();
+</script>
 
 <footer>
   <b>BECOME HER – NÀNG RẠNG RỠ</b>

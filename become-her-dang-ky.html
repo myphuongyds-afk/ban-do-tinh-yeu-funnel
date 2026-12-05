@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BECOME HER · Đăng ký tham gia</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400..600;1,400..600&family=Manrope:wght@300..700&display=swap" rel="stylesheet">
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '963547762772869');
+fbq('track', 'PageView');
+fbq('track', 'InitiateCheckout', { content_name: 'BECOME HER - Nàng Rạng Rỡ', currency: 'VND' });
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<style>
+  :root {
+    --bg: #FBF5F2; --surface: #FFFFFF; --text: #3A1E2A; --text-muted: #6E5458;
+    --accent: #C65D7B; --accent-deep: #A24565; --accent-soft: rgba(198, 93, 123, 0.12);
+    --border: rgba(58, 30, 42, 0.12); --radius: 14px;
+    --font-h: 'Noto Serif', Georgia, serif; --font-b: 'Manrope', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-variant-numeric: lining-nums; font-family: var(--font-b); background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: inherit; }
+
+  .topbar { padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--font-h); font-weight: 500; }
+  .topbar-inner small { font-family: var(--font-b); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-deep); }
+  .topbar-inner a { text-decoration: none; }
+
+  .page { max-width: 1000px; margin: 0 auto; padding: 32px 20px 60px; }
+  .layout { display: grid; grid-template-columns: 320px 1fr; gap: 28px; align-items: start; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 12px 36px var(--accent-soft); padding: 28px; }
+  .hidden { display: none !important; }
+
+  /* sidebar */
+  .sidebar { position: sticky; top: 20px; }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } .sidebar { position: static; } }
+  .sidebar-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 6px; }
+  .sidebar h2 { font-family: var(--font-h); font-weight: 500; font-size: 1.3rem; margin-bottom: 6px; }
+  .sidebar .sub { font-size: 13.5px; color: var(--text-muted); margin-bottom: 4px; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+  .sidebar-label { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+  .benefit-list { list-style: none; }
+  .benefit-list li { padding: 6px 0 6px 26px; position: relative; font-size: 13.5px; }
+  .benefit-list li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .price-old { color: var(--text-muted); text-decoration: line-through; font-size: 14px; }
+  .price-final { font-family: var(--font-h); font-size: 2rem; font-weight: 500; color: var(--accent-deep); line-height: 1.2; }
+  .price-note { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+  .seats { margin-top: 12px; display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--accent-deep); padding: 5px 12px; border-radius: 999px; }
+
+  /* stepper */
+  .stepper { list-style: none; display: flex; align-items: flex-start; justify-content: space-between; max-width: 640px; margin: 0 auto 26px; padding: 0; }
+  .stepper li { flex: 1; text-align: center; position: relative; font-size: 12.5px; color: var(--text-muted); }
+  .stepper li::before { content: ""; position: absolute; top: 11px; left: -50%; width: 100%; height: 2px; background: var(--border); z-index: 0; }
+  .stepper li:first-child::before { display: none; }
+  .stepper .dot { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border); color: #fff; font-size: 13px; font-weight: 700; }
+  .stepper .lbl { display: block; margin-top: 6px; line-height: 1.3; }
+  .stepper li.active { color: var(--accent-deep); font-weight: 700; }
+  .stepper li.active .dot { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .stepper li.active .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .stepper li.done { color: var(--text); }
+  .stepper li.done .dot { background: var(--accent); border-color: var(--accent); }
+  .stepper li.done::before, .stepper li.active::before { background: var(--accent); }
+
+  /* cards */
+  .step-card { margin-bottom: 20px; }
+  .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .step-num { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-family: var(--font-h); flex-shrink: 0; }
+  .step-num.done { background: #2e7d32; }
+  .step-title { font-family: var(--font-h); font-weight: 500; font-size: 1.15rem; }
+
+  label.f { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+  label.f:first-of-type { margin-top: 0; }
+  input[type=text], input[type=tel], input[type=email] { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; font-family: inherit; background: var(--bg); color: var(--text); }
+  input:focus { outline: none; border-color: var(--accent); }
+
+  .plans { display: grid; gap: 12px; margin: 22px 0 6px; }
+  .plan { display: flex; align-items: flex-start; gap: 12px; padding: 16px; cursor: pointer; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+  .plan:hover { border-color: var(--accent); }
+  .plan.checked { background: var(--accent-soft); border-color: var(--accent); }
+  .plan input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+  .plan-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .plan-name { font-family: var(--font-h); font-weight: 500; font-size: 15px; }
+  .plan-price { color: var(--accent-deep); font-weight: 700; font-size: 16px; white-space: nowrap; }
+  .plan-desc { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+  .plans-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); margin-top: 22px; }
+
+  .cta { width: 100%; background: linear-gradient(135deg, #D97A93 0%, #B5506E 100%); color: #FFF8F6; padding: 16px; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; font-family: var(--font-b); border: none; border-radius: 14px; box-shadow: 0 10px 28px rgba(162,69,101,.25); cursor: pointer; margin-top: 18px; }
+  .cta:hover { opacity: 0.92; }
+  .cta:disabled { background: #b8a8a8; box-shadow: none; cursor: not-allowed; }
+  .error { color: #a93226; font-size: 13px; margin-top: 10px; display: none; }
+  .form-note { text-align: center; font-size: 12.5px; color: var(--text-muted); margin-top: 14px; }
+
+  /* payment */
+  .summary { background: var(--text); color: #fff; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+  .summary-row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 14px; }
+  .summary-total { font-size: 22px; font-weight: 500; font-family: var(--font-h); color: #F0C9C9; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2); margin-top: 8px; }
+  .lead-pay { text-align: center; font-size: 14.5px; color: var(--text-muted); }
+  .qr-section { text-align: center; padding: 20px 0; }
+  .qr-section img { max-width: 260px; width: 100%; border: 4px solid var(--bg); border-radius: 10px; }
+  .info-box { background: #FFF3ED; border: 1px solid var(--accent); padding: 12px 16px; border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
+  .info-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 5px 0; font-size: 14px; }
+  .info-row > span:first-child { white-space: nowrap; padding-right: 10px; }
+  .info-row strong { font-family: monospace; font-size: 15px; }
+  .info-val { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .copy-btn { border: 1px solid var(--accent); color: var(--accent-deep); background: transparent; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 600; font-family: var(--font-b); cursor: pointer; }
+  .copy-btn:hover { background: var(--accent-soft); }
+  .copy-btn.copied { background: #E7F5E9; border-color: #2e7d32; color: #2e7d32; }
+  .pay-note { font-size: 13.5px; color: var(--text-muted); padding: 12px 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); }
+  .status { padding: 14px; text-align: center; border-radius: 8px; font-weight: 600; font-size: 15px; margin-top: 16px; }
+  .status.pending { background: #FDECEC; color: #a93226; }
+  .status.paid { background: #E7F5E9; color: #2e7d32; }
+  .pulse { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: currentColor; margin-right: 8px; vertical-align: middle; animation: pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .help-box { margin-top: 14px; padding: 14px 16px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--border); font-size: 13.5px; line-height: 1.6; }
+  .help-box[hidden] { display: none; }
+  .help-box a { color: var(--accent-deep); font-weight: 700; text-decoration: underline; }
+
+  .notice { text-align: center; padding: 8px 6px; }
+  .notice h2 { font-family: var(--font-h); font-weight: 500; font-size: 1.4rem; margin-bottom: 10px; }
+  .notice p { color: var(--text-muted); margin-bottom: 18px; }
+  .notice a.cta { display: block; text-decoration: none; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner"><a href="/become-her">BECOME HER</a><small>Đăng ký tham gia</small></div></div>
+
+<div class="page">
+  <ol class="stepper" id="stepper" aria-label="Các bước đăng ký">
+    <li class="done"><span class="dot">✓</span><span class="lbl">Chọn hình thức</span></li>
+    <li class="active" id="stInfo"><span class="dot"></span><span class="lbl">Thông tin</span></li>
+    <li id="stPay"><span class="dot"></span><span class="lbl">Thanh toán</span></li>
+    <li id="stDone"><span class="dot"></span><span class="lbl">Hoàn tất</span></li>
+  </ol>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="card sidebar">
+      <div class="sidebar-eyebrow">Beta First Edition</div>
+      <h2>BECOME HER · Nàng Rạng Rỡ</h2>
+      <p class="sub">Hành trình 6 tuần dành riêng cho nàng.</p>
+
+      <hr class="divider">
+      <div class="sidebar-label">Nàng sẽ nhận được</div>
+      <ul class="benefit-list">
+        <li>Hành trình 6 tuần với 9 chuyên đề cốt lõi</li>
+        <li>2 buổi học cùng chuyên gia</li>
+        <li>4 món quà đồng hành: Workbook, Souletter, thiền dẫn, cộng đồng</li>
+        <li>Vòng tròn kết nối cùng Coach My Phương</li>
+        <li>Cam kết hoàn tiền nếu tham gia 2 buổi học mà chưa hài lòng</li>
+      </ul>
+
+      <hr class="divider">
+      <div class="price-old">Tổng giá trị 8.500.000đ</div>
+      <div class="price-final" id="sbPrice">3.300.000đ</div>
+      <div class="price-note" id="sbNote">Ưu đãi trong 3 ngày workshop</div>
+      <span class="seats" id="sbSeats">Chỉ nhận tối đa 20 nàng</span>
+    </div>
+
+    <!-- MAIN -->
+    <div>
+
+      <!-- Closed / full -->
+      <div class="card step-card hidden" id="closedCard">
+        <div class="notice">
+          <h2 id="closedTitle">Cổng đăng ký đã đóng</h2>
+          <p id="closedText">Cảm ơn nàng đã quan tâm đến BECOME HER. Nàng nhắn Phương qua Zalo để được hỗ trợ nhé.</p>
+          <a class="cta" href="https://zalo.me/0334793060" target="_blank" rel="noopener">Nhắn Phương qua Zalo</a>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="card step-card" id="step1Card">
+        <div class="step-head">
+          <div class="step-num" id="step1Num">1</div>
+          <div class="step-title">Thông tin đăng ký</div>
+        </div>
+
+        <form id="orderForm">
+          <label class="f" for="fName">Họ tên *</label>
+          <input type="text" id="fName" name="name" required autocomplete="name">
+
+          <label class="f" for="fPhone">Số điện thoại (Zalo) *</label>
+          <input type="tel" id="fPhone" name="phone" required pattern="[0-9]{10,11}" autocomplete="tel">
+
+          <label class="f" for="fEmail">Email *</label>
+          <input type="email" id="fEmail" name="email" required autocomplete="email">
+
+          <div class="plans-label">Hình thức thanh toán</div>
+          <div class="plans" id="plans">
+            <label class="plan checked" id="planFull">
+              <input type="radio" name="plan" value="FULL" checked>
+              <div style="flex:1">
+                <div class="plan-top"><span class="plan-name">Thanh toán trọn gói</span><span class="plan-price" id="priceFull">3.300.000đ</span></div>
+                <div class="plan-desc">Hoàn tất một lần, giữ chỗ ngay.</div>
+              </div>
+            </label>
+            <label class="plan" id="planDeposit">
+              <input type="radio" name="plan" value="DEPOSIT">
+              <div style="flex:1">
+                <div class="plan-top"><span class="plan-name">Đặt cọc giữ chỗ</span><span class="plan-price">500.000đ</span></div>
+                <div class="plan-desc">Giữ mức giá hiện tại, Phương sẽ nhắn hướng dẫn hoàn tất phần còn lại.</div>
+              </div>
+            </label>
+          </div>
+
+          <button type="submit" class="cta" id="submitBtn">Tiếp tục →</button>
+          <p class="error" id="error"></p>
+        </form>
+        <p class="form-note">Thông tin của nàng được bảo mật, chỉ dùng để xác nhận đăng ký và đồng hành trong chương trình.</p>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="card step-card hidden" id="step2">
+        <div class="step-head">
+          <div class="step-num" id="step2Num">2</div>
+          <div class="step-title">Thanh toán</div>
+        </div>
+
+        <div class="summary">
+          <div class="summary-row"><span id="sumLabel">BECOME HER · Trọn gói</span><span id="sumAmount">3.300.000đ</span></div>
+          <div class="summary-row summary-total"><span>Cần chuyển</span><span id="total">3.300.000đ</span></div>
+        </div>
+
+        <p class="lead-pay">Quét mã QR hoặc chuyển khoản thủ công theo thông tin bên dưới. Đơn được xác nhận tự động trong khoảng 30 giây.</p>
+        <div class="qr-section"><img id="qrImg" alt="QR thanh toán"></div>
+
+        <div class="info-box">
+          <div class="info-row"><span>Ngân hàng</span><strong>VietinBank</strong></div>
+          <div class="info-row"><span>Số TK</span><span class="info-val"><strong>109006855197</strong><button type="button" class="copy-btn" data-copy="109006855197">Sao chép</button></span></div>
+          <div class="info-row"><span>Chủ TK</span><strong>TO THI MY PHUONG</strong></div>
+          <div class="info-row"><span>Nội dung CK</span><span class="info-val"><strong id="ckContent">—</strong><button type="button" class="copy-btn" data-copy-from="ckContent">Sao chép</button></span></div>
+          <div class="info-row"><span>Số tiền</span><span class="info-val"><strong id="amount">—</strong><button type="button" class="copy-btn" data-copy-from="amount" data-digits="1">Sao chép</button></span></div>
+        </div>
+        <p class="pay-note">Nàng giữ nguyên nội dung chuyển khoản để đơn được xác nhận tự động. Trang sẽ tự chuyển bước sau khi nhận được giao dịch.</p>
+
+        <div class="status pending" id="statusBox"><span class="pulse"></span><span id="statusText">Đang chờ giao dịch...</span></div>
+
+        <div class="help-box" id="helpBox" hidden>
+          Nàng đã chuyển khoản mà chưa thấy xác nhận? Nàng nhắn Phương qua
+          <a href="https://zalo.me/0334793060" target="_blank" rel="noopener">Zalo 0334793060</a>
+          kèm <b>ảnh biên lai</b> và <b>email đã đăng ký</b>, Phương sẽ kiểm tra và xác nhận ngay.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbwhcFZbMSiPocvG18UZAj9uGtMVgC9vyKn6zhM4sJPZkrDOWVPnaJqjToAE27eHFim6dA/exec';
+  const BANK_ACCOUNT = '109006855197';
+  const BANK_CODE = 'ICB';
+  const DEPOSIT = 500000;
+  // Mốc giá dự phòng (máy chủ mới là nơi quyết định giá chính thức)
+  const TIER1_UNTIL = new Date('2026-12-15T00:00:00+07:00');
+  const CLOSE_AT = new Date('2026-12-19T00:00:00+07:00');
+
+  function vnd(n) { return Number(n).toLocaleString('en-US').replace(/,/g, '.') + 'đ'; }
+  const $ = (id) => document.getElementById(id);
+
+  let pricing = localPricing();
+  function localPricing() {
+    const now = new Date();
+    if (now >= CLOSE_AT) return { closed: true, tier: 0, price: 0, seatsLeft: 20 };
+    if (now >= TIER1_UNTIL) return { closed: false, tier: 2, price: 4300000, seatsLeft: 20 };
+    return { closed: false, tier: 1, price: 3300000, seatsLeft: 20 };
+  }
+
+  function showClosed(kind) {
+    $('step1Card').classList.add('hidden');
+    $('closedCard').classList.remove('hidden');
+    if (kind === 'FULL') {
+      $('closedTitle').textContent = 'BECOME HER đã đủ 20 nàng';
+      $('closedText').textContent = 'Phiên bản Beta đã nhận đủ số nàng tham gia. Nàng nhắn Phương qua Zalo để được ghi nhận vào danh sách chờ nhé.';
+    }
+  }
+
+  function renderPricing() {
+    if (pricing.closed) { showClosed('CLOSED'); return; }
+    if (pricing.seatsLeft !== undefined && pricing.seatsLeft <= 0) { showClosed('FULL'); return; }
+    $('sbPrice').textContent = vnd(pricing.price);
+    $('priceFull').textContent = vnd(pricing.price);
+    $('sbNote').textContent = pricing.tier === 1
+      ? 'Ưu đãi trong 3 ngày workshop'
+      : 'Mức giá 4 ngày tiếp theo, sau đó đóng đăng ký';
+    if (pricing.seatsLeft && pricing.seatsLeft <= 20) {
+      $('sbSeats').textContent = pricing.seatsLeft < 20 ? 'Còn ' + pricing.seatsLeft + ' chỗ trong 20 nàng' : 'Chỉ nhận tối đa 20 nàng';
+    }
+  }
+  renderPricing();
+  // Lấy giá + số chỗ chính xác từ máy chủ
+  fetch(GAS_URL + '?action=bhPrice').then(r => r.json()).then(j => {
+    if (j && j.success) { pricing = { closed: j.closed, tier: j.tier, price: j.price, seatsLeft: j.seatsLeft }; renderPricing(); }
+  }).catch(() => {});
+
+  // plan cards
+  document.querySelectorAll('input[name=plan]').forEach(r => r.addEventListener('change', () => {
+    document.querySelectorAll('.plan').forEach(p => p.classList.toggle('checked', p.querySelector('input').checked));
+  }));
+
+  // Step 1 submit
+  const submitBtn = $('submitBtn');
+  $('orderForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errEl = $('error');
+    errEl.style.display = 'none';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Đang xử lý...';
+
+    const form = new FormData(e.target);
+    const data = {
+      product: 'BECOMEHER',
+      name: String(form.get('name') || '').trim(),
+      phone: String(form.get('phone') || '').trim(),
+      email: String(form.get('email') || '').trim(),
+      plan: form.get('plan') === 'DEPOSIT' ? 'DEPOSIT' : 'FULL'
+    };
+
+    try {
+      const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify({ action: 'createOrder', data: data }) });
+      const json = await res.json();
+      if (!json.success) {
+        if (json.error === 'CLOSED') { showClosed('CLOSED'); return; }
+        if (json.error === 'FULL') { showClosed('FULL'); return; }
+        throw new Error(json.error || 'Không tạo được đơn');
+      }
+      const order = {
+        orderId: json.orderId, ckContent: json.ckContent, totalAmount: json.totalAmount,
+        plan: json.plan, fullPrice: json.fullPrice, name: data.name, email: data.email, phone: data.phone
+      };
+      try { sessionStorage.setItem('bhOrder', JSON.stringify(order)); } catch (x) {}
+      if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'BECOME HER', value: order.totalAmount, currency: 'VND' });
+
+      $('step1Num').classList.add('done'); $('step1Num').textContent = '✓';
+      $('step1Card').classList.add('hidden');
+      $('step2').classList.remove('hidden');
+      $('step2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setStepper('pay');
+      initPayment(order);
+    } catch (err) {
+      errEl.textContent = 'Lỗi: ' + err.message + '. Nàng vui lòng thử lại hoặc nhắn Phương qua Zalo 0334793060.';
+      errEl.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Tiếp tục →';
+    }
+  });
+
+  function initPayment(order) {
+    const full = 'SEVQR ' + order.ckContent;
+    $('ckContent').textContent = full;
+    $('amount').textContent = vnd(order.totalAmount);
+    $('total').textContent = vnd(order.totalAmount);
+    $('sumAmount').textContent = vnd(order.totalAmount);
+    $('sumLabel').textContent = order.plan === 'DEPOSIT' ? 'BECOME HER · Đặt cọc giữ chỗ' : 'BECOME HER · Trọn gói';
+    $('qrImg').src = 'https://qr.sepay.vn/img?acc=' + BANK_ACCOUNT + '&bank=' + BANK_CODE + '&amount=' + order.totalAmount + '&des=' + encodeURIComponent(full);
+
+    (async function poll() {
+      try {
+        const res = await fetch(GAS_URL + '?action=getStatus&orderId=' + encodeURIComponent(order.orderId));
+        const json = await res.json();
+        if (json.status === 'PAID') {
+          $('statusBox').className = 'status paid';
+          $('statusText').textContent = '✓ Đã nhận giao dịch · Đang chuyển trang...';
+          $('step2Num').classList.add('done'); $('step2Num').textContent = '✓';
+          setStepper('done');
+          setTimeout(() => { window.location.href = '/become-her-xac-nhan'; }, 1500);
+          return;
+        }
+        if (json.status === 'PARTIAL') {
+          $('statusText').textContent = 'Phương đã nhận chuyển khoản nhưng số tiền chưa khớp. Nàng nhắn Phương qua Zalo để được hỗ trợ nhé.';
+          $('helpBox').hidden = false;
+        }
+      } catch (err) { console.error('poll failed', err); }
+      setTimeout(poll, 5000);
+    })();
+
+    setTimeout(() => { if (!$('statusBox').classList.contains('paid')) $('helpBox').hidden = false; }, 120000);
+  }
+
+  function setStepper(state) {
+    const info = $('stInfo'), pay = $('stPay'), fin = $('stDone');
+    function set(el, st) { el.classList.remove('done', 'active'); if (st) el.classList.add(st); el.querySelector('.dot').textContent = st === 'done' ? '✓' : ''; }
+    if (state === 'pay') { set(info, 'done'); set(pay, 'active'); set(fin, ''); }
+    if (state === 'done') { set(info, 'done'); set(pay, 'done'); set(fin, 'active'); }
+  }
+
+  // copy buttons
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest ? e.target.closest('.copy-btn') : null;
+    if (!btn) return;
+    let text = btn.getAttribute('data-copy');
+    const fromId = btn.getAttribute('data-copy-from');
+    if (!text && fromId) {
+      const el = document.getElementById(fromId);
+      text = el ? el.textContent.trim() : '';
+      if (btn.getAttribute('data-digits')) text = text.replace(/\D/g, '');
+    }
+    if (!text || text === '—') return;
+    function done() { btn.textContent = 'Đã chép'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = 'Sao chép'; btn.classList.remove('copied'); }, 1800); }
+    function fallback() {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  });
+</script>
+</body>
+</html>
