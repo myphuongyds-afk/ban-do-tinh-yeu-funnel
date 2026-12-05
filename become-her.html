@@ -82,6 +82,22 @@ b,strong{font-weight:600;color:var(--text)}
 .alt .mk{background:linear-gradient(104deg,rgba(232,110,150,0) 0%,rgba(232,110,150,.4) 3%,rgba(240,140,172,.46) 50%,rgba(232,110,150,.4) 97%,rgba(232,110,150,0) 100%)}
 .hero .hl{}
 /* butterfly quote */
+/* khac biet */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:44px 0 36px;align-items:stretch}
+.vs-card{border-radius:22px;padding:30px 28px}
+.vs-card h3{font-family:var(--font-h);font-weight:500;font-size:1.25rem;line-height:1.4;margin-bottom:10px}
+.vs-sub{font-size:.85rem;font-weight:600;letter-spacing:.05em;color:var(--text-muted);margin-bottom:12px}
+.vs-card ul{list-style:none}
+.vs-card li{position:relative;padding:9px 0 9px 30px;font-size:.96rem;line-height:1.6}
+.vs-no{background:#fff;border:1px dashed rgba(58,30,42,.25)}
+.vs-no h3{color:var(--text-muted)}
+.vs-no li{color:var(--text-muted)}
+.vs-no li::before{content:"\00d7";position:absolute;left:4px;top:5px;font-size:1.3rem;color:#B9A0A6}
+.vs-yes{background:linear-gradient(160deg,#fff 0%,var(--surface-2) 160%);border:1.5px solid rgba(198,93,123,.45);box-shadow:0 22px 56px rgba(162,69,101,.16)}
+.vs-yes li{color:var(--text)}
+.vs-yes li::before{content:"\2713";position:absolute;left:3px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:.7rem;line-height:20px;text-align:center}
+.vs-yes li b{color:var(--accent-deep)}
+.vs-end{max-width:660px;margin:0 auto;font-family:var(--font-h);font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.6}
 .photo.wide{aspect-ratio:16/10;margin:0 0 32px}
 .photo.wide img{border-radius:20px;box-shadow:0 22px 50px rgba(162,69,101,.18)}
 .bq .bimgq{display:block;width:calc(100% + 68px);margin:-46px -34px 26px;aspect-ratio:16/9;object-fit:cover;border-radius:26px 26px 0 0}
@@ -250,6 +266,10 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
 .stack b{font-family:var(--font-h);font-weight:500;font-size:1.05rem;flex:0 0 auto;max-width:46%}
 .stack span{font-size:.9rem;color:var(--text-muted);text-align:right}
 .value-box .total{border-bottom:0;padding:22px 0 0;margin:0}
+.beta-note{display:flex;gap:14px;align-items:flex-start;max-width:640px;margin:26px auto 0;padding:18px 22px;background:linear-gradient(135deg,#fff,var(--surface-2));border:1px solid rgba(197,162,85,.5);border-radius:16px}
+.beta-note .ico{width:26px;height:26px;flex:none;color:var(--gold);margin-top:2px}
+.beta-note p{margin:0;font-size:.97rem;line-height:1.65}
+.beta-note b{color:var(--accent-deep)}
 .ladder-note{text-align:center;margin-top:16px;font-family:var(--font-h);font-style:italic;font-size:1.05rem;color:var(--accent-deep)}
 .ladder{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:560px;margin:34px auto 0}
 .step{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 14px;text-align:center}
@@ -279,7 +299,7 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
   .split.rev .photo{order:0}
   .tall{max-width:320px}
   .banner{aspect-ratio:16/10}
-  .g3,.terms{grid-template-columns:1fr}
+  .g3,.terms,.vs{grid-template-columns:1fr}
   .sticky-cta{display:flex}
   body{padding-bottom:72px}
   .facts{grid-template-columns:repeat(2,1fr)}
@@ -584,6 +604,43 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
   </div>
 </section>
 
+<!-- KHAC BIET -->
+<section class="section" id="khac-biet">
+  <div class="container" style="max-width:980px">
+    <div class="sec-head"><span class="eyebrow">Trải nghiệm học khác biệt</span><h2>Không chỉ thêm kiến thức, mà là <span class="ac">một trải nghiệm</span> dành cho nàng</h2></div>
+    <div class="narrow center" style="max-width:700px">
+      <p class="lead">Phương tin rằng, trong thời đại tràn ngập kiến thức và khóa học, điều nàng cần không còn là biết thêm, mà là một <span class="mk">trải nghiệm học</span> nơi nàng được lắng nghe, được thấu cảm, được nâng đỡ năng lượng và có người đồng hành để thực hành mỗi ngày.</p>
+      <p>Bởi với Phương, <b>tiến trình cảm xúc quan trọng hơn rất nhiều so với nội dung.</b></p>
+    </div>
+
+    <div class="vs">
+      <div class="vs-card vs-no">
+        <h3>Nàng đã học, đã đọc, đã xem rất nhiều, mà vẫn “lại đâu vào đấy”?</h3>
+        <p class="vs-sub">Bởi những cách nàng đã thử thường:</p>
+        <ul>
+          <li>Là những lời giải chung chung, chưa chạm đúng câu chuyện của riêng nàng.</li>
+          <li>Tự học một mình, sau giờ học không có ai đồng hành nên dễ thấy cô đơn.</li>
+          <li>Truyền cảm hứng được vài ngày rồi mọi thứ trở về như cũ.</li>
+          <li>Dừng ở “hiểu” trên lý thuyết, mà chưa chuyển hóa được ở tầng cảm xúc.</li>
+        </ul>
+      </div>
+      <div class="vs-card vs-yes">
+        <h3>BECOME HER là một trải nghiệm học <span class="ac">khác</span></h3>
+        <p class="vs-sub">Nơi nàng được:</p>
+        <ul>
+          <li><b>Đi từ cảm xúc, không chỉ từ lý thuyết:</b> nhận diện và ôm ấp những cảm xúc, niềm tin cũ đang giữ nàng lại.</li>
+          <li><b>Có người đồng hành:</b> Phương, đội ngũ và She Blossom Circle bên cạnh, để nàng không phải đi một mình.</li>
+          <li><b>Thực hành mỗi ngày:</b> workbook, thiền dẫn, souletter nâng đỡ nàng nuôi dưỡng một lối sống tự tin, bình an và rạng rỡ từ bên trong.</li>
+          <li><b>Học cách lắng nghe chính mình:</b> để khi khóa học kết thúc, nàng vẫn biết quay về với bản thân mỗi khi cần.</li>
+          <li><b>Mang giá trị vào đời sống:</b> vào công việc và các mối quan hệ, để chính nàng nhìn thấy mình đã khác.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="center vs-end">Hành trình này không chỉ ở tầng nhận thức, mà còn ở <span class="mk">cảm xúc, lối sống và căn tính</span> của người phụ nữ rạng rỡ mà nàng muốn trở thành.</p>
+  </div>
+</section>
+
 <!-- OFFER -->
 <section class="section" id="gia">
   <div class="container">
@@ -594,6 +651,7 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
         <li><b>2 buổi học cùng chuyên gia</b><span>Đánh thức vẻ đẹp diện mạo · Nghệ thuật trang điểm ứng dụng</span></li>
         <li><b>3 món quà đồng hành</b><span>Workbook · Souletter · Thiền dẫn</span></li>
         <li><b>Vòng tròn kết nối</b><span>She Blossom Circle cùng Coach My Phương</span></li>
+        <li><b>Thành viên tiên phong</b><span>1 trong 20 nàng đầu tiên của cộng đồng · nhận nhiều hỗ trợ giá trị từ Phương và đội ngũ</span></li>
       </ul>
       <div class="total"><span>Tổng giá trị các thành phần</span><b>8.500.000 VNĐ</b></div>
     </div>
@@ -614,6 +672,10 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
       <div class="step" data-bh-step="2"><span>4 ngày tiếp theo</span><b>4.300.000 VNĐ</b></div>
     </div>
     <p class="ladder-note">Sau 7 ngày, link đăng ký sẽ đóng.</p>
+    <div class="beta-note">
+      <svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg>
+      <p><b>Mức phí ưu đãi này chỉ có ở phiên bản Beta.</b> Từ những khóa sau, học phí sẽ được điều chỉnh tăng lên. BECOME HER cũng chỉ mở với số lượng giới hạn trong năm, nên nếu trái tim nàng đang hướng về hành trình này, hãy đăng ký sớm để nàng không phải chờ lâu cho lần mở tiếp theo.</p>
+    </div>
 
     <div class="terms">
       <div class="term"><span class="bubble"><svg class="ico " aria-hidden="true"><use href="#i-users"/></svg></span><h4>Chỉ tối đa 20 nàng trong phiên bản Beta</h4><p>BECOME HER phiên bản Beta chỉ nhận tối đa 20 nàng, để đảm bảo chất lượng đồng hành và sự hỗ trợ dành cho mỗi người phụ nữ trong hành trình này.</p></div>
@@ -664,7 +726,7 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
 
       <div class="invite">
         <div class="num"><b>20</b><small>nàng đầu tiên</small></div>
-        <p>Nếu nàng cảm thấy trái tim mình đang hướng về hành trình này, mình mời nàng trở thành một trong <b>20 nàng đầu tiên</b> của BECOME HER – Nàng Rạng Rỡ phiên bản Beta.</p>
+        <p>Nếu nàng cảm thấy trái tim mình đang hướng về hành trình này, mình mời nàng trở thành một trong <b>20 nàng đầu tiên</b> của BECOME HER – Nàng Rạng Rỡ phiên bản Beta: <b>thành viên tiên phong của cộng đồng</b>, được nhận nhiều hỗ trợ giá trị từ Phương và đội ngũ.</p>
       </div>
 
       <div class="newyear">
