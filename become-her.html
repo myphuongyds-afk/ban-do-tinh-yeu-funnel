@@ -98,6 +98,22 @@ b,strong{font-weight:600;color:var(--text)}
 .vs-yes li::before{content:"\2713";position:absolute;left:3px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:.7rem;line-height:20px;text-align:center}
 .vs-yes li b{color:var(--accent-deep)}
 .vs-end{max-width:660px;margin:0 auto;font-family:var(--font-h);font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.6}
+/* testimonial */
+.testi{columns:2;column-gap:20px;margin-top:8px}
+.testi figure{break-inside:avoid;margin:0 0 20px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--border);box-shadow:0 14px 36px rgba(162,69,101,.12)}
+.testi img{display:block;width:100%;height:auto}
+.story{margin-top:56px}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px}
+.story-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:26px 26px 24px;box-shadow:0 14px 36px rgba(162,69,101,.12);margin:0}
+.story-card .ico{width:26px;height:26px;color:var(--accent);margin-bottom:12px}
+.story-card p{font-size:.97rem;line-height:1.75;margin:0}
+.story-long{margin:22px 0 0;padding:30px 34px;border-radius:22px;background:linear-gradient(135deg,#D97A93 0%,#A24565 100%);color:#FFF8F6;box-shadow:0 20px 48px rgba(162,69,101,.26)}
+.story-long p{margin:0;font-family:var(--font-h);font-style:italic;font-size:clamp(1.02rem,2.2vw,1.2rem);line-height:1.75;color:#FFF8F6}
+.me{margin-top:64px;text-align:center}
+.me-line{max-width:640px;margin:6px auto 28px;font-family:var(--font-h);font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.55}
+.me-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.me-grid figure{margin:0;aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;box-shadow:0 20px 44px rgba(162,69,101,.18)}
+.me-grid img{width:100%;height:100%;object-fit:cover;display:block}
 .photo.wide{aspect-ratio:16/10;margin:0 0 32px}
 .photo.wide img{border-radius:20px;box-shadow:0 22px 50px rgba(162,69,101,.18)}
 .bq .bimgq{display:block;width:calc(100% + 68px);margin:-46px -34px 26px;aspect-ratio:16/9;object-fit:cover;border-radius:26px 26px 0 0}
@@ -300,6 +316,10 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
   .tall{max-width:320px}
   .banner{aspect-ratio:16/10}
   .g3,.terms,.vs{grid-template-columns:1fr}
+  .testi{columns:1}
+  .story-grid{grid-template-columns:1fr}
+  .story-long{padding:24px 22px}
+  .me-grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .sticky-cta{display:flex}
   body{padding-bottom:72px}
   .facts{grid-template-columns:repeat(2,1fr)}
@@ -638,6 +658,47 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
     </div>
 
     <p class="center vs-end">Hành trình này không chỉ ở tầng nhận thức, mà còn ở <span class="mk">cảm xúc, lối sống và căn tính</span> của người phụ nữ rạng rỡ mà nàng muốn trở thành.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="section alt" id="testimonial">
+  <div class="container" style="max-width:980px">
+    <div class="sec-head"><span class="eyebrow">Testimonial</span><h2>Những cô gái Phương <span class="ac" style="white-space:nowrap">đã đồng hành</span></h2></div>
+    <div class="testi">
+      <figure><img src="img/become-her/testi-card.jpg" alt="Những chia sẻ của học viên sau các buổi học cùng My Phương" loading="lazy"></figure>
+      <figure><img src="img/become-her/testi-chat-2.jpg" alt="Tin nhắn của học viên: đang đứng ở cánh cửa mới và bước ra khỏi hành trình cũ" loading="lazy"></figure>
+      <figure><img src="img/become-her/testi-chat-1.jpg" alt="Tin nhắn của học viên chia sẻ về buổi hẹn thành công" loading="lazy"></figure>
+      <figure><img src="img/become-her/testi-chat-3.jpg" alt="Tin nhắn của học viên: cảm được nguồn năng lượng hạnh phúc" loading="lazy"></figure>
+    </div>
+
+    <div class="story">
+      <span class="eyebrow center">Chia sẻ từ một học viên</span>
+      <div class="story-grid">
+        <blockquote class="story-card">
+          <svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>
+          <p>Mối quan hệ với gia đình cải thiện hơn, mình dần hòa thuận trong cuộc sống chung với mẹ và em gái, bớt đi nhiều những bất hòa lặt vặt. Cảm thấy yêu thương nhau và ngọt ngào với nhau hơn. Mình biết ơn mẹ vì đã không chê trách mình mà sẵn sàng chăm sóc mình trong thời gian mình chông chênh này, cũng gần 10 tháng rồi ấy.</p>
+        </blockquote>
+        <blockquote class="story-card">
+          <svg class="ico" aria-hidden="true"><use href="#i-flower"/></svg>
+          <p>Mình đã ứng dụng tính nữ tốt hơn khi đi date, dù là đợt này mình rất hiếm khi đi date, nhưng tâm thế của mình đã hoàn toàn khác. Mình không còn gồng hay cố điều hướng các anh, mà cởi mở đón nhận sự thể hiện của các anh, lắng nghe trái tim để rõ ràng cảm xúc của mình.</p>
+        </blockquote>
+      </div>
+      <blockquote class="story-long">
+        <p>Mình luôn tin là mình xứng đáng được hạnh phúc, và nhờ vào niềm tin ấy mà mình đi được tới ngày hôm nay, gặp được chị My Phương định hình và giúp mình hiểu rõ mong muốn nội tâm. Và nhờ học cách biết ơn, mình ngày càng hiểu rõ hơn hạnh phúc thực sự với mình là một cuộc sống nhẹ nhàng, bên cạnh những người yêu thương, được đồng hành, nâng đỡ, có một công việc tạo ra giá trị thực sự mà không ngốn quá nhiều thời gian trong ngày, cảm giác được tạo ra giá trị cho cộng đồng.</p>
+      </blockquote>
+    </div>
+
+    <div class="me">
+      <span class="eyebrow center">Là mình</span>
+      <p class="me-line">Với hiện thân <span class="mk">rạng rỡ, hạnh phúc, tin tưởng vào bản thân</span>, và trải nghiệm một cuộc sống mới phong phú.</p>
+      <div class="me-grid">
+        <figure><img src="img/become-her/phuong-forest.jpg" alt="My Phương bên dòng suối giữa rừng" loading="lazy" style="object-position:center 30%"></figure>
+        <figure><img src="img/become-her/phuong-beach.jpg" alt="My Phương ngồi trên bãi biển lúc hoàng hôn" loading="lazy" style="object-position:center 70%"></figure>
+        <figure><img src="img/become-her/phuong-road.jpg" alt="My Phương mỉm cười, dạo bước trên con đường nhỏ giữa đồng cỏ" loading="lazy" style="object-position:center"></figure>
+        <figure><img src="img/become-her/phuong-walk.jpg" alt="My Phương dạo bước bên hàng hoa giấy" loading="lazy" style="object-position:35% center"></figure>
+      </div>
+    </div>
   </div>
 </section>
 
