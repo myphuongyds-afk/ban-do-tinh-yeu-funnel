@@ -99,6 +99,15 @@ h2 .bh,h3 .bh{color:var(--accent)}
 .vs-yes li{color:var(--text)}
 .vs-yes li::before{content:"\2713";position:absolute;left:3px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:.7rem;line-height:20px;text-align:center}
 .vs-yes li b{color:var(--accent-deep)}
+.hw-h{margin:46px 0 18px;text-align:center;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.4}
+.hw{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px;counter-reset:hw}
+.hw li{counter-increment:hw;position:relative;background:#fff;border:1px solid rgba(198,93,123,.2);border-radius:18px;padding:18px 20px 18px 66px;line-height:1.65;color:var(--text-muted);box-shadow:0 10px 26px rgba(162,69,101,.07)}
+.hw li::before{content:counter(hw,decimal-leading-zero);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;font-family:var(--font-h);font-size:.9rem;line-height:36px;text-align:center}
+.hw li b{display:block;font-family:var(--font-h);font-weight:600;font-size:1.04rem;line-height:1.45;color:var(--text);margin-bottom:3px}
+.hw li:last-child{grid-column:1/-1;background:linear-gradient(135deg,#D97A93 0%,#A24565 100%);border:0;color:#FFF8F6;box-shadow:0 18px 40px rgba(162,69,101,.26)}
+.hw li:last-child b{color:#fff;font-size:1.15rem;margin:0;padding-top:6px}
+.hw li:last-child::before{background:#fff;color:var(--accent-deep)}
+@media(max-width:640px){.hw{grid-template-columns:1fr}.hw li{padding:16px 16px 16px 58px}.hw li::before{left:14px}}
 .fw{max-width:860px;margin:0 auto;display:grid;gap:16px}
 .fw-item{display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:22px;padding:26px 28px;border:1px solid rgba(198,93,123,.18);box-shadow:0 14px 38px rgba(162,69,101,.09)}
 .fw-no{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;font-family:var(--font-h);font-size:1.1rem;line-height:48px;text-align:center;box-shadow:0 8px 20px rgba(162,69,101,.28)}
@@ -449,6 +458,18 @@ footer em{display:block;font-style:normal;text-transform:none;letter-spacing:.02
       <li>Học cách đón nhận yêu thương mà vẫn giữ được sự tự chủ và ranh giới.</li>
       <li>Nuôi dưỡng phẩm hạnh, nguyên tắc sống và những tiêu chuẩn hướng đến một tình yêu đẹp.</li>
     </ul>
+    <h3 class="hw-h"><span class="bh">BECOME HER – NÀNG RẠNG RỠ</span> là hành trình giúp nàng:</h3>
+    <ol class="hw">
+      <li><b>Trở về với cơ thể và cảm xúc</b>của mình, lắng nghe và thấu hiểu chính mình.</li>
+      <li><b>Mềm mại nhưng có ranh giới</b>dịu dàng mà vẫn vững vàng.</li>
+      <li><b>Xây dựng nội lực vững vàng</b>bình an, tự tin và đủ vững để đi qua mọi thăng trầm của cuộc sống.</li>
+      <li><b>Đón nhận thay vì kiểm soát</b>tin tưởng và mở lòng với những điều tốt đẹp đang đến.</li>
+      <li><b>Giao tiếp từ trái tim</b>nhẹ nhàng, chân thành và đầy sức hút.</li>
+      <li><b>Thực hành lối sống trong sạch</b>nuôi dưỡng thân, tâm và những mối quan hệ lành mạnh.</li>
+      <li><b>Rạng rỡ trong phong cách, thần thái và đời sống</b>tỏa sáng từ bên trong ra ngoài.</li>
+      <li><b>Vun bồi niềm tin rằng mình xứng đáng</b>được yêu thương, trân trọng và hạnh phúc, đúng như chính nàng là.</li>
+      <li><b>Trở thành người phụ nữ mà chính mình cũng muốn yêu.</b></li>
+    </ol>
     <div class="callout" style="margin-top:40px">
       <p>Sức hút thật sự không đến từ việc cố gắng trở nên thu hút hơn trong mắt một ai đó.</p>
       <p><b>Đây là hành trình để nàng trở thành người phụ nữ mà chính nàng yêu mến, tự hào và hạnh phúc khi được sống trong con người ấy:</b> một người phụ nữ rạng rỡ từ bên trong và sẵn sàng đón nhận một tình yêu mà nàng xứng đáng.</p>
