@@ -162,7 +162,7 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
       <hr class="divider">
       <div class="sidebar-label">Nàng sẽ nhận được</div>
       <ul class="benefit-list">
-        <li>Hành trình 6 tuần với 9 chuyên đề cốt lõi</li>
+        <li>Hành trình 6 tuần với 8 chuyên đề cốt lõi</li>
         <li>2 buổi học cùng chuyên gia</li>
         <li>3 món quà đồng hành: Workbook, Souletter, thiền dẫn</li>
         <li>Vòng tròn kết nối cùng Coach My Phương</li>
@@ -214,13 +214,6 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
                 <div class="plan-desc">Hoàn tất một lần, giữ chỗ ngay.</div>
               </div>
             </label>
-            <label class="plan" id="planDeposit">
-              <input type="radio" name="plan" value="DEPOSIT">
-              <div style="flex:1">
-                <div class="plan-top"><span class="plan-name">Đặt cọc giữ chỗ</span><span class="plan-price">500.000đ</span></div>
-                <div class="plan-desc">Giữ mức giá hiện tại, Phương sẽ nhắn hướng dẫn hoàn tất phần còn lại.</div>
-              </div>
-            </label>
           </div>
 
           <button type="submit" class="cta" id="submitBtn">Tiếp tục →</button>
@@ -270,7 +263,6 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbwhcFZbMSiPocvG18UZAj9uGtMVgC9vyKn6zhM4sJPZkrDOWVPnaJqjToAE27eHFim6dA/exec';
   const BANK_ACCOUNT = '109006855197';
   const BANK_CODE = 'ICB';
-  const DEPOSIT = 500000;
   // Mốc giá dự phòng (máy chủ mới là nơi quyết định giá chính thức)
   const TIER1_UNTIL = new Date('2026-12-15T00:00:00+07:00');
   const CLOSE_AT = new Date('2026-12-19T00:00:00+07:00');
@@ -333,7 +325,7 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
       name: String(form.get('name') || '').trim(),
       phone: String(form.get('phone') || '').trim(),
       email: String(form.get('email') || '').trim(),
-      plan: form.get('plan') === 'DEPOSIT' ? 'DEPOSIT' : 'FULL'
+      plan: 'FULL'
     };
 
     try {
@@ -371,7 +363,7 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
     $('amount').textContent = vnd(order.totalAmount);
     $('total').textContent = vnd(order.totalAmount);
     $('sumAmount').textContent = vnd(order.totalAmount);
-    $('sumLabel').textContent = order.plan === 'DEPOSIT' ? 'BECOME HER · Đặt cọc giữ chỗ' : 'BECOME HER · Trọn gói';
+    $('sumLabel').textContent = 'BECOME HER · Trọn gói';
     $('qrImg').src = 'https://qr.sepay.vn/img?acc=' + BANK_ACCOUNT + '&bank=' + BANK_CODE + '&amount=' + order.totalAmount + '&des=' + encodeURIComponent(full);
 
     (async function poll() {
