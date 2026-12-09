@@ -172,7 +172,7 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
       <hr class="divider">
       <div class="price-old">Tổng giá trị 8.500.000đ</div>
       <div class="price-final" id="sbPrice">3.300.000đ</div>
-      <div class="price-note" id="sbNote">Ưu đãi trong 3 ngày workshop</div>
+      <div class="price-note" id="sbNote">Ưu đãi đến hết ngày 15/12</div>
       <span class="seats" id="sbSeats">Chỉ nhận tối đa 20 nàng</span>
     </div>
 
@@ -264,8 +264,7 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
   const BANK_ACCOUNT = '109006855197';
   const BANK_CODE = 'ICB';
   // Mốc giá dự phòng (máy chủ mới là nơi quyết định giá chính thức)
-  const TIER1_UNTIL = new Date('2026-12-15T00:00:00+07:00');
-  const CLOSE_AT = new Date('2026-12-19T00:00:00+07:00');
+  const CLOSE_AT = new Date('2026-12-16T00:00:00+07:00'); // đóng hết ngày 15/12
 
   function vnd(n) { return Number(n).toLocaleString('en-US').replace(/,/g, '.') + 'đ'; }
   const $ = (id) => document.getElementById(id);
@@ -274,7 +273,6 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
   function localPricing() {
     const now = new Date();
     if (now >= CLOSE_AT) return { closed: true, tier: 0, price: 0, seatsLeft: 20 };
-    if (now >= TIER1_UNTIL) return { closed: false, tier: 2, price: 4300000, seatsLeft: 20 };
     return { closed: false, tier: 1, price: 3300000, seatsLeft: 20 };
   }
 
@@ -292,9 +290,7 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
     if (pricing.seatsLeft !== undefined && pricing.seatsLeft <= 0) { showClosed('FULL'); return; }
     $('sbPrice').textContent = vnd(pricing.price);
     $('priceFull').textContent = vnd(pricing.price);
-    $('sbNote').textContent = pricing.tier === 1
-      ? 'Ưu đãi trong 3 ngày workshop'
-      : 'Mức giá 4 ngày tiếp theo, sau đó đóng đăng ký';
+    $('sbNote').textContent = 'Ưu đãi đến hết ngày 15/12';
     if (pricing.seatsLeft && pricing.seatsLeft <= 20) {
       $('sbSeats').textContent = pricing.seatsLeft < 20 ? 'Còn ' + pricing.seatsLeft + ' chỗ trong 20 nàng' : 'Chỉ nhận tối đa 20 nàng';
     }
