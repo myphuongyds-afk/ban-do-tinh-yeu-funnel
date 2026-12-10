@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Đăng Ký Khai Vấn Chiến Lược 1:1</title>
+<title>Hành Trình Đồng Hành 16 Tuần · Đặt Cuộc Gọi Khai Vấn 1:1</title>
 <meta name="description" content="Đăng ký Phiên Khai vấn chiến lược 1:1 cùng đội ngũ My Phương.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,33 @@ b, strong { font-weight: 600; }
 .step-card p { font-size: 16px; line-height: 1.65; }
 @media (max-width: 600px) { .step-card { padding: 22px 20px; gap: 16px; } .step-card .n { flex-basis: 38px; width: 38px; height: 38px; font-size: 17px; } }
 
+/* Trong cuộc gọi: 6 thẻ nhỏ (nền trắng) */
+.call-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; }
+@media (max-width: 600px) { .call-grid { grid-template-columns: 1fr; } }
+.call-item { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border-radius: 20px; background: var(--light); border: 1px solid var(--line); font-family: var(--font-h); font-size: 18px; line-height: 1.4; }
+.call-item .n { flex: 0 0 auto; font-size: 20px; color: var(--accent); }
+.note { text-align: center; font-style: italic; max-width: 640px; margin: 36px auto 0; }
+
+/* Lời mời đồng hành + hành trình 16 tuần (nền tối, thẻ trong mờ như mẫu) */
+.offer-lead { text-align: center; max-width: 680px; margin: 0 auto; }
+.offer-lead p { margin-bottom: 18px; }
+.offer-lead .big { font-family: var(--font-h); font-size: 22px; line-height: 1.5; color: var(--on-dark); }
+.offer-lead .quote { font-family: var(--font-h); font-style: italic; font-size: 20px; color: var(--hl-dark); margin-top: 6px; }
+.sub-head { text-align: center; margin: 72px 0 36px; }
+.sub-head h3 { font-size: 28px; color: var(--on-dark); margin-top: 12px; }
+.sub-head p { max-width: 600px; margin: 10px auto 0; }
+.phases { display: grid; gap: 20px; list-style: none; }
+.phase { padding: 28px; border-radius: 24px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .12); }
+.phase .tag { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.phase .tag .n { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rose); color: var(--hl-dark); font-family: var(--font-h); font-size: 18px; display: flex; align-items: center; justify-content: center; }
+.phase .tag .wk { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--rose); }
+.phase h4 { font-family: var(--font-h); font-weight: 400; font-size: 22px; color: var(--on-dark); margin-bottom: 8px; }
+.phase p { font-size: 16px; line-height: 1.65; }
+.phase .result { margin-top: 10px; color: var(--hl-dark); }
+.dest { text-align: center; max-width: 680px; margin: 36px auto 0; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .12); }
+.dest b { color: var(--on-dark); font-weight: 600; }
+@media (max-width: 600px) { .phase { padding: 22px 20px; } .offer-lead .big { font-size: 19px; } .sub-head h3 { font-size: 24px; } }
+
 /* Form: thẻ trắng bo 24px nằm trên nền tối */
 .form-card { background: var(--white); color: var(--text); border-radius: 24px; padding: 48px 44px; box-shadow: 0 24px 60px rgba(0, 0, 0, .18); }
 .form-card p { color: #6E5458; }
@@ -138,57 +165,219 @@ b, strong { font-weight: 600; }
 /* Chân trang */
 .foot { padding: 52px 16px; text-align: center; background: var(--white); }
 .foot .meta { margin-top: 14px; color: #6E5458; }
+
+/* ===== v4: khung trang ứng tuyển hành trình 16 tuần ===== */
+.hero .personal { font-family: var(--font-h); font-style: italic; font-size: 19px; line-height: 1.6; color: var(--on-dark-80); max-width: 640px; margin: 0 auto 30px; }
+.hero .promise-q { font-family: var(--font-h); font-size: 21px; color: var(--hl-dark); max-width: 640px; margin: 22px auto 0; }
+.narrow { max-width: 680px; margin: 0 auto; }
+
+/* Câu chuyện của Phương */
+.story p { color: var(--text); margin-bottom: 18px; }
+.story .greet { font-family: var(--font-h); font-size: 30px; line-height: 1.35; margin-bottom: 26px; }
+.story .beat { font-family: var(--font-h); font-size: 22px; color: var(--accent); margin: 30px 0; }
+.story ul { list-style: none; margin: 6px 0 24px; display: grid; gap: 10px; }
+.story ul li { padding-left: 26px; position: relative; color: var(--text); }
+.story ul li::before { content: ''; position: absolute; left: 4px; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
+.story .need li::before { background: var(--accent); }
+.story .bridge { font-family: var(--font-h); font-size: 21px; color: var(--accent); margin-top: 8px; }
+.creds { margin-top: 44px; padding: 28px; border-radius: 24px; background: var(--light); border: 1px solid var(--line); }
+.creds h3 { font-size: 20px; margin-bottom: 14px; }
+.creds ul { margin: 0; }
+.creds li { font-size: 16px; }
+.quote-card { margin: 40px 0 0; padding: 30px 32px; border-left: 3px solid var(--rose); background: var(--accent-soft); border-radius: 0 20px 20px 0; }
+.quote-card p { font-family: var(--font-h); font-style: italic; font-size: 19px; line-height: 1.6; margin: 0; }
+.quote-card .by { font-family: var(--font-b); font-style: normal; font-size: 14px; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-top: 14px; }
+
+/* Bạn đã cố gắng rất nhiều: hàng "đã thử → kết quả" */
+.tries { display: grid; gap: 12px; list-style: none; }
+.try { display: grid; grid-template-columns: 1fr 24px 1.2fr; align-items: center; gap: 14px; padding: 18px 22px; border-radius: 18px; background: var(--white); border: 1px solid var(--line); font-size: 16px; }
+.try .did { font-weight: 600; }
+.try .arrow { color: var(--accent); text-align: center; }
+.try .got { color: #6E5458; }
+@media (max-width: 600px) { .try { grid-template-columns: 1fr; gap: 4px; } .try .arrow { display: none; } }
+.punch { text-align: center; font-family: var(--font-h); font-size: 26px; line-height: 1.4; margin: 44px auto 0; max-width: 640px; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; margin-top: 44px; }
+@media (max-width: 700px) { .pillars { grid-template-columns: 1fr; } }
+.pillar { padding: 26px 24px; border-radius: 24px; background: var(--white); border: 1px solid var(--line); text-align: center; }
+.pillar .n { font-family: var(--font-h); font-size: 28px; color: var(--accent); }
+.pillar p { font-family: var(--font-h); font-size: 19px; line-height: 1.45; color: var(--text); margin-top: 8px; }
+
+/* Thẻ trong mờ trên nền tối (dùng chung) */
+.glass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; }
+@media (max-width: 600px) { .glass-grid { grid-template-columns: 1fr; } }
+.glass { padding: 26px; border-radius: 24px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .12); }
+.glass h4 { font-family: var(--font-h); font-weight: 400; font-size: 20px; color: var(--on-dark); margin-bottom: 8px; }
+.glass p { font-size: 16px; line-height: 1.65; }
+.glass .ic { font-family: var(--font-h); font-size: 18px; color: var(--hl-dark); margin-bottom: 10px; }
+.outcome-list { list-style: none; display: grid; gap: 12px; max-width: 700px; margin: 0 auto; }
+.outcome-list li { padding: 16px 20px 16px 52px; position: relative; border-radius: 16px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .1); color: var(--on-dark-80); font-size: 17px; }
+.outcome-list li::before { content: '✓'; position: absolute; left: 20px; top: 15px; color: var(--hl-dark); font-weight: 700; }
+
+/* Dành cho / chưa phù hợp */
+.fit { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 700px) { .fit { grid-template-columns: 1fr; } }
+.fit-col { padding: 30px 28px; border-radius: 24px; border: 1px solid var(--line); }
+.fit-col.yes { background: var(--accent-soft); border-color: #F1C9D3; }
+.fit-col.no { background: var(--light); }
+.fit-col h3 { font-size: 21px; margin-bottom: 16px; }
+.fit-col ul { list-style: none; display: grid; gap: 12px; }
+.fit-col li { position: relative; padding-left: 30px; font-size: 16px; line-height: 1.6; }
+.fit-col.yes li::before { content: '✓'; position: absolute; left: 4px; color: var(--accent); font-weight: 700; }
+.fit-col.no li::before { content: '–'; position: absolute; left: 6px; color: #9C7E80; font-weight: 700; }
+.fit-col.no li { color: #6E5458; }
+
+/* Lộ trình: tên giai đoạn tiếng Anh nhỏ */
+.phase .en { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-70); margin-left: auto; }
+
+/* Quyền lợi */
+.numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 40px; }
+@media (max-width: 700px) { .numbers { grid-template-columns: 1fr 1fr; } }
+.num-card { text-align: center; padding: 22px 12px; border-radius: 20px; background: var(--white); border: 1px solid var(--line); }
+.num-card b { display: block; font-family: var(--font-h); font-weight: 400; font-size: 40px; line-height: 1.1; color: var(--accent); }
+.num-card span { font-size: 14px; line-height: 1.5; color: #6E5458; display: block; margin-top: 6px; }
+.perks { display: grid; gap: 14px; list-style: none; }
+.perk { display: flex; gap: 20px; align-items: flex-start; padding: 24px 26px; border-radius: 24px; background: var(--white); border: 1px solid var(--line); }
+.perk .n { flex: 0 0 auto; font-family: var(--font-h); font-size: 15px; letter-spacing: .1em; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 4px 12px; margin-top: 2px; }
+.perk h3 { font-size: 19px; line-height: 1.4; margin-bottom: 6px; }
+.perk p { font-size: 16px; line-height: 1.6; color: #6E5458; }
+@media (max-width: 600px) { .perk { flex-direction: column; gap: 10px; padding: 22px 20px; } }
+
+/* Lời đề nghị */
+.offer-text p { color: var(--text); margin-bottom: 18px; }
+.offer-text .sig { margin-top: 10px; }
+
+/* Câu hỏi thường gặp */
+.faq { max-width: 720px; margin: 0 auto; display: grid; gap: 12px; }
+.faq details { border-radius: 18px; background: var(--white); border: 1px solid var(--line); padding: 0 24px; }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 30px 20px 0; position: relative; font-family: var(--font-h); font-size: 18px; line-height: 1.45; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 0; top: 16px; font-size: 24px; color: var(--accent); font-family: var(--font-b); }
+.faq details[open] summary::after { content: '−'; }
+.faq details p { font-size: 16px; line-height: 1.65; color: #6E5458; padding-bottom: 20px; }
+
+/* ===== v5: câu chuyện, từ→đến, cam kết, đọc kỹ, thanh cố định ===== */
+.stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 860px) { .stories { grid-template-columns: 1fr; } }
+.story-card { display: flex; flex-direction: column; padding: 28px 26px; border-radius: 24px; background: var(--light); border: 1px solid var(--line); }
+.story-card .words { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
+.story-card blockquote { font-family: var(--font-h); font-size: 19px; line-height: 1.5; color: var(--text); margin-bottom: 14px; }
+.story-card p { font-size: 15px; line-height: 1.65; color: #6E5458; flex: 1; }
+.story-card .who { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+.story-card .who b { font-family: var(--font-h); font-weight: 400; font-size: 18px; }
+.story-card .who span { font-size: 13px; color: #9C7E80; }
+.text-link { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+.light-sub { margin: 60px 0 22px; }
+.fb-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 600px) { .fb-strip { grid-template-columns: 1fr 1fr; gap: 10px; } }
+.fb-strip img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); background: var(--light); display: block; }
+.disclaim { text-align: center; font-size: 13px; font-style: italic; color: #9C7E80; max-width: 620px; margin: 22px auto 0; }
+
+.shift { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+.shift-head, .shift-row { display: grid; grid-template-columns: 1fr 28px 1fr; gap: 14px; align-items: center; }
+.shift-head span { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--rose); padding: 0 20px; }
+.shift-row .from, .shift-row .to { padding: 16px 20px; border-radius: 16px; font-size: 16px; line-height: 1.55; }
+.shift-row .from { background: rgba(255, 255, 255, .03); border: 1px dashed rgba(255, 255, 255, .18); color: var(--on-dark-70); }
+.shift-row .to { background: rgba(245, 201, 210, .12); border: 1px solid rgba(245, 201, 210, .35); color: var(--on-dark); }
+.shift-row .to-arrow { text-align: center; color: var(--hl-dark); font-size: 20px; }
+@media (max-width: 600px) {
+  .shift-head { display: none; }
+  .shift-row { grid-template-columns: 1fr; gap: 6px; padding-bottom: 8px; }
+  .shift-row .to-arrow { transform: rotate(90deg); line-height: 1; }
+}
+
+.pledge { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 700px) { .pledge { grid-template-columns: 1fr; } }
+.pledge-col { padding: 30px 28px; border-radius: 24px; background: var(--white); border: 1px solid var(--line); }
+.pledge-col.you { background: var(--accent-soft); border-color: #F1C9D3; }
+.pledge-col h3 { font-size: 21px; margin-bottom: 16px; }
+.pledge-col ul { list-style: none; display: grid; gap: 12px; }
+.pledge-col li { position: relative; padding-left: 28px; font-size: 16px; line-height: 1.6; }
+.pledge-col li::before { content: '♡'; position: absolute; left: 2px; color: var(--accent); }
+
+.honest { list-style: none; display: grid; gap: 14px; }
+.honest li { padding: 20px 22px 20px 54px; position: relative; border-radius: 18px; background: var(--white); border: 1px solid var(--line); font-size: 16px; line-height: 1.65; color: #6E5458; }
+.honest li::before { content: '!'; position: absolute; left: 20px; top: 20px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.honest li b { color: var(--text); }
+.ps { margin-top: 30px; font-family: var(--font-h); font-style: italic; font-size: 18px; line-height: 1.6; color: var(--text); }
+.ps b { font-style: normal; color: var(--accent); }
+
+.sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(58, 30, 42, .96); backdrop-filter: blur(6px); box-shadow: 0 -10px 30px rgba(0, 0, 0, .18); transform: translateY(110%); transition: transform .3s ease; }
+.sticky-cta.show { transform: none; }
+.sticky-in { max-width: 800px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sticky-txt { display: flex; flex-direction: column; line-height: 1.35; }
+.sticky-txt b { font-family: var(--font-h); font-weight: 400; font-size: 16px; color: #fff; }
+.sticky-txt span { font-size: 13px; color: var(--on-dark-70); }
+.btn-primary.sm { min-height: 46px; padding: 0 22px; font-size: 14px; box-shadow: none; flex: 0 0 auto; }
+@media (max-width: 380px) { .sticky-txt b { font-size: 14px; } .btn-primary.sm { padding: 0 16px; } }
+.foot { padding-bottom: 96px; }
+
+/* v6: Hãy hình dung */
+.envision p { font-family: var(--font-h); font-size: 20px; line-height: 1.7; color: var(--on-dark-80); margin-bottom: 20px; }
+.envision p:first-child::first-letter { font-size: 1.6em; color: var(--hl-dark); }
+.env-lead { text-align: center; font-family: var(--font-h); font-style: italic; font-size: 21px; color: var(--hl-dark); margin: 44px 0 24px; }
+.glass-grid.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) { .glass-grid.three { grid-template-columns: 1fr; } }
+.glass-grid.three .glass { text-align: center; }
+.env-close { text-align: center; font-family: var(--font-h); font-size: 21px; line-height: 1.6; color: var(--on-dark); max-width: 640px; margin: 40px auto 0; }
+@media (max-width: 600px) { .envision p { font-size: 18px; } }
+
+/* ===== v7: màu theo trang chủ workshop.coachmyphuong.com (nền sáng, hồng #C65D7B / #A24565) ===== */
+:root { --light: #FBF5F2; --accent-soft: #F9ECED; --line: #EFDDDF; --deep: #A24565; --surface-2: #F7E4E3; }
+body { background: var(--light); }
+.dark {
+  background: linear-gradient(180deg, #F7E4E3 0%, #FBF5F2 100%);
+  --on-dark: #3A1E2A; --on-dark-80: #4E343C; --on-dark-70: #6E5458; --hl-dark: #C65D7B; --rose: #A24565;
+}
+.hero.dark { background: linear-gradient(160deg, #FFFFFF 0%, #F7E4E3 100%); }
+.btn-primary { background: linear-gradient(135deg, #D97A93 0%, #B5506E 100%); color: #FFF8F6; }
+.btn-primary:hover { box-shadow: 0 14px 36px rgba(181, 80, 110, .32); }
+.phase, .glass, .outcome-list li { background: #FFFFFF; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(162, 69, 101, .06); }
+.dest { border-top-color: var(--line); }
+.form-card { box-shadow: 0 24px 60px rgba(162, 69, 101, .12); border: 1px solid var(--line); }
+.sticky-cta { background: linear-gradient(135deg, #C65D7B 0%, #A24565 100%); box-shadow: 0 -10px 30px rgba(162, 69, 101, .25); }
+.sticky-txt span { color: rgba(255, 255, 255, .85); }
+.sticky-cta .btn-primary { background: #FFFFFF; color: #A24565; }
+
+/* Con đường từ I WISH đến I DO (từ slide Buổi 1 "road10", giữ nguyên câu chữ) */
+.road { margin-top: 8px; }
+.road-photo { position: relative; border-radius: 24px; overflow: hidden; height: 360px; }
+.road-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; display: block; }
+.road-cap { position: absolute; left: 0; right: 0; top: 0; padding: 32px 36px; text-align: left; }
+.road-cap .eyebrow { color: #FFFFFF; text-shadow: 0 2px 8px rgba(40, 60, 90, .45); }
+.road-cap h3 { font-family: var(--font-h); font-weight: 400; font-size: 36px; color: #FFFFFF; text-shadow: 0 2px 12px rgba(40, 60, 90, .5); margin-top: 8px; }
+.rounds { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: -48px; position: relative; padding: 0 24px; }
+@media (min-width: 700px) { .round ol { grid-template-columns: 1fr 1fr; column-gap: 24px; } }
+@media (max-width: 900px) { .rounds { margin-top: 16px; padding: 0; } .road-photo { height: 260px; } .road-cap { padding: 22px; } .road-cap h3 { font-size: 26px; } }
+.round { background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px; padding: 20px 18px; box-shadow: 0 12px 32px rgba(162, 69, 101, .08); }
+.round-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.round .pill { padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.round .wk { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #9C7E80; }
+.round ol { list-style: none; display: grid; gap: 12px; }
+.round li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #6E5458; }
+.round li b { display: block; font-size: 14px; letter-spacing: .08em; color: var(--text); }
+.round .no { flex: 0 0 30px; height: 30px; border-radius: 50%; color: #FFFFFF; font-family: var(--font-h); font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.r1 .pill { background: #FDE6EE; color: #C46A86; } .r1 .no { background: #D98AA2; } .r1 li b { color: #C46A86; }
+.r2 .pill { background: #F6EEDC; color: #A8873D; } .r2 .no { background: #C5A255; } .r2 li b { color: #A8873D; }
+.r3 .pill { background: #E4F1F1; color: #2A8C8D; } .r3 .no { background: #6ECFCF; } .r3 li b { color: #2A8C8D; }
 </style>
 </head>
 <body>
-<!-- Phần 1: Mở đầu (nền tối) -->
+<!-- 1. Mở đầu (nền tối) -->
 <section class="sec dark hero pre-submit">
   <div class="container">
-    <div class="eyebrow">Dành cho phụ nữ độc thân từ 25+ mong ước một tình yêu đẹp, một mối quan hệ cam kết và hôn nhân hạnh phúc</div>
-    <h1>Nhìn rõ điều đang giữ bạn lại trong tình yêu, và tìm ra lộ trình phù hợp để đi từ <span class="hl">mong ước</span> đến <span class="hl">hôn nhân hạnh phúc</span></h1>
-    <p class="sub">Dù sau cuộc gọi bạn có đồng hành tiếp cùng Phương hay không, bạn vẫn sẽ ra về với sự rõ ràng và nhẹ nhõm hơn về chính mình.</p>
-    <p class="lead">Trong một buổi trò chuyện riêng qua Zoom, đội ngũ My Phương lắng nghe câu chuyện của bạn, cùng bạn soi chiếu những mô thức cảm xúc và niềm tin đang ảnh hưởng đến tình yêu, rồi gợi ý bước đi tiếp theo dành riêng cho bạn.</p>
+    <div class="eyebrow">Hành trình đồng hành 16 tuần · cùng My Phương</div>
+    <p class="sub" style="margin-bottom:22px">Dành cho phụ nữ độc thân từ 25+ mong ước một tình yêu đẹp, một mối quan hệ cam kết và hôn nhân hạnh phúc</p>
+    <p class="personal">Gần 10 năm, Phương từng tự loay hoay một mình trên hành trình tìm bạn đời. Phương không muốn bạn phải đi lại đúng con đường ấy.</p>
+    <h1>Trong vòng <span class="hl">16 tuần</span>, Phương đồng hành giúp bạn trở thành người phụ nữ <span class="hl">rạng rỡ và thu hút từ bên trong</span>, sáng suốt lựa chọn người bạn đời phù hợp và tự tin vun đắp tình yêu hướng đến hôn nhân hạnh phúc.</h1>
+    <p class="lead">Bạn không cần đợi đến khi mình “hoàn thiện” rồi mới bắt đầu yêu. Bạn vừa trở thành phiên bản ấy, vừa xây dựng mối quan hệ hạnh phúc ngay từ bây giờ.</p>
+    <p class="promise-q">“Bạn xứng đáng được rạng rỡ là chính mình, bên người bạn yêu thương, sống cuộc đời đẹp nhất.”</p>
     <div class="cta"><a href="#dang-ky" class="btn-primary">Đặt cuộc gọi khai vấn 1:1</a></div>
-    <div class="meta">30 phút · Zoom 1:1 · Miễn phí</div>
+    <div class="meta">Cuộc gọi khai vấn 1:1 · 30 phút · Zoom · Miễn phí</div>
   </div>
 </section>
 
-<!-- Quy trình (nền kem, thẻ trắng bo góc, số trong vòng tròn) -->
-<section class="sec light pre-submit">
-  <div class="container">
-    <div class="sec-head">
-      <div class="eyebrow">Hành trình của bạn</div>
-      <h2>Quy trình <span class="hl">đăng ký phiên khai vấn</span></h2>
-    </div>
-    <ol class="steps">
-      <li class="step-card">
-        <span class="n">1</span>
-        <div>
-          <h3>Bước 1: Đăng ký &amp; giữ lịch hẹn</h3>
-          <p>Bạn điền form đăng ký, chọn khung giờ phù hợp để giữ lịch. Sau đó, bạn sẽ nhận được email xác nhận, trợ lý sẽ xác nhận lịch hẹn qua Zalo cùng hướng dẫn chuẩn bị cho phiên khai vấn.</p>
-        </div>
-      </li>
-      <li class="step-card">
-        <span class="n">2</span>
-        <div>
-          <h3>Bước 2: Buổi khai vấn chiến lược 1:1</h3>
-          <p>Trong 30 phút qua Zoom 1:1, bạn sẽ được lắng nghe, phản chiếu và soi chiếu những mô thức cảm xúc, niềm tin, tổn thương hoặc rào cản đang ảnh hưởng đến tình yêu và hạnh phúc của mình, và được tư vấn lộ trình đồng hành phù hợp với bạn.</p>
-        </div>
-      </li>
-      <li class="step-card">
-        <span class="n">3</span>
-        <div>
-          <h3>Bước 3: Blossom Clarity Note</h3>
-          <p>Sau phiên khai vấn, bạn sẽ nhận được bản tổng kết cá nhân hóa gồm những insight quan trọng, mô thức nổi bật, điều trái tim bạn đang khao khát và định hướng chuyển hóa phù hợp cho giai đoạn tiếp theo.</p>
-        </div>
-      </li>
-    </ol>
-    <div class="cta"><a href="#dang-ky" class="btn-primary">Đặt cuộc gọi khai vấn 1:1</a></div>
-  </div>
-</section>
-
-<!-- Form đăng ký (nền tối, thẻ trắng) -->
-<section class="sec dark" id="form-sec">
+<!-- Form đăng ký: đặt ngay sau phần mở đầu (nền kem, thẻ trắng) -->
+<section class="sec light" id="form-sec">
   <div class="container">
     <div class="sec-head pre-submit">
       <div class="eyebrow">Đăng ký</div>
@@ -317,11 +506,373 @@ b, strong { font-weight: 600; }
   </div>
 </section>
 
+<!-- 2. Câu chuyện của Phương (nền trắng) - từ slide Buổi 1: story3, tried1–5, believe, whome -->
+<section class="sec white pre-submit">
+  <div class="container narrow story">
+    <div class="sec-head" style="margin-bottom:28px"><div class="eyebrow">Câu chuyện của Phương</div></div>
+    <p class="greet">Xin chào bạn, là Phương đây.</p>
+    <p>Từ năm 25 tuổi, khi ý thức được tầm quan trọng của bạn đời, của hôn nhân, Phương đã vô cùng nghiêm túc trên hành trình này. Có thể với ai đó, có người yêu, có chồng là chuyện nhẹ nhàng, tự nhiên. Còn với Phương thì không như vậy.</p>
+    <p>Phương đã thử gần như mọi cách:</p>
+    <ul>
+      <li>Đọc rất nhiều sách về tình yêu, hôn nhân, phát triển bản thân. Lần đầu tiên Phương hiểu ra: à, thì ra tình yêu cũng cần phải học.</li>
+      <li>Tập yoga ca 5h30 sáng, ăn lành, tự nấu ăn, học cách thay đổi phong cách ăn mặc.</li>
+      <li>Học cắm hoa, học đàn ukulele, tham gia rất nhiều workshop offline lẫn online.</li>
+      <li>Thậm chí đi chùa cầu duyên, buộc dây lên cây cầu duyên, rồi cả đi xem bói nữa.</li>
+    </ul>
+    <p class="beat">Vậy mà gần 10 năm, chuyện tình duyên của Phương vẫn lận đận.</p>
+    <p>Vẫn thử rồi sai. Vẫn gồng lên trong các mối quan hệ, vì tin rằng phải cố gắng thì mới được yêu. Và khi một người làm mình rung động xuất hiện, bao nhiêu kiến thức đọc được dường như biến mất.</p>
+    <p>Câu hỏi cứ lặp lại mỗi tối: <i>“Mình cũng tử tế, cũng nỗ lực, sao hạnh phúc vẫn lỡ hẹn với mình?”</i></p>
+    <p>Phương đã thử rất nhiều cách bên ngoài, nhưng điều thật sự tạo nên thay đổi lại nằm ở bên trong. Chính trên hành trình đó, Phương càng tin rằng: <b>tình yêu và hạnh phúc không phải chuyện may rủi. Đó là năng lực có thể được học, rèn luyện và xây dựng.</b></p>
+    <p>Và nếu Phương làm được, sau gần 10 năm loay hoay, thì bạn cũng hoàn toàn có thể. Điều bạn cần không phải là thêm một cuốn sách, mà là:</p>
+    <ul class="need">
+      <li>Một người nhìn thấy những mô thức đang giữ bạn lại mà bạn chưa thấy</li>
+      <li>Một lộ trình rõ ràng để biết mình cần làm gì tiếp theo</li>
+      <li>Những người phụ nữ cùng hành trình để bạn không phải loay hoay một mình</li>
+    </ul>
+    <p class="bridge">Và đó chính là những gì bạn có khi đồng hành cùng Phương trong 16 tuần.</p>
+
+    <div class="quote-card">
+      <p>“Điều quý giá của một mối quan hệ đó là ở đó hai người trở thành động lực, sức mạnh, điểm tựa để nâng đỡ nhau lên. Để mỗi người trở thành một phiên bản đẹp hơn, sáng hơn, thiện hơn của mình. Và để có thể nói về nhau với tất cả sự trân trọng rằng: Tôi là tôi của ngày hôm nay là vì người ấy.”</p>
+      <div class="by">Chữ “Tại sao” của Phương</div>
+    </div>
+
+    <div class="creds">
+      <h3>Người đồng hành cùng bạn: Coach My Phương</h3>
+      <ul>
+        <li>Thạc sĩ, nhà khai vấn được đào tạo theo chuẩn EMCC (Hội đồng Khai vấn và Cố vấn Châu Âu)</li>
+        <li>6+ năm trong lĩnh vực y tế: quen nhìn vấn đề theo hệ thống, từ gốc rễ</li>
+        <li>100+ giờ khai vấn tình yêu cho phụ nữ</li>
+        <li>Tác giả Blossomed Relationship Model; bộ công cụ chẩn đoán vào chung kết Solo Star Contest</li>
+        <li>Một cô gái bình thường, một người vợ và mẹ của một cậu con trai nhỏ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Bạn đã cố gắng rất nhiều (nền kem) - từ slide Buổi 1 "tried" + 16 tuần "mission" -->
+<section class="sec light pre-submit">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">Điều bạn thực sự cần</div>
+      <h2>Bạn đã <span class="hl">cố gắng rất nhiều</span></h2>
+      <p>Có thể bạn cũng đã thử những cách này. Tất cả đều tốt, nhưng mỗi cách lại dẫn vào một ngõ cụt riêng.</p>
+    </div>
+    <ul class="tries">
+      <li class="try"><span class="did">Đọc sách, nghe podcast về tình yêu</span><span class="arrow">→</span><span class="got">biết rất nhiều, nhưng khi rung động thì không dùng được</span></li>
+      <li class="try"><span class="did">Tham gia khóa học về tình yêu, tâm lý, phát triển bản thân</span><span class="arrow">→</span><span class="got">càng cố càng thấy mình “chưa đủ”</span></li>
+      <li class="try"><span class="did">Làm đẹp, chăm sóc và thay đổi bản thân</span><span class="arrow">→</span><span class="got">bên ngoài rạng rỡ hơn, nhưng vẫn gặp lại kiểu người cũ</span></li>
+      <li class="try"><span class="did">Được giới thiệu, mai mối, xem mắt</span><span class="arrow">→</span><span class="got">gặp nhiều người, nhưng chưa thấy ai thật sự phù hợp</span></li>
+      <li class="try"><span class="did">Dùng ứng dụng hẹn hò</span><span class="arrow">→</span><span class="got">nhiều cuộc trò chuyện, ít kết nối thật</span></li>
+      <li class="try"><span class="did">“Cứ phát triển bản thân, người đúng sẽ tự đến”</span><span class="arrow">→</span><span class="got">chờ đợi mà vẫn không biết mình đang mắc ở đâu</span></li>
+    </ul>
+    <p class="punch">Không phải bạn chưa cố gắng. Bạn đang <span class="hl">cố gắng ở sai chỗ.</span></p>
+    <p style="text-align:center;max-width:620px;margin:18px auto 0">16 tuần đồng hành không để bạn biết thêm, mà để thay đổi từ bên trong cách bạn yêu, lựa chọn và kết nối. Ba điều bạn hướng tới:</p>
+    <ol class="pillars">
+      <li class="pillar"><div class="n">01</div><p>Vững vàng với chính mình</p></li>
+      <li class="pillar"><div class="n">02</div><p>Sáng rõ khi chọn bạn đời</p></li>
+      <li class="pillar"><div class="n">03</div><p>Tự tin vun đắp tình yêu hướng tới hôn nhân hạnh phúc</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. Bạn không đi một mình (nền tối) - từ slide 16 tuần "notalone" + "accompany" -->
+<section class="sec dark pre-submit">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">Cách Phương đồng hành</div>
+      <h2>Trong suốt 16 tuần, <span class="hl">bạn không đi một mình</span></h2>
+      <p>Có Coach My Phương, đội ngũ và những người phụ nữ cùng hành trình ở bên bạn từng bước: lắng nghe, tôn trọng và nâng đỡ nhau trưởng thành. Không chỉ là nội dung, quan trọng là bạn có người đi cùng khi những tình huống thật xảy ra.</p>
+    </div>
+    <ul class="glass-grid">
+      <li class="glass"><div class="ic">01</div><h4>Khai vấn nhóm</h4><p>Đưa kiến thức vào câu chuyện thật và nhận phản chiếu trực tiếp.</p></li>
+      <li class="glass"><div class="ic">02</div><h4>Khai vấn 1:1</h4><p>Các điểm chạm riêng để nhìn sâu hơn vào trường hợp cá nhân.</p></li>
+      <li class="glass"><div class="ic">03</div><h4>Thực hành tình huống thật</h4><p>Ứng dụng vào giao tiếp, ranh giới, hẹn hò và lựa chọn thật.</p></li>
+      <li class="glass"><div class="ic">04</div><h4>Nhóm hỗ trợ</h4><p>Giữ nhịp, hỏi đáp và không phải tự loay hoay một mình.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. Câu chuyện chuyển hóa (nền trắng) - trích từ trang cau-chuyen-chuyen-hoa + ảnh feedback workshop ở trang chủ -->
+<section class="sec white pre-submit">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">Câu chuyện chuyển hóa</div>
+      <h2>Những cô gái <span class="hl">đã bừng nở</span> cùng Phương</h2>
+      <p>Kể bằng chính lời của các bạn.</p>
+    </div>
+    <div class="stories">
+      <article class="story-card">
+        <div class="words">Tự do · Thấu suốt · Tái sinh</div>
+        <blockquote>“Thật kỳ diệu, em đã không còn nghĩ mình là cô gái quá lứa, lận đận hay vô vọng trong tình yêu, hôn nhân nữa.”</blockquote>
+        <p>“Em không còn cảm giác điên cuồng, bất chấp, muốn lao vào đau khổ để yêu và được yêu. Em cảm nhận được rằng yêu thương và cho đi một cách bình an là con đường đúng đắn nhất.”</p>
+        <div class="who"><b>Em gái C.T</b><span>Sau hành trình BECOMING</span></div>
+      </article>
+      <article class="story-card">
+        <div class="words">Một cuộc đời mới bừng nở</div>
+        <blockquote>“Phương có thể giúp được Vy, đừng lo lắng!”</blockquote>
+        <p>“Những câu hỏi sâu sắc, chạm đến trái tim, sự lắng nghe đầy thấu cảm qua các phiên khai vấn đã giúp Vy vượt qua thời gian đầy khó khăn ấy, tìm về với đúng Vy ngày xưa.”</p>
+        <div class="who"><b>Vy</b><span>1 năm khai vấn cùng Phương</span></div>
+      </article>
+      <article class="story-card">
+        <div class="words">Mọi thứ rồi sẽ ổn</div>
+        <blockquote>“Em không còn gồng hay cố điều hướng các anh, mà cởi mở đón nhận, lắng nghe trái tim để rõ ràng cảm xúc của mình.”</blockquote>
+        <p>“Điều em mang theo suốt đời từ hành trình này là cảm giác có người đồng hành và nâng đỡ cảm xúc của mình vào những ngày chông chênh.”</p>
+        <div class="who"><b>Em N.Q</b><span>Nửa năm đồng hành cùng Phương</span></div>
+      </article>
+    </div>
+    <div style="text-align:center;margin-top:28px"><a class="text-link" href="/cau-chuyen-chuyen-hoa" target="_blank" rel="noopener">Đọc trọn vẹn 3 câu chuyện →</a></div>
+    <p class="disclaim">Cảm nhận cá nhân, được các bạn đồng ý chia sẻ. Mỗi người một hành trình, kết quả của bạn phụ thuộc vào sự sẵn sàng và mức độ thực hành của chính bạn.</p>
+  </div>
+</section>
+
+<!-- 6. Lộ trình 16 tuần - con đường 10 bước lấy nguyên từ slide Buổi 1 "road10" -->
+<section class="sec dark pre-submit">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">Lộ trình 16 tuần</div>
+      <h2>Hành trình tiến đến hôn nhân viên mãn, <span class="hl">khởi đầu từ sự chuyển hóa bên trong</span></h2>
+      <p>Vì Phương tin rằng, lựa chọn bạn đời là một trong những lựa chọn quan trọng nhất của đời người.</p>
+    </div>
+    <div class="road">
+      <div class="road-photo">
+        <img src="/img/i-wish-i-do.jpg" alt="Cô dâu váy trắng và chú rể vest hồng nhạt nắm tay bước đi trên đồi cỏ xanh dưới bầu trời trong" loading="lazy">
+        <div class="road-cap">
+          <div class="eyebrow">Tấm Bản Đồ Tình Yêu · 10 bước</div>
+          <h3>Con đường từ I WISH đến I DO</h3>
+        </div>
+      </div>
+      <div class="rounds">
+        <div class="round r1">
+          <div class="round-head"><span class="pill">Vòng 1 · Rạng rỡ từ bên trong</span><span class="wk">Tuần 1–6</span></div>
+          <ol>
+            <li><span class="no">1</span><div><b>I WISH</b>Xác lập tầm nhìn tình yêu – hôn nhân</div></li>
+            <li><span class="no">2</span><div><b>I RELEASE</b>Khai mở dòng chảy tình yêu, đón nhận mối quan hệ tuyệt vời</div></li>
+            <li><span class="no">3</span><div><b>I HEAL</b>Chữa lành – Chuyển hóa khuôn mẫu tình yêu cũ, học từ trải nghiệm đã qua</div></li>
+            <li><span class="no">4</span><div><b>I BECOME</b>Vun bồi nội lực, đánh thức vẻ đẹp rạng rỡ và sức hút từ bên trong</div></li>
+          </ol>
+        </div>
+        <div class="round r2">
+          <div class="round-head"><span class="pill">Vòng 2 · Sáng rõ trong lựa chọn</span><span class="wk">Tuần 7–10</span></div>
+          <ol>
+            <li><span class="no">5</span><div><b>I DESIGN</b>Xây dựng tiêu chuẩn bạn đời từ trái tim</div></li>
+            <li><span class="no">6</span><div><b>I UNDERSTAND</b>Thấu hiểu tâm lý hẹn hò và các giai đoạn phát triển mối quan hệ</div></li>
+          </ol>
+        </div>
+        <div class="round r3">
+          <div class="round-head"><span class="pill">Vòng 3 · Hiện diện và kết nối từ trái tim</span><span class="wk">Tuần 11–16</span></div>
+          <ol>
+            <li><span class="no">7</span><div><b>I OPEN</b>Mở rộng cơ hội gặp gỡ</div></li>
+            <li><span class="no">8</span><div><b>I CONNECT</b>Hẹn hò tự tin và rạng rỡ</div></li>
+            <li><span class="no">9</span><div><b>I CHOOSE</b>Lựa chọn người bạn đời phù hợp và xứng đáng</div></li>
+            <li><span class="no">10</span><div><b>I DO</b>Cam kết, xây nền hôn nhân hạnh phúc</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <p class="dest"><b>Đích đến:</b> nền tảng bên trong, bộ lọc lựa chọn và khả năng kết nối rõ ràng hơn, để tiến gần tới một mối quan hệ nghiêm túc, bền vững và có khả năng đi đến hôn nhân.</p>
+  </div>
+</section>
+
+<!-- 7. Quyền lợi (nền kem) - từ slide 16 tuần "numbers" + "receive1" + "receive2" -->
+<section class="sec light pre-submit">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">Trọn gói hành trình</div>
+      <h2>Trong 16 tuần đồng hành, <span class="hl">bạn sẽ nhận được</span></h2>
+    </div>
+    <div class="numbers">
+      <div class="num-card"><b>16</b><span>tuần đồng hành cùng Coach My Phương và đội ngũ</span></div>
+      <div class="num-card"><b>16+</b><span>buổi khai vấn nhóm, mỗi buổi 120 phút</span></div>
+      <div class="num-card"><b>03</b><span>buổi khai vấn cá nhân 1:1 cùng Coach My Phương</span></div>
+      <div class="num-card"><b>03</b><span>giai đoạn chuyển hóa</span></div>
+    </div>
+    <ol class="perks">
+      <li class="perk"><span class="n">01</span><div><h3>Đánh giá đầu chương trình với Blossomed Relationship Diagnosis</h3><p>Hiểu điểm xuất phát, nhận diện điểm mạnh và xác định ưu tiên phát triển cá nhân.</p></div></li>
+      <li class="perk"><span class="n">02</span><div><h3>Ít nhất 16 buổi khai vấn nhóm trực tiếp cùng Coach My Phương và đội ngũ</h3><p>Mỗi buổi 120 phút, kết hợp chia sẻ kiến thức, khai vấn, thực hành và phản hồi.</p></div></li>
+      <li class="perk"><span class="n">03</span><div><h3>03 buổi khai vấn cá nhân 1:1 cùng Coach My Phương</h3><p>Đi sâu vào câu chuyện riêng, tháo gỡ vướng mắc và điều chỉnh hướng thực hành tại các cột mốc quan trọng.</p></div></li>
+      <li class="perk"><span class="n">04</span><div><h3>Hệ thống video bài giảng và bản ghi các buổi</h3><p>Nắm kiến thức nền tảng theo từng giai đoạn, thuận tiện xem lại và ôn tập.</p></div></li>
+      <li class="perk"><span class="n">05</span><div><h3>Workbook, biểu mẫu và bài thực hành hằng tuần</h3><p>Đưa những điều nhận ra vào đời sống và ghi nhận sự trưởng thành của bản thân.</p></div></li>
+      <li class="perk"><span class="n">06</span><div><h3>Hồ sơ Trí tuệ Tình yêu của riêng bạn</h3><p>Hoàn thiện ở giai đoạn 2, có hướng dẫn và phản hồi để vận dụng vào việc lựa chọn người đồng hành.</p></div></li>
+      <li class="perk"><span class="n">07</span><div><h3>Dating Lab trong các buổi nhóm của 6 tuần cuối</h3><p>Thực hành giao tiếp, tìm hiểu và nuôi dưỡng kết nối, phù hợp với cả người đang hẹn hò và người chưa có đối tượng tìm hiểu.</p></div></li>
+      <li class="perk"><span class="n">08</span><div><h3>Nhóm Zalo hỗ trợ và check-in trong 16 tuần</h3><p>Có nơi chia sẻ, đặt câu hỏi và nhìn lại tiến bộ, cùng những phụ nữ sẵn sàng lắng nghe, tôn trọng và nâng đỡ nhau trưởng thành.</p></div></li>
+      <li class="perk"><span class="n">09</span><div><h3>Cộng đồng phụ nữ rạng rỡ, cùng hướng đến mục tiêu hạnh phúc</h3><p>Kết nối với những người phụ nữ cùng chí hướng, cùng nhau ăn mừng từng bước trưởng thành.</p></div></li>
+    </ol>
+    <div class="cta"><a href="#dang-ky" class="btn-primary">Đặt cuộc gọi khai vấn 1:1</a></div>
+  </div>
+</section>
+
+<!-- 8. Hãy hình dung (nền tối) - viết theo giọng trang BECOME HER ("Hãy hình dung…", "khi tình yêu gõ cửa") -->
+<section class="sec dark pre-submit">
+  <div class="container narrow">
+    <div class="sec-head">
+      <div class="eyebrow">Sau 16 tuần đồng hành</div>
+      <h2>Hãy hình dung <span class="hl">bạn của 16 tuần sau…</span></h2>
+    </div>
+    <div class="envision">
+      <p>Một buổi sáng, bạn thức dậy với cảm giác bình an. Bạn không còn tự hỏi <i>“mình đã đủ tốt để được yêu chưa”</i>, vì bạn biết mình xứng đáng được yêu thương, ngay cả khi chưa hoàn hảo.</p>
+      <p>Khi một người bước đến, bạn không vội vàng, cũng không khép lòng. Bạn lắng nghe trái tim mình, nhìn rõ điều gì thật sự phù hợp, và nhẹ nhàng mở lòng với người xứng đáng.</p>
+      <p>Bạn biết bày tỏ những điều mình cảm nhận và mong muốn, đón nhận sự quan tâm một cách tự nhiên, mà vẫn giữ được giá trị và ranh giới của riêng mình.</p>
+      <p>Bạn không còn đặt hạnh phúc của mình vào một người chưa xuất hiện. Bạn đang sống một cuộc đời đẹp ngay từ hôm nay, và sẵn sàng để tình yêu bước vào.</p>
+    </div>
+  </div>
+  <div class="container">
+    <p class="env-lead">Để khi tình yêu gõ cửa, bạn có thể mở lòng đón nhận bằng</p>
+    <ul class="glass-grid three">
+      <li class="glass"><div class="ic">✧</div><h4>Một trái tim ấm áp</h4><p>Vững vàng và bình an từ bên trong, không còn phải gồng mình hay đánh đổi chính mình để được yêu.</p></li>
+      <li class="glass"><div class="ic">✧</div><h4>Một tâm thế sáng rõ</h4><p>Hiểu mình mong muốn điều gì, lựa chọn bằng cả trái tim và trí tuệ, dành sự chân thành cho người nghiêm túc.</p></li>
+      <li class="glass"><div class="ic">✧</div><h4>Sự trân trọng dành cho chính mình</h4><p>Mềm mại, cởi mở đón nhận yêu thương, mà vẫn giữ được giá trị và bản sắc riêng.</p></li>
+    </ul>
+    <p class="env-close">Không phải để bạn trở thành một người phụ nữ hoàn hảo, mà để bạn <span class="hl">rạng rỡ là chính mình</span>, và sẵn sàng đón nhận tình yêu mà bạn xứng đáng.</p>
+  </div>
+</section>
+
+<!-- 5. Dành cho / chưa phù hợp (nền trắng) - từ slide 16 tuần "fit" -->
+<section class="sec white pre-submit">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">Có phù hợp với bạn không?</div>
+      <h2>Hành trình này <span class="hl">không dành cho tất cả mọi người</span></h2>
+    </div>
+    <div class="fit">
+      <div class="fit-col yes">
+        <h3>Phù hợp nếu bạn</h3>
+        <ul>
+          <li>Là phụ nữ độc thân, nghiêm túc muốn tìm bạn đời.</li>
+          <li>Sẵn sàng nhìn lại niềm tin, nỗi sợ và khuôn mẫu cũ của mình.</li>
+          <li>Muốn lựa chọn bằng cả trái tim và trí tuệ.</li>
+          <li>Sẵn sàng tham gia các buổi khai vấn và thực hành trong chương trình.</li>
+          <li>Khao khát được hạnh phúc và có được mối quan hệ như ý.</li>
+        </ul>
+      </div>
+      <div class="fit-col no">
+        <h3>Chưa phù hợp nếu bạn</h3>
+        <ul>
+          <li>Mong một cách làm nhanh, không muốn nhìn sâu vào chính mình.</li>
+          <li>Chưa thể dành thời gian cho các buổi khai vấn và bài thực hành.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta"><a href="#dang-ky" class="btn-primary">Đặt cuộc gọi khai vấn 1:1</a></div>
+  </div>
+</section>
+
+<!-- Cam kết hai phía (nền kem) -->
+<section class="sec light pre-submit">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">Cam kết hai phía</div>
+      <h2>Hành trình chỉ trọn vẹn <span class="hl">khi cả hai cùng giữ lời</span></h2>
+    </div>
+    <div class="pledge">
+      <div class="pledge-col">
+        <h3>Phương và đội ngũ cam kết</h3>
+        <ul>
+          <li>Có mặt và lắng nghe trọn vẹn trong từng buổi khai vấn.</li>
+          <li>Đọc kỹ câu chuyện của bạn, phản chiếu thật lòng, kể cả khi điều đó khó nghe.</li>
+          <li>Giữ một không gian an toàn, không phán xét.</li>
+          <li>Đồng hành qua nhóm Zalo để bạn không phải loay hoay một mình giữa các buổi.</li>
+        </ul>
+      </div>
+      <div class="pledge-col you">
+        <h3>Bạn cam kết</h3>
+        <ul>
+          <li>Có mặt đủ các buổi khai vấn nhóm và 1:1.</li>
+          <li>Làm bài thực hành hằng tuần.</li>
+          <li>Chia sẻ thật lòng, kể cả những điều mình chưa thấy đẹp.</li>
+          <li>Sẵn sàng nhìn lại niềm tin, nỗi sợ và khuôn mẫu cũ của mình.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Lời đề nghị + trong cuộc gọi (nền trắng) - từ slide Buổi 1 "call11" -->
+<section class="sec white pre-submit">
+  <div class="container narrow">
+    <div class="sec-head">
+      <div class="eyebrow">Bắt đầu từ đây</div>
+      <h2>Lời mời của <span class="hl">Phương dành cho bạn</span></h2>
+    </div>
+    <div class="offer-text">
+      <p>Hành trình 16 tuần, Phương làm việc trực tiếp với bạn trong một nhóm nhỏ, cùng những người phụ nữ thực sự muốn trở thành phiên bản rạng rỡ nhất của mình.</p>
+      <p>Vì là nhóm nhỏ, trước khi đi cùng nhau, Phương muốn được trò chuyện riêng với bạn, để cả hai cùng xem Phương có thực sự giúp được bạn không, và bạn có thấy mình phù hợp không.</p>
+      <p>Nếu bạn muốn đồng hành cùng Phương, hãy trả lời vài câu hỏi ở phần đăng ký và đặt lịch cuộc gọi khai vấn 1:1, hoàn toàn miễn phí. Trong cuộc gọi, Phương sẽ cùng bạn nhìn sâu vào chính trường hợp của bạn:</p>
+    </div>
+  </div>
+  <div class="container">
+    <ol class="call-grid" style="margin-top:28px">
+      <li class="call-item"><span class="n">01</span>Thực trạng hiện tại</li>
+      <li class="call-item"><span class="n">02</span>Mối quan hệ bạn thật sự muốn</li>
+      <li class="call-item"><span class="n">03</span>Mô thức chính đang giữ bạn lại</li>
+      <li class="call-item"><span class="n">04</span>Khoảng cách lớn nhất cần đi qua</li>
+      <li class="call-item"><span class="n">05</span>Ưu tiên tiếp theo</li>
+      <li class="call-item"><span class="n">06</span>Xem hành trình 16 tuần có phù hợp hay không</li>
+    </ol>
+    <p class="note">Đây không phải cuộc gọi để “cố bán” chương trình. Hai bên cùng xác định mức độ phù hợp trước khi quyết định đi tiếp. Nếu chưa phù hợp, bạn vẫn ra về với một bản đồ rõ hơn và ưu tiên tiếp theo của riêng mình.</p>
+    <div style="text-align:center;margin-top:28px"><div class="sig">My Phương</div></div>
+    <div class="cta"><a href="#dang-ky" class="btn-primary">Đặt cuộc gọi khai vấn 1:1</a></div>
+  </div>
+</section>
+
+<!-- 11. Câu hỏi thường gặp (nền trắng) - BẢN NHÁP, chờ Phương xác nhận -->
+<section class="sec white pre-submit">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">Câu hỏi thường gặp</div>
+      <h2>Trước khi đặt lịch, <span class="hl">có thể bạn đang thắc mắc</span></h2>
+    </div>
+    <div class="faq">
+      <details><summary>Cuộc gọi khai vấn 1:1 có mất phí không?</summary><p>Hoàn toàn miễn phí. Cuộc gọi kéo dài khoảng 30 phút qua Zoom.</p></details>
+      <details><summary>Sau cuộc gọi, mình có bắt buộc phải tham gia hành trình 16 tuần không?</summary><p>Không. Điền form không đồng nghĩa với việc bạn phải tham gia chương trình. Cuộc gọi là bước để cả hai cùng xác định sự phù hợp. Nếu chưa phù hợp, bạn vẫn ra về với một bản đồ rõ hơn và ưu tiên tiếp theo của riêng mình.</p></details>
+      <details><summary>Mình chưa có đối tượng tìm hiểu, có tham gia được không?</summary><p>Được. Hành trình bắt đầu từ nền tảng bên trong của bạn. Dating Lab ở 6 tuần cuối phù hợp với cả người đang hẹn hò và người chưa có đối tượng tìm hiểu.</p></details>
+      <details><summary>Mỗi tuần mình cần dành bao nhiêu thời gian?</summary><p>Trong 16 tuần có ít nhất 16 buổi khai vấn nhóm, mỗi buổi 120 phút, cùng bài thực hành hằng tuần. Các buổi đều có bản ghi để bạn xem lại.</p></details>
+      <details><summary>Mức đầu tư cho hành trình 16 tuần là bao nhiêu?</summary><p>Phương sẽ chia sẻ cụ thể trong cuộc gọi 1:1, sau khi cả hai cùng thấy hành trình phù hợp với bạn.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Đọc kỹ trước khi đăng ký (nền kem) -->
+<section class="sec light pre-submit">
+  <div class="container narrow">
+    <div class="sec-head">
+      <div class="eyebrow">Đọc kỹ trước khi đăng ký</div>
+      <h2>Những điều Phương muốn <span class="hl">bạn biết rõ trước</span></h2>
+    </div>
+    <ul class="honest">
+      <li><b>Hành trình không hứa bạn sẽ có người yêu hay kết hôn sau 16 tuần.</b> Điều Phương đồng hành cùng bạn là nền tảng bên trong, bộ lọc lựa chọn và khả năng kết nối, để bạn tiến gần hơn tới một mối quan hệ nghiêm túc, bền vững và có khả năng đi đến hôn nhân.</li>
+      <li><b>Kết quả là của bạn.</b> Những câu chuyện trên trang là trải nghiệm cá nhân. Mỗi người một hành trình, và điều bạn nhận được phụ thuộc vào sự sẵn sàng và mức độ thực hành của chính bạn.</li>
+      <li><b>Đây là hành trình khai vấn, không thay thế trị liệu tâm lý.</b> Nếu bạn đang trải qua khủng hoảng tâm lý nghiêm trọng, hãy tìm đến chuyên gia tâm lý hoặc bác sĩ trước nhé.</li>
+      <li><b>Nếu bạn đang tìm một cách làm nhanh,</b> không muốn nhìn sâu vào chính mình, thì đây chưa phải lúc dành cho bạn.</li>
+    </ul>
+    <p class="ps"><b>P.S.</b> Đặt lịch không ràng buộc gì. Dù sau cuộc gọi bạn có đồng hành tiếp cùng Phương hay không, bạn vẫn ra về với sự rõ ràng hơn về điều đang giữ mình lại, và ưu tiên tiếp theo của riêng mình.</p>
+    <div class="cta"><a href="#dang-ky" class="btn-primary">Đặt cuộc gọi khai vấn 1:1</a></div>
+  </div>
+</section>
+
 <footer class="foot">
   <div class="sig">My Phương</div>
   <div class="meta">Happiness Coach · Đồng hành cùng bạn trên hành trình yêu thương</div>
 </footer>
 
+<!-- Thanh đặt lịch cố định cuối màn hình -->
+<div class="sticky-cta pre-submit" id="stickyCta" aria-hidden="true">
+  <div class="sticky-in">
+    <div class="sticky-txt"><b>Hành trình đồng hành 16 tuần</b><span>Nhóm nhỏ · Cuộc gọi 1:1 miễn phí</span></div>
+    <a href="#dang-ky" class="btn-primary sm">Đặt cuộc gọi</a>
+  </div>
+</div>
+<script>
+  (function () {
+    var bar = document.getElementById('stickyCta');
+    var hero = document.querySelector('.hero');
+    var formSec = document.getElementById('form-sec');
+    if (!bar || !hero || !formSec || !('IntersectionObserver' in window)) return;
+    var pastHero = false, nearForm = false;
+    function update() { var on = pastHero && !nearForm; bar.classList.toggle('show', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); }
+    new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting; update(); }).observe(hero);
+    new IntersectionObserver(function (e) { nearForm = e[0].isIntersecting; update(); }, { rootMargin: '0px 0px -30% 0px' }).observe(formSec);
+  })();
+</script>
 <script>
   // Dán Web app URL sau khi deploy Apps Script (xem khai-van-1-1.gs)
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbzSMVG8wknfzU8AbPL4oMVAQl8-2Vn_1wGO2Pca0e2vwjLnd_44iZBz6012gs7I4Ynp/exec';
