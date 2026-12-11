@@ -390,14 +390,33 @@ body { background: var(--light); }
 .pillar.p2 { border-top: 4px solid #C5A255; } .pillar.p2 .n, .pillar.p2 .en { color: #A8873D; }
 .pillar.p3 { border-top: 4px solid #6ECFCF; } .pillar.p3 .n, .pillar.p3 .en { color: #2A8C8D; }
 .pillar-note { text-align: center; font-style: italic; color: #6E5458; max-width: 620px; margin: 24px auto 0; }
+
+/* v11: hình ảnh + From I Wish to I Do */
+.hero-portrait { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; border: 4px solid #FFFFFF; box-shadow: 0 12px 30px rgba(162, 69, 101, .22); display: block; margin: 0 auto 22px; }
+.wish-do { font-family: var(--font-h); font-size: 40px; line-height: 1.25; color: #6E5458; margin: 14px 0 18px; }
+.wish-do span { white-space: nowrap; font-family: 'Dancing Script', cursive; font-size: 1.5em; color: var(--accent); padding: 0 4px; }
+.story-photo { margin: 0 auto 30px; max-width: 460px; }
+.story-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; border-radius: 24px; display: block; box-shadow: 0 18px 44px rgba(162, 69, 101, .14); }
+.pillar { overflow: hidden; }
+.pillar-img { width: calc(100% + 48px); margin: -26px -24px 18px; height: 170px; object-fit: cover; display: block; }
+.photo-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 auto 36px; }
+.photo-duo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; display: block; }
+.photo-duo.family { max-width: 760px; }
+.photo-duo.family img { aspect-ratio: 4 / 5; object-position: 50% 35%; }
+@media (max-width: 600px) { .photo-duo { gap: 10px; } .wish-do { font-size: 30px; } .story-photo { max-width: 320px; } }
+.env-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 45%; border-radius: 24px; display: block; margin: 0 0 36px; }
+
+.steps-tag { margin-top: 12px; font-size: 11px; letter-spacing: .12em; font-weight: 700; color: #9C7E80; }
 </style>
 </head>
 <body>
 <!-- 1. Mở đầu (nền tối) -->
 <section class="sec dark hero pre-submit">
   <div class="container">
+    <img class="hero-portrait" src="https://drive.google.com/thumbnail?id=1jzQdns_7yczYh85kLtSirT5-RVGSCnhT&sz=w600" alt="Coach My Phương mặc áo hồng, ôm cuốn sách và đóa hoa" loading="eager">
     <div class="eyebrow">My Phương Soul Circle · Vòng tròn nhỏ · Nhận qua đơn ứng tuyển</div>
-    <p class="sub" style="margin-bottom:22px">Dành cho phụ nữ độc thân từ 25+ mong ước một tình yêu đẹp, một mối quan hệ cam kết và hôn nhân hạnh phúc</p>
+    <p class="wish-do">From <span>“I Wish”</span> to <span>“I Do”</span></p>
+    <p class="sub" style="margin-bottom:22px">✦ Dành cho phụ nữ độc thân từ 25+ đã thử nhiều cách cải thiện bản thân mà chuyện tình yêu vẫn chưa thay đổi, vẫn mong ước một tình yêu đẹp, một mối quan hệ như ý và một hôn nhân hạnh phúc</p>
     <p class="personal">Gần 10 năm, Phương từng tự loay hoay một mình trên hành trình tìm bạn đời. Phương không muốn bạn phải đi lại đúng con đường ấy.</p>
     <h1>Trong vòng <span class="hl">16 tuần</span>, Phương đồng hành giúp bạn trở thành người phụ nữ <span class="hl">rạng rỡ và thu hút từ bên trong</span>, sáng suốt lựa chọn người bạn đời phù hợp và tự tin vun đắp tình yêu hướng đến hôn nhân hạnh phúc.</h1>
     <p class="lead">Bạn không cần đợi đến khi mình “hoàn thiện” rồi mới bắt đầu yêu. Bạn vừa trở thành phiên bản ấy, vừa xây dựng mối quan hệ hạnh phúc ngay từ bây giờ.</p>
@@ -665,6 +684,7 @@ body { background: var(--light); }
 <section class="sec white pre-submit">
   <div class="container narrow story">
     <div class="sec-head" style="margin-bottom:28px"><div class="eyebrow">Câu chuyện của Phương</div></div>
+    <figure class="story-photo"><img src="https://drive.google.com/thumbnail?id=1q8Y_K11D1C0t-zi5gFAcFD8_kyfzf7sD&sz=w800" alt="My Phương ngồi dưới gốc cây, tay cầm cuốn sách hồng, mỉm cười" loading="lazy"></figure>
     <p class="greet">Xin chào bạn, là Phương đây.</p>
     <p>Từ năm 25 tuổi, khi ý thức được tầm quan trọng của bạn đời, của hôn nhân, Phương đã vô cùng nghiêm túc trên hành trình này. Có thể với ai đó, có người yêu, có chồng là chuyện nhẹ nhàng, tự nhiên. Còn với Phương thì không như vậy.</p>
     <p>Phương đã thử gần như mọi cách:</p>
@@ -723,9 +743,9 @@ body { background: var(--light); }
     <p class="punch">Không phải bạn chưa cố gắng. Bạn đang <span class="hl">cố gắng ở sai chỗ.</span></p>
     <p style="text-align:center;max-width:620px;margin:18px auto 0">16 tuần đồng hành không để bạn biết thêm, mà để thay đổi từ bên trong cách bạn yêu, lựa chọn và kết nối, dựa trên 3 trụ cột của <b>Blossomed Relationship Model</b>:</p>
     <ol class="pillars">
-      <li class="pillar p1"><div class="n">01</div><div class="en">Becoming</div><h4>Rạng Rỡ Từ Bên Trong</h4><p>Yêu thương mình, chữa lành, nuôi dưỡng nội lực. Hoa nở từ bên trong, để thu hút đúng người.</p></li>
-      <li class="pillar p2"><div class="n">02</div><div class="en">Love Intelligence</div><h4>Sáng Rõ Khi Lựa Chọn</h4><p>Chiếc la bàn định hướng trong các mối quan hệ. Biết mình thật sự cần gì, và chọn bằng trí tuệ thay vì chọn theo nỗi sợ, để chọn đúng người.</p></li>
-      <li class="pillar p3"><div class="n">03</div><div class="en">Presence &amp; Dating</div><h4>Hiện Diện Và Kết Nối Từ Trái Tim</h4><p>Mở lòng, cho phép mình được nhìn thấy, và vun bồi một kết nối đủ sâu, để gắn kết đúng người.</p></li>
+      <li class="pillar p1"><img class="pillar-img" src="https://drive.google.com/thumbnail?id=1nOauj2br3G0wFcgbQVfvUsm_x36yuhkW&sz=w600" alt="Đóa tulip hồng, Rạng rỡ từ bên trong" loading="lazy"><div class="n">01</div><div class="en">Becoming</div><h4>Rạng Rỡ Từ Bên Trong</h4><p>Xác lập tầm nhìn tình yêu – hôn nhân, khai mở dòng chảy tình yêu, chữa lành và chuyển hóa khuôn mẫu tình yêu cũ, vun bồi nội lực để đánh thức vẻ đẹp rạng rỡ và sức hút từ bên trong.</p><div class="steps-tag">I WISH · I RELEASE · I HEAL · I BECOME</div></li>
+      <li class="pillar p2"><img class="pillar-img" src="https://drive.google.com/thumbnail?id=1skQ28CV7TUjI0vHfWwY4ey3wA__k1pzP&sz=w600" alt="Hoa hồng và cuốn sổ hồng, Sáng rõ khi lựa chọn" loading="lazy"><div class="n">02</div><div class="en">Love Intelligence</div><h4>Sáng Rõ Khi Lựa Chọn</h4><p>Xây dựng tiêu chuẩn bạn đời từ trái tim, thấu hiểu tâm lý hẹn hò và các giai đoạn phát triển mối quan hệ, để chọn bằng trí tuệ thay vì chọn theo nỗi sợ.</p><div class="steps-tag">I DESIGN · I UNDERSTAND</div></li>
+      <li class="pillar p3"><img class="pillar-img" src="https://drive.google.com/thumbnail?id=1y-ZlOEgxTL2960ixddqzlv47xcMPTkJl&sz=w600" alt="Hai bàn tay nắm lấy nhau, Hiện diện và kết nối từ trái tim" loading="lazy"><div class="n">03</div><div class="en">Presence &amp; Dating</div><h4>Hiện Diện Và Kết Nối Từ Trái Tim</h4><p>Mở rộng cơ hội gặp gỡ, hẹn hò tự tin và rạng rỡ, lựa chọn người bạn đời phù hợp và xứng đáng, cam kết và xây nền hôn nhân hạnh phúc.</p><div class="steps-tag">I OPEN · I CONNECT · I CHOOSE · I DO</div></li>
     </ol>
     <p class="pillar-note">3 trụ cột không đứng riêng mà lồng vào nhau như những cánh hoa nở từ trong ra ngoài. Tình yêu hạnh phúc nằm ở giao điểm của cả 3.</p>
   </div>
@@ -738,6 +758,10 @@ body { background: var(--light); }
       <div class="eyebrow">Cách Phương đồng hành</div>
       <h2>Trong suốt 16 tuần, <span class="hl">bạn không đi một mình</span></h2>
       <p>Có Coach My Phương, đội ngũ và những người phụ nữ cùng hành trình ở bên bạn từng bước: lắng nghe, tôn trọng và nâng đỡ nhau trưởng thành. Không chỉ là nội dung, quan trọng là bạn có người đi cùng khi những tình huống thật xảy ra.</p>
+    </div>
+    <div class="photo-duo">
+      <img src="https://drive.google.com/thumbnail?id=1zPXDetm2cBdHmQTmGMH7kbeehcW96Wxo&sz=w1000" alt="My Phương chia sẻ trước đông đảo người tham dự" loading="lazy">
+      <img src="https://drive.google.com/thumbnail?id=1X4bsHOw6a2HgD6zgueKsSEl6BNwiIyUg&sz=w1000" alt="My Phương cùng mọi người giữa đồng cỏ, thư thái và rạng rỡ" loading="lazy">
     </div>
     <ul class="glass-grid">
       <li class="glass"><div class="ic">01</div><h4>Khai vấn nhóm</h4><p>Đưa kiến thức vào câu chuyện thật và nhận phản chiếu trực tiếp.</p></li>
@@ -846,7 +870,7 @@ body { background: var(--light); }
       <li class="perk"><span class="n">01</span><div><h3>Đánh giá đầu chương trình với Blossomed Relationship Diagnosis</h3><p>Hiểu điểm xuất phát, nhận diện điểm mạnh và xác định ưu tiên phát triển cá nhân.</p></div></li>
       <li class="perk"><span class="n">02</span><div><h3>Ít nhất 16 buổi khai vấn nhóm trực tiếp cùng Coach My Phương và đội ngũ</h3><p>Mỗi buổi 120 phút, kết hợp chia sẻ kiến thức, khai vấn, thực hành và phản hồi.</p></div></li>
       <li class="perk"><span class="n">03</span><div><h3>04 buổi khai vấn cá nhân 1:1 cùng Coach My Phương</h3><p>Đi sâu vào câu chuyện riêng, tháo gỡ vướng mắc và điều chỉnh hướng thực hành tại các cột mốc quan trọng.</p></div></li>
-      <li class="perk"><span class="n">04</span><div><h3>Hệ thống video bài giảng và bản ghi các buổi</h3><p>Nắm kiến thức nền tảng theo từng giai đoạn, thuận tiện xem lại và ôn tập.</p></div></li>
+      <li class="perk"><span class="n">04</span><div><h3>Hệ thống video bài chia sẻ và bản ghi các buổi</h3><p>Nắm kiến thức nền tảng theo từng giai đoạn, thuận tiện xem lại và ôn tập.</p></div></li>
       <li class="perk"><span class="n">05</span><div><h3>Workbook, biểu mẫu và bài thực hành hằng tuần</h3><p>Đưa những điều nhận ra vào đời sống và ghi nhận sự trưởng thành của bản thân.</p></div></li>
       <li class="perk"><span class="n">06</span><div><h3>Hồ sơ Trí tuệ Tình yêu của riêng bạn</h3><p>Hoàn thiện ở giai đoạn 2, có hướng dẫn và phản hồi để vận dụng vào việc lựa chọn người đồng hành.</p></div></li>
       <li class="perk"><span class="n">07</span><div><h3>Dating Lab trong các buổi nhóm của 6 tuần cuối</h3><p>Thực hành giao tiếp, tìm hiểu và nuôi dưỡng kết nối, phù hợp với cả người đang hẹn hò và người chưa có đối tượng tìm hiểu.</p></div></li>
@@ -864,6 +888,7 @@ body { background: var(--light); }
       <div class="eyebrow">Sau 16 tuần đồng hành</div>
       <h2>Hãy hình dung <span class="hl">bạn của 16 tuần sau…</span></h2>
     </div>
+    <img class="env-photo" src="/img/become-her/belief-couple.jpg" alt="Cô gái váy trắng nắm tay chàng trai bước đi trên đồng cỏ" loading="lazy">
     <div class="envision">
       <p>Một buổi sáng, bạn thức dậy với cảm giác bình an. Bạn không còn tự hỏi <i>“mình đã đủ tốt để được yêu chưa”</i>, vì bạn biết mình xứng đáng được yêu thương, ngay cả khi chưa hoàn hảo.</p>
       <p>Khi một người bước đến, bạn không vội vàng, cũng không khép lòng. Bạn lắng nghe trái tim mình, nhìn rõ điều gì thật sự phù hợp, và nhẹ nhàng mở lòng với người xứng đáng.</p>
@@ -888,6 +913,10 @@ body { background: var(--light); }
     <div class="sec-head">
       <div class="eyebrow">Có phù hợp với bạn không?</div>
       <h2>Người <span class="hl">Phương muốn đồng hành</span></h2>
+    </div>
+    <div class="photo-duo family">
+      <img src="https://drive.google.com/thumbnail?id=1G7qO4LjvUSkIrxDVKe2tr-RPsiHI-gAV&sz=w800" alt="Gia đình nhỏ hạnh phúc của My Phương" loading="lazy">
+      <img src="https://drive.google.com/thumbnail?id=1FlYE1vDLhpO_zYiwthNaVC5JiSq5r0UL&sz=w800" alt="Câu chuyện tình yêu của My Phương" loading="lazy">
     </div>
     <div class="narrow wish-who">
       <p>Phương trở thành một người phụ nữ bình an và rạng rỡ hơn bên chồng mình, người mà Phương nhìn thấy mình trong đó, và người ấy nhìn thấy những điều tốt đẹp trong Phương. Cậu con trai nhỏ đến như một món quà, nhắc Phương mỗi ngày rằng một gia đình hạnh phúc bắt đầu từ cách bố mẹ yêu thương nhau.</p>
