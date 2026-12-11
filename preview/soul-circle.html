@@ -618,6 +618,16 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
   .quote-banner .qb-box p { font-size: 17px; }
   .quote-banner .qb-sig { font-size: 20px; margin-top: 8px; }
 }
+#thanks { padding: 8px 0 0; }
+#thanks .ty-avatar { display: block; width: 104px; height: 104px; margin: 0 auto 16px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 0 0 2px #ECC8C8, 0 12px 28px rgba(162, 69, 101, .18); }
+#thanks h1 { font-weight: 500; }
+.ty-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 620px; margin: 26px auto 6px; padding: 0; }
+.ty-steps li { padding: 16px 12px 14px; border-radius: 18px; background: #FCF1ED; border: 1px solid #F0D5DB; font-family: var(--font-h); font-size: 16px; line-height: 1.4; color: #4E343C; }
+.ty-steps li small { font-family: var(--font-b); font-size: 13px; color: #8C6E72; }
+.ty-steps li span { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 0 auto 8px; border-radius: 50%; border: 1px solid #D37881; color: #C65D7B; font-size: 14px; }
+.ty-steps li.now { background: linear-gradient(160deg, #fff 0%, #FBE3E8 100%); border-color: #E7A9B6; box-shadow: 0 10px 24px rgba(198, 93, 123, .14); }
+.ty-steps li.now span { background: #C65D7B; border-color: #C65D7B; color: #fff; }
+@media (max-width: 600px) { .ty-steps { gap: 8px; } .ty-steps li { padding: 12px 6px 10px; font-size: 14px; } .ty-steps li small { font-size: 12px; } #thanks .ty-avatar { width: 88px; height: 88px; } }
 </style>
 </head>
 <body>
@@ -882,10 +892,15 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
     </div>
 
     <div id="thanks">
+      <img class="ty-avatar" src="https://drive.google.com/thumbnail?id=1jzQdns_7yczYh85kLtSirT5-RVGSCnhT&sz=w400" alt="Coach My Phương">
       <div class="eyebrow">Đăng ký thành công</div>
-      <h1>Cảm ơn bạn đã chia sẻ</h1>
-      <p>Đội ngũ My Phương đã nhận được câu trả lời của bạn và sẽ đọc thật kỹ.</p>
-      <div class="rule"></div>
+      <h1>Cảm ơn bạn đã <span class="hl">chia sẻ thật lòng</span></h1>
+      <p>Phương và đội ngũ đã nhận được câu trả lời của bạn và sẽ đọc thật kỹ.</p>
+      <ol class="ty-steps">
+        <li class="now"><span>1</span>Chọn giờ gọi<br><small>ngay bên dưới</small></li>
+        <li><span>2</span>Nhận xác nhận<br><small>qua email &amp; Zalo</small></li>
+        <li><span>3</span>Trò chuyện cùng Phương<br><small>30 phút qua Zoom</small></li>
+      </ol>
       <div class="step">Bước cuối: chọn giờ gọi phù hợp với bạn</div>
       <p class="small">Bạn chọn một khung giờ trống trong lịch bên dưới để giữ lịch. Sau đó bạn sẽ nhận email xác nhận, và trợ lý sẽ nhắn Zalo xác nhận lịch hẹn cùng hướng dẫn chuẩn bị.</p>
       <div class="cal"><iframe id="calFrame" title="Lịch đặt phiên khai vấn" loading="lazy"></iframe></div>
@@ -1394,9 +1409,11 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
     const url = BOOKING_URL + '?' + Object.keys(p).map(k => k + '=' + encodeURIComponent(p[k])).join('&');
     const frame = document.getElementById('calFrame');
     // Khi bạn chọn giờ, lịch chuyển sang trang điền thông tin: đưa khung lịch về ngay dưới thanh trên cùng để không bị lạc vị trí
-    let loads = 0;
+    // Chỉ cuộn khi khách đã bấm vào lịch (chọn giờ), không cuộn lúc lịch vừa tải
+    let picked = false;
+    window.addEventListener('blur', () => { if (document.activeElement === frame) picked = true; });
     frame.addEventListener('load', () => {
-      if (++loads < 2) return;
+      if (!picked) return;
       const bar = document.querySelector('.topbar');
       const y = frame.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 12;
       window.scrollTo(0, y);

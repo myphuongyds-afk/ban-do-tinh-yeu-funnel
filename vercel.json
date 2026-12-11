@@ -17,6 +17,16 @@
       "source": "/khai-van-1-1.html",
       "destination": "/soul-circle",
       "permanent": false
+    },
+    {
+      "source": "/preview/khai-van-1-1",
+      "destination": "/soul-circle",
+      "permanent": false
+    },
+    {
+      "source": "/preview/khai-van-1-1.html",
+      "destination": "/soul-circle",
+      "permanent": false
     }
   ]
 }
