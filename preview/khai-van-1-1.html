@@ -359,13 +359,30 @@ body { background: var(--light); }
 .r1 .pill { background: #FDE6EE; color: #C46A86; } .r1 .no { background: #D98AA2; } .r1 li b { color: #C46A86; }
 .r2 .pill { background: #F6EEDC; color: #A8873D; } .r2 .no { background: #C5A255; } .r2 li b { color: #A8873D; }
 .r3 .pill { background: #E4F1F1; color: #2A8C8D; } .r3 .no { background: #6ECFCF; } .r3 li b { color: #2A8C8D; }
+
+/* v8: đơn ứng tuyển 2 bước (học Maya) + Người Phương muốn đồng hành (học Amy) */
+.fstep[hidden] { display: none; }
+.step-note { margin-top: 12px; font-size: 13px; color: #9C7E80; }
+.back-link { background: none; border: 0; padding: 0; margin-bottom: 18px; color: var(--accent); font-size: 14px; font-weight: 600; cursor: pointer; }
+.part { margin: 34px 0 6px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+.part:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+.part-hint { font-size: 14px; color: #9C7E80; font-style: italic; margin-bottom: 8px; }
+.read-first { margin: 10px 0 12px; padding: 18px 20px; border-radius: 16px; background: var(--accent-soft); border: 1px solid #F1C9D3; }
+.read-first p { font-size: 15px; line-height: 1.65; color: #4E343C; }
+.read-first p + p { margin-top: 10px; }
+#notfit { display: none; text-align: center; }
+#notfit h1 { font-size: 30px; margin: 10px 0 14px; }
+#notfit p { max-width: 520px; margin: 0 auto; color: #6E5458; }
+.wish-who { margin: 0 auto 36px; }
+.wish-who p { font-family: var(--font-h); font-size: 19px; line-height: 1.75; color: #4E343C; margin-bottom: 16px; }
+.no-quick { text-align: center; font-style: italic; color: #6E5458; margin-top: 24px; }
 </style>
 </head>
 <body>
 <!-- 1. Mở đầu (nền tối) -->
 <section class="sec dark hero pre-submit">
   <div class="container">
-    <div class="eyebrow">Hành trình đồng hành 16 tuần · cùng My Phương</div>
+    <div class="eyebrow">My Phương Soul Circle · Vòng tròn nhỏ · Nhận qua đơn ứng tuyển</div>
     <p class="sub" style="margin-bottom:22px">Dành cho phụ nữ độc thân từ 25+ mong ước một tình yêu đẹp, một mối quan hệ cam kết và hôn nhân hạnh phúc</p>
     <p class="personal">Gần 10 năm, Phương từng tự loay hoay một mình trên hành trình tìm bạn đời. Phương không muốn bạn phải đi lại đúng con đường ấy.</p>
     <h1>Trong vòng <span class="hl">16 tuần</span>, Phương đồng hành giúp bạn trở thành người phụ nữ <span class="hl">rạng rỡ và thu hút từ bên trong</span>, sáng suốt lựa chọn người bạn đời phù hợp và tự tin vun đắp tình yêu hướng đến hôn nhân hạnh phúc.</h1>
@@ -380,117 +397,236 @@ body { background: var(--light); }
 <section class="sec light" id="form-sec">
   <div class="container">
     <div class="sec-head pre-submit">
-      <div class="eyebrow">Đăng ký</div>
-      <h2>Đặt <span class="hl">cuộc gọi khai vấn 1:1</span> của bạn</h2>
-      <p>Bạn trả lời thật lòng là đủ, không có câu trả lời đúng hay sai. Đội ngũ My Phương sẽ đọc kỹ trước khi gọi để cuộc trò chuyện thật sự dành cho bạn. Chỉ mất khoảng 5 phút.</p>
+      <div class="eyebrow">Đơn ứng tuyển · 5 phút</div>
+      <h2>Ứng tuyển <span class="hl">My Phương Soul Circle</span></h2>
+      <p>Vòng tròn nhỏ, nhận qua đơn ứng tuyển. Nếu phù hợp, bạn được mời vào cuộc gọi khai vấn 1:1 30 phút cùng Phương. Bạn trả lời thật lòng là đủ, không có câu trả lời đúng hay sai.</p>
     </div>
     <div class="form-card">
     <form id="f" novalidate>
       <div id="dang-ky"></div>
-      <div class="q" data-req="text" data-name="hoTen">
-        <label class="q-label" for="hoTen"><span class="num">1.</span>Họ và tên <span class="req">*</span></label>
-        <input type="text" id="hoTen" name="hoTen" autocomplete="name">
-        <div class="err">Bạn cho mình biết tên nhé.</div>
-      </div>
 
-      <div class="q" data-req="phone" data-name="sdt">
-        <label class="q-label" for="sdt"><span class="num">2.</span>Số điện thoại / Zalo <span class="req">*</span></label>
-        <input type="tel" id="sdt" name="sdt" autocomplete="tel" inputmode="tel">
-        <div class="err">Số điện thoại chưa đúng, bạn kiểm tra lại giúp mình nhé.</div>
-      </div>
-
-      <div class="q" data-req="email" data-name="email">
-        <label class="q-label" for="email"><span class="num">3.</span>Địa chỉ email <span class="req">*</span></label>
-        <input type="email" id="email" name="email" autocomplete="email" inputmode="email">
-        <div class="err">Email chưa đúng, bạn kiểm tra lại giúp mình nhé.</div>
-      </div>
-
-      <div class="q" data-req="radio" data-name="trangThai">
-        <span class="q-label"><span class="num">4.</span>Hiện tại chuyện tình cảm của bạn đang ở đâu? <span class="req">*</span></span>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="trangThai" value="Độc thân, chưa hẹn hò">Độc thân, chưa hẹn hò</label>
-          <label class="opt"><input type="radio" name="trangThai" value="Đang bắt đầu gặp gỡ, hẹn hò">Đang bắt đầu gặp gỡ, hẹn hò</label>
-          <label class="opt"><input type="radio" name="trangThai" value="Đang tìm hiểu một người">Đang tìm hiểu một người</label>
-          <label class="opt"><input type="radio" name="trangThai" value="Đang trong một mối quan hệ nhưng còn nhiều băn khoăn">Đang trong một mối quan hệ nhưng còn nhiều băn khoăn</label>
-          <label class="opt"><input type="radio" name="trangThai" value="Vừa kết thúc một mối quan hệ">Vừa kết thúc một mối quan hệ</label>
-          <label class="opt"><input type="radio" name="trangThai" value="Khác" data-other="trangThaiKhac">Khác</label>
+      <!-- Bước 1: thông tin liên hệ -->
+      <div class="fstep" id="step1">
+        <div class="q" data-req="text" data-name="hoTen">
+          <label class="q-label" for="hoTen">Họ và tên <span class="req">*</span></label>
+          <input type="text" id="hoTen" name="hoTen" autocomplete="name">
+          <div class="err">Bạn cho mình biết tên nhé.</div>
         </div>
-        <input type="text" class="other-text" id="trangThaiKhac" placeholder="Bạn chia sẻ thêm nhé...">
-        <div class="err">Bạn chọn một trạng thái gần nhất nhé.</div>
-      </div>
-
-      <div class="q" data-req="text" data-name="macKet">
-        <label class="q-label" for="macKet"><span class="num">5.</span>Điều gì khiến bạn cảm thấy mắc kẹt nhất lúc này? <span class="req">*</span></label>
-        <textarea id="macKet" name="macKet"></textarea>
-        <div class="err">Bạn chia sẻ đôi dòng giúp mình nhé.</div>
-      </div>
-
-      <div class="q" data-req="text" data-name="mongMuon">
-        <label class="q-label" for="mongMuon"><span class="num">6.</span>Trong 6–12 tháng tới, bạn mong điều gì thay đổi nhất trong chuyện tình cảm? <span class="req">*</span></label>
-        <textarea id="mongMuon" name="mongMuon"></textarea>
-        <div class="err">Bạn chia sẻ đôi dòng giúp mình nhé.</div>
-      </div>
-
-      <div class="q" data-name="daThu">
-        <span class="q-label"><span class="num">7.</span>Bạn đã thử những cách nào để thay đổi chuyện này?</span>
-        <p class="q-hint">Chọn tất cả những gì bạn đã thử.</p>
-        <div class="opts">
-          <label class="opt"><input type="checkbox" name="daThu" value="Đọc sách, xem video, nghe podcast">Đọc sách, xem video, nghe podcast</label>
-          <label class="opt"><input type="checkbox" name="daThu" value="Tham gia khóa học, workshop">Tham gia khóa học, workshop</label>
-          <label class="opt"><input type="checkbox" name="daThu" value="Dùng ứng dụng hẹn hò">Dùng ứng dụng hẹn hò</label>
-          <label class="opt"><input type="checkbox" name="daThu" value="Nhờ bạn bè, người thân giới thiệu">Nhờ bạn bè, người thân giới thiệu</label>
-          <label class="opt"><input type="checkbox" name="daThu" value="Làm việc với coach / chuyên gia tâm lý">Làm việc với coach / chuyên gia tâm lý</label>
-          <label class="opt"><input type="checkbox" name="daThu" value="Tự chiêm nghiệm, viết nhật ký">Tự chiêm nghiệm, viết nhật ký</label>
-          <label class="opt"><input type="checkbox" name="daThu" value="Chưa thử cách nào">Chưa thử cách nào</label>
-          <label class="opt"><input type="checkbox" name="daThu" value="Khác" data-other="daThuKhac">Khác</label>
+        <div class="q" data-req="phone" data-name="sdt">
+          <label class="q-label" for="sdt">Số điện thoại / Zalo <span class="req">*</span></label>
+          <input type="tel" id="sdt" name="sdt" autocomplete="tel" inputmode="tel">
+          <div class="err">Số điện thoại chưa đúng, bạn kiểm tra lại giúp mình nhé.</div>
         </div>
-        <input type="text" class="other-text" id="daThuKhac" placeholder="Bạn đã thử điều gì khác?">
-      </div>
-
-      <div class="q" data-name="chuaKetQua">
-        <label class="q-label" for="chuaKetQua"><span class="num">8.</span>Theo bạn, điều gì khiến mình vẫn chưa có kết quả như mong muốn?</label>
-        <textarea id="chuaKetQua" name="chuaKetQua"></textarea>
-      </div>
-
-      <div class="q" data-req="radio" data-name="sanSang">
-        <span class="q-label"><span class="num">9.</span>Nếu có một hành trình đồng hành phù hợp, bạn đang ở trạng thái nào? <span class="req">*</span></span>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="sanSang" value="Sẵn sàng cân nhắc đầu tư nếu thấy phù hợp">Mình sẵn sàng cân nhắc đầu tư nếu thấy phù hợp</label>
-          <label class="opt"><input type="radio" name="sanSang" value="Cần hiểu rõ lộ trình và mức đầu tư">Mình cần hiểu rõ lộ trình và mức đầu tư</label>
-          <label class="opt"><input type="radio" name="sanSang" value="Muốn trao đổi thêm trước khi quyết định">Mình muốn trao đổi thêm trước khi quyết định</label>
-          <label class="opt"><input type="radio" name="sanSang" value="Chưa sẵn sàng đầu tư">Hiện tại mình chưa sẵn sàng đầu tư</label>
+        <div class="q" data-req="email" data-name="email">
+          <label class="q-label" for="email">Địa chỉ email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email">
+          <div class="err">Email chưa đúng, bạn kiểm tra lại giúp mình nhé.</div>
         </div>
-        <div class="err">Bạn chọn một lựa chọn gần nhất nhé.</div>
-      </div>
-
-      <div class="q" data-name="kyVong">
-        <label class="q-label" for="kyVong"><span class="num">10.</span>Bạn mong nhận được điều gì sau cuộc gọi 1:1?</label>
-        <textarea id="kyVong" name="kyVong"></textarea>
-      </div>
-
-      <div class="q" data-req="radio" data-name="bietDen">
-        <span class="q-label"><span class="num">11.</span>Bạn biết đến My Phương từ đâu? <span class="req">*</span></span>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="bietDen" value="Facebook cá nhân / Fanpage của Phương">Facebook cá nhân / Fanpage của Phương</label>
-          <label class="opt"><input type="radio" name="bietDen" value="Quảng cáo trên Facebook">Quảng cáo trên Facebook</label>
-          <label class="opt"><input type="radio" name="bietDen" value="TikTok">TikTok</label>
-          <label class="opt"><input type="radio" name="bietDen" value="YouTube">YouTube</label>
-          <label class="opt"><input type="radio" name="bietDen" value="Workshop Bản Đồ Tình Yêu">Workshop Bản Đồ Tình Yêu</label>
-          <label class="opt"><input type="radio" name="bietDen" value="Nhóm Zalo">Nhóm Zalo</label>
-          <label class="opt"><input type="radio" name="bietDen" value="Bạn bè, người thân giới thiệu">Bạn bè, người thân giới thiệu</label>
-          <label class="opt"><input type="radio" name="bietDen" value="Khác" data-other="bietDenKhac">Khác</label>
+        <div class="submit-row">
+          <button type="button" class="btn-primary" id="next">Tiếp tục</button>
+          <div class="step-note">Bước 1 trên 2 · Tiếp theo: 15 câu hỏi ngắn</div>
         </div>
-        <input type="text" class="other-text" id="bietDenKhac" placeholder="Bạn biết đến My Phương từ đâu?">
-        <div class="err">Bạn chọn một nguồn gần nhất nhé.</div>
       </div>
 
-      <input type="text" class="hp" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <!-- Bước 2: 15 câu hỏi -->
+      <div class="fstep" id="step2" hidden>
+        <button type="button" class="back-link" id="back">← Sửa thông tin liên hệ</button>
 
-      <div class="submit-row">
-        <button type="submit" class="btn-primary" id="btn">Gửi đăng ký</button>
-        <div class="form-msg" id="msg"></div>
+        <div class="part">Phần 1 · Bạn đang ở đâu</div>
+
+        <div class="q" data-req="radio" data-name="tuoi">
+          <span class="q-label"><span class="num">1.</span>Bạn bao nhiêu tuổi? <span class="req">*</span></span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="tuoi" value="Dưới 25">Dưới 25</label>
+            <label class="opt"><input type="radio" name="tuoi" value="25–29">25–29</label>
+            <label class="opt"><input type="radio" name="tuoi" value="30–34">30–34</label>
+            <label class="opt"><input type="radio" name="tuoi" value="35–39">35–39</label>
+            <label class="opt"><input type="radio" name="tuoi" value="40 trở lên">40 trở lên</label>
+          </div>
+          <div class="err">Bạn chọn một độ tuổi nhé.</div>
+        </div>
+
+        <div class="q" data-req="radio" data-name="trangThai">
+          <span class="q-label"><span class="num">2.</span>Hiện tại chuyện tình cảm của bạn đang ở đâu? <span class="req">*</span></span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="trangThai" value="Độc thân, chưa hẹn hò">Độc thân, chưa hẹn hò</label>
+            <label class="opt"><input type="radio" name="trangThai" value="Đang bắt đầu gặp gỡ, hẹn hò">Đang bắt đầu gặp gỡ, hẹn hò</label>
+            <label class="opt"><input type="radio" name="trangThai" value="Đang tìm hiểu một người">Đang tìm hiểu một người</label>
+            <label class="opt"><input type="radio" name="trangThai" value="Đang trong một mối quan hệ nhưng còn nhiều băn khoăn">Đang trong một mối quan hệ nhưng còn nhiều băn khoăn</label>
+            <label class="opt"><input type="radio" name="trangThai" value="Vừa kết thúc một mối quan hệ">Vừa kết thúc một mối quan hệ</label>
+            <label class="opt"><input type="radio" name="trangThai" value="Khác" data-other="trangThaiKhac">Khác</label>
+          </div>
+          <input type="text" class="other-text" id="trangThaiKhac" placeholder="Bạn chia sẻ thêm nhé...">
+          <div class="err">Bạn chọn một trạng thái gần nhất nhé.</div>
+        </div>
+
+        <div class="q" data-name="daThu">
+          <span class="q-label"><span class="num">3.</span>Bạn đã thử những cách nào để thay đổi chuyện này?</span>
+          <p class="q-hint">Chọn tất cả những gì bạn đã thử.</p>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="daThu" value="Đọc sách, xem video, nghe podcast">Đọc sách, xem video, nghe podcast</label>
+            <label class="opt"><input type="checkbox" name="daThu" value="Tham gia khóa học, workshop">Tham gia khóa học, workshop</label>
+            <label class="opt"><input type="checkbox" name="daThu" value="Dùng ứng dụng hẹn hò">Dùng ứng dụng hẹn hò</label>
+            <label class="opt"><input type="checkbox" name="daThu" value="Nhờ bạn bè, người thân giới thiệu">Nhờ bạn bè, người thân giới thiệu</label>
+            <label class="opt"><input type="checkbox" name="daThu" value="Làm việc với coach / chuyên gia tâm lý">Làm việc với coach / chuyên gia tâm lý</label>
+            <label class="opt"><input type="checkbox" name="daThu" value="Tự chiêm nghiệm, viết nhật ký">Tự chiêm nghiệm, viết nhật ký</label>
+            <label class="opt"><input type="checkbox" name="daThu" value="Chưa thử cách nào">Chưa thử cách nào</label>
+            <label class="opt"><input type="checkbox" name="daThu" value="Khác" data-other="daThuKhac">Khác</label>
+          </div>
+          <input type="text" class="other-text" id="daThuKhac" placeholder="Bạn đã thử điều gì khác?">
+        </div>
+
+        <div class="q" data-req="min" data-min="60" data-name="macKet">
+          <label class="q-label" for="macKet"><span class="num">4.</span>Điều gì khiến bạn cảm thấy mắc kẹt nhất lúc này? <span class="req">*</span></label>
+          <p class="q-hint">Bạn kể vài câu, khoảng 2–3 dòng.</p>
+          <textarea id="macKet" name="macKet"></textarea>
+          <div class="err">Bạn chia sẻ thêm một chút nữa giúp Phương nhé (ít nhất 2–3 dòng).</div>
+        </div>
+
+        <div class="part">Phần 2 · Điều gì đang giữ bạn lại</div>
+        <p class="part-hint">Không có câu trả lời đúng hay sai. Bạn chọn câu giống mình nhất nhé.</p>
+
+        <div class="q" data-req="radio" data-name="nt1">
+          <span class="q-label"><span class="num">5.</span>Khi một người bắt đầu quan tâm mình, bạn thường… <span class="req">*</span></span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="nt1" value="Nghi ngờ, sợ mình không đủ tốt để được yêu">Nghi ngờ, sợ mình không đủ tốt để được yêu</label>
+            <label class="opt"><input type="radio" name="nt1" value="Mở lòng rất nhanh, rồi lo được lo mất">Mở lòng rất nhanh, rồi lo được lo mất</label>
+            <label class="opt"><input type="radio" name="nt1" value="Không rung động với người tử tế, lại rung động với người chưa phù hợp">Không rung động với người tử tế, lại rung động với người chưa phù hợp</label>
+            <label class="opt"><input type="radio" name="nt1" value="Thoải mái đón nhận, chỉ chưa gặp nhiều người phù hợp">Thoải mái đón nhận, chỉ chưa gặp nhiều người phù hợp</label>
+          </div>
+          <div class="err">Bạn chọn một câu gần nhất nhé.</div>
+        </div>
+
+        <div class="q" data-req="radio" data-name="nt2">
+          <span class="q-label"><span class="num">6.</span>Câu nào hay vang lên trong đầu bạn về tình yêu? <span class="req">*</span></span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="nt2" value="Chắc mình có vấn đề gì nên mới lận đận">“Chắc mình có vấn đề gì nên mới lận đận”</label>
+            <label class="opt"><input type="radio" name="nt2" value="Phải cố gắng hơn nữa mới được yêu">“Phải cố gắng hơn nữa mới được yêu”</label>
+            <label class="opt"><input type="radio" name="nt2" value="Người tốt có chủ hết rồi">“Người tốt có chủ hết rồi”</label>
+            <label class="opt"><input type="radio" name="nt2" value="Duyên đến thì sẽ đến">“Duyên đến thì sẽ đến”</label>
+          </div>
+          <div class="err">Bạn chọn một câu gần nhất nhé.</div>
+        </div>
+
+        <div class="q" data-req="radio" data-name="nt3">
+          <span class="q-label"><span class="num">7.</span>Các mối quan hệ trước của bạn thường kết thúc thế nào? <span class="req">*</span></span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="nt3" value="Mình cho đi rất nhiều, cuối cùng vẫn tổn thương">Mình cho đi rất nhiều, cuối cùng vẫn tổn thương</label>
+            <label class="opt"><input type="radio" name="nt3" value="Lặp lại kiểu người giống nhau">Lặp lại kiểu người giống nhau</label>
+            <label class="opt"><input type="radio" name="nt3" value="Mình rút lui khi mọi thứ bắt đầu nghiêm túc">Mình rút lui khi mọi thứ bắt đầu nghiêm túc</label>
+            <label class="opt"><input type="radio" name="nt3" value="Chưa có mối quan hệ nào đủ sâu">Chưa có mối quan hệ nào đủ sâu</label>
+          </div>
+          <div class="err">Bạn chọn một câu gần nhất nhé.</div>
+        </div>
+
+        <div class="q" data-req="radio" data-name="nt4">
+          <span class="q-label"><span class="num">8.</span>Cơ hội gặp gỡ của bạn hiện nay? <span class="req">*</span></span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="nt4" value="Rất ít gặp người mới">Rất ít gặp người mới</label>
+            <label class="opt"><input type="radio" name="nt4" value="Có gặp nhưng chưa ai đủ nghiêm túc">Có gặp nhưng chưa ai đủ nghiêm túc</label>
+            <label class="opt"><input type="radio" name="nt4" value="Có người phù hợp nhưng mình chưa biết cách đón nhận">Có người phù hợp nhưng mình chưa biết cách đón nhận</label>
+            <label class="opt"><input type="radio" name="nt4" value="Khá nhiều, chỉ cần sáng rõ để lựa chọn">Khá nhiều, chỉ cần sáng rõ để lựa chọn</label>
+          </div>
+          <div class="err">Bạn chọn một câu gần nhất nhé.</div>
+        </div>
+
+        <div class="part">Phần 3 · Kỳ vọng và cam kết</div>
+
+        <div class="q" data-req="text" data-name="mongMuon">
+          <label class="q-label" for="mongMuon"><span class="num">9.</span>Trong 6–12 tháng tới, bạn mong điều gì thay đổi nhất trong chuyện tình cảm? <span class="req">*</span></label>
+          <textarea id="mongMuon" name="mongMuon"></textarea>
+          <div class="err">Bạn chia sẻ đôi dòng giúp mình nhé.</div>
+        </div>
+
+        <div class="q" data-req="check" data-max="3" data-name="kyVong">
+          <span class="q-label"><span class="num">10.</span>Bạn kỳ vọng điều gì khi tham gia Soul Circle? <span class="req">*</span></span>
+          <p class="q-hint">Chọn tối đa 3.</p>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="kyVong" value="Được Phương khai vấn sâu 1:1">Được Phương khai vấn sâu 1:1</label>
+            <label class="opt"><input type="checkbox" name="kyVong" value="Lộ trình rõ ràng từng bước">Lộ trình rõ ràng từng bước</label>
+            <label class="opt"><input type="checkbox" name="kyVong" value="Vòng tròn chị em an toàn, cùng tần số">Vòng tròn chị em an toàn, cùng tần số</label>
+            <label class="opt"><input type="checkbox" name="kyVong" value="Thực hành tình huống thật khi hẹn hò">Thực hành tình huống thật khi hẹn hò</label>
+            <label class="opt"><input type="checkbox" name="kyVong" value="Có người đồng hành, giữ nhịp đều">Có người đồng hành, giữ nhịp đều</label>
+            <label class="opt"><input type="checkbox" name="kyVong" value="Khác" data-other="kyVongKhac">Khác</label>
+          </div>
+          <input type="text" class="other-text" id="kyVongKhac" placeholder="Bạn kỳ vọng điều gì khác?">
+          <div class="err">Bạn chọn từ 1 đến 3 điều nhé.</div>
+        </div>
+
+        <div class="q" data-req="min" data-min="20" data-name="xungDang">
+          <label class="q-label" for="xungDang"><span class="num">11.</span>Sau 16 tuần, điều gì xảy ra thì bạn thấy khoản đầu tư hoàn toàn xứng đáng? <span class="req">*</span></label>
+          <p class="q-hint">Viết 1–2 câu.</p>
+          <textarea id="xungDang" name="xungDang"></textarea>
+          <div class="err">Bạn viết thêm một chút giúp Phương nhé (1–2 câu).</div>
+        </div>
+
+        <div class="q" data-req="radio" data-name="thoiGian">
+          <span class="q-label"><span class="num">12.</span>Mỗi tuần có buổi khai vấn nhóm 120 phút và bài thực hành. Bạn sắp xếp được không? <span class="req">*</span></span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="thoiGian" value="Được">Được</label>
+            <label class="opt"><input type="radio" name="thoiGian" value="Cần sắp xếp thêm nhưng mình sẽ cố gắng">Cần sắp xếp thêm nhưng mình sẽ cố gắng</label>
+            <label class="opt"><input type="radio" name="thoiGian" value="Khó sắp xếp">Khó sắp xếp</label>
+          </div>
+          <div class="err">Bạn chọn một lựa chọn nhé.</div>
+        </div>
+
+        <div class="q" data-req="radio" data-name="sanSang">
+          <span class="q-label"><span class="num">13.</span>Nếu có một hành trình đồng hành phù hợp, bạn đang ở trạng thái nào? <span class="req">*</span></span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="sanSang" value="Sẵn sàng cân nhắc đầu tư nếu thấy phù hợp">Mình sẵn sàng cân nhắc đầu tư nếu thấy phù hợp</label>
+            <label class="opt"><input type="radio" name="sanSang" value="Cần hiểu rõ lộ trình và mức đầu tư">Mình cần hiểu rõ lộ trình và mức đầu tư</label>
+            <label class="opt"><input type="radio" name="sanSang" value="Muốn trao đổi thêm trước khi quyết định">Mình muốn trao đổi thêm trước khi quyết định</label>
+            <label class="opt"><input type="radio" name="sanSang" value="Chưa sẵn sàng đầu tư">Hiện tại mình chưa sẵn sàng đầu tư</label>
+          </div>
+          <div class="err">Bạn chọn một lựa chọn gần nhất nhé.</div>
+        </div>
+
+        <div class="q" data-req="radio" data-name="bietDen">
+          <span class="q-label"><span class="num">14.</span>Bạn biết đến My Phương từ đâu? <span class="req">*</span></span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="bietDen" value="Facebook cá nhân / Fanpage của Phương">Facebook cá nhân / Fanpage của Phương</label>
+            <label class="opt"><input type="radio" name="bietDen" value="Quảng cáo trên Facebook">Quảng cáo trên Facebook</label>
+            <label class="opt"><input type="radio" name="bietDen" value="TikTok">TikTok</label>
+            <label class="opt"><input type="radio" name="bietDen" value="YouTube">YouTube</label>
+            <label class="opt"><input type="radio" name="bietDen" value="Workshop Bản Đồ Tình Yêu">Workshop Bản Đồ Tình Yêu</label>
+            <label class="opt"><input type="radio" name="bietDen" value="Nhóm Zalo">Nhóm Zalo</label>
+            <label class="opt"><input type="radio" name="bietDen" value="Bạn bè, người thân giới thiệu">Bạn bè, người thân giới thiệu</label>
+            <label class="opt"><input type="radio" name="bietDen" value="Khác" data-other="bietDenKhac">Khác</label>
+          </div>
+          <input type="text" class="other-text" id="bietDenKhac" placeholder="Bạn biết đến My Phương từ đâu?">
+          <div class="err">Bạn chọn một nguồn gần nhất nhé.</div>
+        </div>
+
+        <div class="q" data-req="radio" data-name="dongY">
+          <span class="q-label"><span class="num">15.</span>Trước khi gửi, bạn đọc kỹ nhé. <span class="req">*</span></span>
+          <div class="read-first">
+            <p>My Phương Soul Circle có mức đầu tư <b>từ 15 triệu</b>, tùy gói và thời gian đồng hành. Mức đầu tư này để Phương dành trọn tâm sức cho một vòng tròn nhỏ, gồm những người thật sự sẵn sàng.</p>
+            <p>Hành trình không hứa bạn sẽ có người yêu hay kết hôn sau 16 tuần, và không thay thế trị liệu tâm lý. Kết quả là của chính bạn, đến từ sự thực hành của bạn.</p>
+          </div>
+          <p class="q-hint">Bạn đồng ý với những điều trên chứ?</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="dongY" value="Đồng ý">Đồng ý, mình muốn tiếp tục</label>
+            <label class="opt"><input type="radio" name="dongY" value="Chưa đồng ý">Chưa đồng ý</label>
+          </div>
+          <div class="err">Bạn chọn một lựa chọn nhé.</div>
+        </div>
+
+        <input type="text" class="hp" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="submit-row">
+          <button type="submit" class="btn-primary" id="btn">Gửi đơn ứng tuyển</button>
+          <div class="step-note">Bước 2 trên 2 · Chỉ Phương và đội ngũ đọc đơn · Không spam</div>
+          <div class="form-msg" id="msg"></div>
+        </div>
       </div>
     </form>
+
+    <div id="notfit">
+      <div class="eyebrow">Đã nhận đơn</div>
+      <h1>Cảm ơn bạn đã chia sẻ thật lòng</h1>
+      <p>Có thể lúc này chưa phải thời điểm phù hợp nhất. Bạn theo dõi Phương trên Facebook để nhận những chia sẻ mỗi tuần nhé.</p>
+      <div class="cta"><a class="btn-primary" href="https://www.facebook.com/profile.php?id=61584226362566" target="_blank" rel="noopener">Theo dõi Phương trên Facebook</a></div>
+    </div>
 
     <div id="thanks">
       <div class="eyebrow">Đăng ký thành công</div>
@@ -726,22 +862,26 @@ body { background: var(--light); }
   </div>
 </section>
 
-<!-- 5. Dành cho / chưa phù hợp (nền trắng) - từ slide 16 tuần "fit" -->
+<!-- 5. Người Phương muốn đồng hành (nền trắng) - học cách Amy "Who I would love to work with" -->
 <section class="sec white pre-submit">
   <div class="container">
     <div class="sec-head">
       <div class="eyebrow">Có phù hợp với bạn không?</div>
-      <h2>Hành trình này <span class="hl">không dành cho tất cả mọi người</span></h2>
+      <h2>Người <span class="hl">Phương muốn đồng hành</span></h2>
+    </div>
+    <div class="narrow wish-who">
+      <p>Phương trở thành một người phụ nữ bình an và rạng rỡ hơn bên chồng mình, người mà Phương nhìn thấy mình trong đó, và người ấy nhìn thấy những điều tốt đẹp trong Phương. Cậu con trai nhỏ đến như một món quà, nhắc Phương mỗi ngày rằng một gia đình hạnh phúc bắt đầu từ cách bố mẹ yêu thương nhau.</p>
+      <p>Từ năm 25 tuổi, Phương đi tìm bạn đời rất nghiêm túc, và đã loay hoay gần 10 năm. Vì vậy, sứ mệnh của Phương là đồng hành cùng những người phụ nữ đang mong ước một tình yêu đẹp, để các bạn không phải đi lại con đường dài như Phương đã đi.</p>
     </div>
     <div class="fit">
       <div class="fit-col yes">
-        <h3>Phù hợp nếu bạn</h3>
+        <h3>Phương sẽ rất vui được đồng hành cùng bạn, nếu bạn</h3>
         <ul>
-          <li>Là phụ nữ độc thân, nghiêm túc muốn tìm bạn đời.</li>
-          <li>Sẵn sàng nhìn lại niềm tin, nỗi sợ và khuôn mẫu cũ của mình.</li>
-          <li>Muốn lựa chọn bằng cả trái tim và trí tuệ.</li>
-          <li>Sẵn sàng tham gia các buổi khai vấn và thực hành trong chương trình.</li>
-          <li>Khao khát được hạnh phúc và có được mối quan hệ như ý.</li>
+          <li>Sẵn lòng đầu tư cho một tình yêu đẹp và một cuộc đời hạnh phúc</li>
+          <li>Sẵn sàng nhìn thật vào chính mình, thực hành đều đặn để có thay đổi thật</li>
+          <li>Tin rằng tình yêu và hạnh phúc là năng lực có thể học, rèn luyện và xây dựng</li>
+          <li>Đồng hành trên nền tảng tôn trọng và chân thành với nhau</li>
+          <li>Mong một ngày con mình lớn lên trong một gia đình hạnh phúc, và học cách yêu thương từ chính cách bố mẹ yêu nhau</li>
         </ul>
       </div>
       <div class="fit-col no">
@@ -752,6 +892,7 @@ body { background: var(--light); }
         </ul>
       </div>
     </div>
+    <p class="no-quick">Soul Circle là vòng tròn nhỏ, nhận qua đơn ứng tuyển. Không nhận nếu bạn đang tìm một cách làm nhanh.</p>
     <div class="cta"><a href="#dang-ky" class="btn-primary">Đặt cuộc gọi khai vấn 1:1</a></div>
   </div>
 </section>
@@ -906,12 +1047,14 @@ body { background: var(--light); }
     return list.map(v => v === 'Khác' && other ? 'Khác: ' + other : v).join('; ');
   }
 
-  function validate() {
+  function validate(scope) {
     let first = null;
-    form.querySelectorAll('.q[data-req]').forEach(q => {
+    scope.querySelectorAll('.q[data-req]').forEach(q => {
       const name = q.dataset.name, type = q.dataset.req;
       let ok;
       if (type === 'radio') ok = checked(name).length > 0;
+      else if (type === 'check') { const n = checked(name).length; ok = n > 0 && n <= +(q.dataset.max || 99); }
+      else if (type === 'min') ok = val(name).length >= +q.dataset.min;
       else if (type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val(name));
       else if (type === 'phone') ok = /^\+?[0-9]{9,12}$/.test(val(name).replace(/[\s.\-()]/g, ''));
       else ok = val(name).length > 0;
@@ -920,6 +1063,28 @@ body { background: var(--light); }
     });
     if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return !first;
+  }
+
+  // Đơn 2 bước: bước 1 liên hệ, bước 2 câu hỏi
+  const step1 = document.getElementById('step1'), step2 = document.getElementById('step2');
+  document.getElementById('next').addEventListener('click', () => {
+    if (!validate(step1)) return;
+    step1.hidden = true; step2.hidden = false;
+    document.getElementById('dang-ky').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('back').addEventListener('click', () => {
+    step2.hidden = true; step1.hidden = false;
+    document.getElementById('dang-ky').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  // Câu 10: chọn tối đa 3
+  form.addEventListener('change', e => {
+    if (e.target.name !== 'kyVong') return;
+    if (checked('kyVong').length > 3) { e.target.checked = false; e.target.closest('.q').classList.add('invalid'); }
+  });
+
+  // Câu loại thẳng: chưa đủ tuổi, không sắp xếp được thời gian, chưa sẵn sàng đầu tư, chưa đồng ý
+  function phuHop(d) {
+    return !(d.tuoi === 'Dưới 25' || d.thoiGian === 'Khó sắp xếp' || d.sanSang === 'Chưa sẵn sàng đầu tư' || d.dongY === 'Chưa đồng ý');
   }
 
   // YouCanBook.me chỉ nhận SĐT dạng +84...
@@ -944,7 +1109,8 @@ body { background: var(--light); }
   form.addEventListener('submit', async e => {
     e.preventDefault();
     msg.textContent = '';
-    if (!validate()) return;
+    if (step2.hidden) { document.getElementById('next').click(); return; } // Enter ở bước 1
+    if (!validate(step2)) return;
     if (val('website')) return; // bot
 
     const data = {
@@ -955,12 +1121,20 @@ body { background: var(--light); }
       macKet: val('macKet'),
       mongMuon: val('mongMuon'),
       daThu: withOther(checked('daThu'), 'daThuKhac'),
-      chuaKetQua: val('chuaKetQua'),
       sanSang: checked('sanSang').join(''),
-      kyVong: val('kyVong'),
       bietDen: withOther(checked('bietDen'), 'bietDenKhac'),
+      tuoi: checked('tuoi').join(''),
+      nt1: checked('nt1').join(''),
+      nt2: checked('nt2').join(''),
+      nt3: checked('nt3').join(''),
+      nt4: checked('nt4').join(''),
+      kyVong: withOther(checked('kyVong'), 'kyVongKhac'),
+      xungDang: val('xungDang'),
+      thoiGian: checked('thoiGian').join(''),
+      dongY: checked('dongY').join(''),
       nguon: location.search.slice(1)
     };
+    data.nhom = phuHop(data) ? 'Phù hợp' : 'Chưa phù hợp';
 
     btn.disabled = true; btn.textContent = 'Đang gửi...';
     try {
@@ -970,12 +1144,16 @@ body { background: var(--light); }
       form.style.display = 'none';
       document.querySelectorAll('.pre-submit').forEach(el => el.style.display = 'none');
       document.getElementById('form-sec').style.paddingTop = '';
-      showCalendar(data);
-      document.getElementById('thanks').style.display = 'block';
+      if (data.nhom === 'Phù hợp') {
+        showCalendar(data);
+        document.getElementById('thanks').style.display = 'block';
+      } else {
+        document.getElementById('notfit').style.display = 'block';
+      }
       window.scrollTo({ top: 0 });
     } catch (err) {
       msg.textContent = 'Chưa gửi được, bạn thử lại giúp mình nhé. Nếu vẫn lỗi, bạn nhắn Zalo cho đội ngũ My Phương.';
-      btn.disabled = false; btn.textContent = 'Gửi đăng ký';
+      btn.disabled = false; btn.textContent = 'Gửi đơn ứng tuyển';
     }
   });
 </script>
