@@ -601,6 +601,23 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
 .invite-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; border-radius: 180px 180px 24px 24px; border: 6px solid #fff; box-shadow: 0 18px 44px rgba(162, 69, 101, .18); }
 @media (max-width: 600px) { .community-photo img { aspect-ratio: 4 / 3; border-width: 4px; border-radius: 18px; } }
 .sig-logo { display: block; width: 110px; height: auto; margin: 0 auto; }
+.quote-banner { position: relative; margin: 0 auto 34px; border-radius: 24px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 18px 44px rgba(162, 69, 101, .18); }
+.quote-banner img { display: block; width: 100%; aspect-ratio: 1400 / 1094; object-fit: cover; }
+.quote-banner .qb-box { position: absolute; left: 4%; top: 50%; transform: translateY(-50%); width: 43%; padding: 26px 22px 22px; border-radius: 22px; background: rgba(252, 236, 238, .80); border: 1px solid rgba(255, 255, 255, .7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 12px 32px rgba(162, 69, 101, .14); color: #5A2C3E; text-align: center; }
+.quote-banner .qb-mark { display: block; font-family: var(--font-h); font-size: 64px; line-height: .6; height: 30px; color: #D37881; opacity: .95; }
+.quote-banner .qb-box p { margin: 0; font-family: var(--font-h); font-size: 19px; line-height: 1.6; color: #5A2C3E; }
+.quote-banner .qb-box b { display: block; margin: 6px 0; font-size: 1.08em; letter-spacing: .04em; text-transform: uppercase; color: #B5506E; }
+.quote-banner .qb-sig { display: block; margin-top: 14px; font-family: 'Dancing Script', cursive; font-size: 24px; color: #C65D7B; }
+@media (max-width: 600px) {
+  .quote-banner { border-width: 4px; border-radius: 18px; }
+  .quote-banner img { aspect-ratio: 1 / 1; object-position: 62% center; }
+  .quote-banner { overflow: visible; background: #FCECEE; }
+  .quote-banner img { border-radius: 14px 14px 0 0; }
+  .quote-banner .qb-box { position: static; width: auto; transform: none; padding: 22px 18px 18px; border-radius: 0 0 14px 14px; background: #FCECEE; border: 0; box-shadow: none; }
+  .quote-banner .qb-mark { font-size: 48px; height: 20px; }
+  .quote-banner .qb-box p { font-size: 17px; }
+  .quote-banner .qb-sig { font-size: 20px; margin-top: 8px; }
+}
 </style>
 </head>
 <body>
@@ -1134,10 +1151,6 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
       <div class="eyebrow">Có phù hợp với bạn không?</div>
       <h2>Người <span class="hl">Phương muốn đồng hành</span></h2>
     </div>
-    <div class="photo-duo family">
-      <img src="https://drive.google.com/thumbnail?id=1G7qO4LjvUSkIrxDVKe2tr-RPsiHI-gAV&sz=w800" alt="Gia đình nhỏ hạnh phúc của My Phương" loading="lazy">
-      <img src="https://drive.google.com/thumbnail?id=1FlYE1vDLhpO_zYiwthNaVC5JiSq5r0UL&sz=w800" alt="Câu chuyện tình yêu của My Phương" loading="lazy">
-    </div>
     <div class="narrow wish-who">
       <p>Phương trở thành một người phụ nữ bình an và rạng rỡ hơn bên chồng mình, người mà Phương nhìn thấy mình trong đó, và người ấy nhìn thấy những điều tốt đẹp trong Phương. Cậu con trai nhỏ đến như một món quà, nhắc Phương mỗi ngày rằng một gia đình hạnh phúc bắt đầu từ cách bố mẹ yêu thương nhau.</p>
     </div>
@@ -1202,9 +1215,16 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
       <div class="eyebrow">Bắt đầu từ đây</div>
       <h2>Lời mời của <span class="hl">Phương dành cho bạn</span></h2>
     </div>
-    <figure class="invite-photo"><img src="/img/my-phuong-ho.jpg" alt="My Phương váy xanh ôm bó hoa hồng, xoay tròn bên hồ nước" loading="lazy"></figure>
+    <figure class="quote-banner">
+      <img src="/img/my-phuong-quote.jpg" alt="Coach My Phương váy xanh ôm bó hoa hồng, xoay tròn bên hồ nước" loading="lazy">
+      <figcaption class="qb-box">
+        <span class="qb-mark">“</span>
+        <p>Bên trong bạn luôn có một nguồn sáng dịu dàng. Và đã đến lúc bạn chào đón <b>phiên bản mới<br><span style="white-space:nowrap">đẹp đẽ, rạng rỡ</span></b> của chính mình.</p>
+        <span class="qb-sig">Coach My Phương</span>
+      </figcaption>
+    </figure>
     <div class="offer-text">
-      <p>Hành trình 16 tuần, Phương làm việc trực tiếp với bạn trong một nhóm nhỏ, cùng những người phụ nữ thực sự muốn trở thành phiên bản rạng rỡ nhất của mình.</p>
+      <p>Hành trình 16 tuần, Phương làm việc trực tiếp với bạn trong một nhóm nhỏ, cùng những người phụ nữ thực sự muốn trở thành phiên bản rạng rỡ nhất của mình, sẵn sàng đón nhận một tình yêu chân thành và cùng người ấy vun đắp một mối quan hệ hạnh phúc, sâu sắc, bền lâu hướng đến hôn nhân.</p>
       <p>Vì là nhóm nhỏ, trước khi đi cùng nhau, Phương muốn được trò chuyện riêng với bạn, để cả hai cùng xem Phương có thực sự giúp được bạn không, và bạn có thấy mình phù hợp không.</p>
       <p>Nếu bạn muốn đồng hành cùng Phương, hãy trả lời vài câu hỏi ở phần đăng ký và đặt lịch cuộc gọi khai vấn 1:1, hoàn toàn miễn phí. Trong cuộc gọi, Phương sẽ cùng bạn nhìn sâu vào chính trường hợp của bạn:</p>
     </div>
