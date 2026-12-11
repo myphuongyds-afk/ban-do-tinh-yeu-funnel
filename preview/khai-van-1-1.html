@@ -441,12 +441,51 @@ body { background: var(--light); }
 .story-card .tb span { display: inline-block; margin-right: 8px; padding: 1px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: #F1E6E7; color: #8A6E72; font-style: normal; }
 .story-card .tb.after span { background: var(--accent); color: #FFF8F6; }
 .story-card .gem { margin: 4px 0 14px; padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 12px 12px 0; font-size: 15px; line-height: 1.7; font-style: italic; }
+
+/* v13: màu sinh động hơn + hoa, bướm điểm xuyết */
+:root { --flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23F7D7DE' stroke='%23C65D7B' stroke-width='1.6'%3E%3Cellipse cx='50' cy='27' rx='13' ry='21' transform='rotate%280 50 50%29'/%3E%3Cellipse cx='50' cy='27' rx='13' ry='21' transform='rotate%2872 50 50%29'/%3E%3Cellipse cx='50' cy='27' rx='13' ry='21' transform='rotate%28144 50 50%29'/%3E%3Cellipse cx='50' cy='27' rx='13' ry='21' transform='rotate%28216 50 50%29'/%3E%3Cellipse cx='50' cy='27' rx='13' ry='21' transform='rotate%28288 50 50%29'/%3E%3C/g%3E%3Cg stroke='%23C65D7B' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M50 50 L50 36 M50 50 L62 44 M50 50 L38 44 M50 50 L58 60 M50 50 L42 60'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='5' fill='%23D9A441'/%3E%3C/svg%3E"); --bfly: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cg stroke='%23B5506E' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath fill='%23F3D2DC' d='M50 40 C40 12 12 6 12 24 C12 38 32 42 50 40Z'/%3E%3Cpath fill='%23F3D2DC' d='M50 40 C60 12 88 6 88 24 C88 38 68 42 50 40Z'/%3E%3Cpath fill='%23E9D8F0' d='M50 42 C38 46 26 60 34 67 C42 72 48 58 50 42Z'/%3E%3Cpath fill='%23E9D8F0' d='M50 42 C62 46 74 60 66 67 C58 72 52 58 50 42Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23B5506E' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M50 30 L50 56' stroke-width='3'/%3E%3Cpath d='M50 30 C47 20 43 15 38 13 M50 30 C53 20 57 15 62 13'/%3E%3C/g%3E%3Ccircle cx='38' cy='13' r='2' fill='%23B5506E'/%3E%3Ccircle cx='62' cy='13' r='2' fill='%23B5506E'/%3E%3C/svg%3E"); --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20'%3E%3Cpath d='M4 10 H46 M74 10 H116' stroke='%23D98AA2' stroke-width='1' stroke-linecap='round'/%3E%3Cellipse cx='60' cy='5.5' rx='3.2' ry='5' transform='rotate%280 60 10%29' fill='%23F2B8C6' stroke='%23C65D7B' stroke-width='.8'/%3E%3Cellipse cx='60' cy='5.5' rx='3.2' ry='5' transform='rotate%2872 60 10%29' fill='%23F2B8C6' stroke='%23C65D7B' stroke-width='.8'/%3E%3Cellipse cx='60' cy='5.5' rx='3.2' ry='5' transform='rotate%28144 60 10%29' fill='%23F2B8C6' stroke='%23C65D7B' stroke-width='.8'/%3E%3Cellipse cx='60' cy='5.5' rx='3.2' ry='5' transform='rotate%28216 60 10%29' fill='%23F2B8C6' stroke='%23C65D7B' stroke-width='.8'/%3E%3Cellipse cx='60' cy='5.5' rx='3.2' ry='5' transform='rotate%28288 60 10%29' fill='%23F2B8C6' stroke='%23C65D7B' stroke-width='.8'/%3E%3Ccircle cx='60' cy='10' r='1.8' fill='%23D9A441'/%3E%3C/svg%3E"); }
+.sec { position: relative; overflow: clip; }
+.sec > .container { position: relative; z-index: 1; }
+.light { background: linear-gradient(180deg, #FFF5F0 0%, #FDEEF1 100%); }
+.white { background: radial-gradient(circle at 0% 0%, rgba(247, 215, 222, .45) 0, transparent 38%), radial-gradient(circle at 100% 100%, rgba(233, 216, 240, .45) 0, transparent 40%), #FFFFFF; }
+.dark { background: radial-gradient(circle at 12% 18%, rgba(255, 214, 196, .55) 0, transparent 40%), radial-gradient(circle at 88% 80%, rgba(225, 205, 240, .55) 0, transparent 42%), linear-gradient(160deg, #FBE1E7 0%, #F9EAF1 50%, #FFF3EC 100%); }
+.hero.dark { background: radial-gradient(circle at 10% 12%, rgba(255, 205, 214, .75) 0, transparent 36%), radial-gradient(circle at 92% 30%, rgba(255, 221, 196, .65) 0, transparent 38%), radial-gradient(circle at 60% 100%, rgba(226, 208, 242, .6) 0, transparent 45%), linear-gradient(180deg, #FFFFFF 0%, #FCEBEF 100%); }
+:root { --lp-flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23C65D7B'%3E%3Cellipse cx='50' cy='26' rx='11' ry='24' transform='rotate%280 50 50%29'/%3E%3Cellipse cx='50' cy='26' rx='11' ry='24' transform='rotate%2872 50 50%29'/%3E%3Cellipse cx='50' cy='26' rx='11' ry='24' transform='rotate%28144 50 50%29'/%3E%3Cellipse cx='50' cy='26' rx='11' ry='24' transform='rotate%28216 50 50%29'/%3E%3Cellipse cx='50' cy='26' rx='11' ry='24' transform='rotate%28288 50 50%29'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='7' fill='%23FFFFFF'/%3E%3C/svg%3E"); --lp-branch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Cg fill='none' stroke='%23C65D7B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 138 C 40 110%2C 55 90%2C 45 65 C 38 45%2C 52 30%2C 48 5'/%3E%3Cpath d='M46 100 C 30 95%2C 22 82%2C 18 68'/%3E%3Cpath d='M47 65 C 62 60%2C 70 48%2C 72 35'/%3E%3Cpath d='M48 30 C 35 26%2C 28 15%2C 26 4'/%3E%3C/g%3E%3Cg fill='%23C65D7B'%3E%3Ccircle cx='18' cy='68' r='3.5'/%3E%3Ccircle cx='72' cy='35' r='3.5'/%3E%3Ccircle cx='26' cy='4' r='3.5'/%3E%3C/g%3E%3C/svg%3E"); --lp-daisy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='21' rx='7' ry='19' fill='%23C65D7B' opacity='0.4' transform='rotate%280 50 50%29'/%3E%3Cellipse cx='50' cy='21' rx='7' ry='19' fill='%23C65D7B' opacity='0.4' transform='rotate%2845 50 50%29'/%3E%3Cellipse cx='50' cy='21' rx='7' ry='19' fill='%23C65D7B' opacity='0.4' transform='rotate%2890 50 50%29'/%3E%3Cellipse cx='50' cy='21' rx='7' ry='19' fill='%23C65D7B' opacity='0.4' transform='rotate%28135 50 50%29'/%3E%3Cellipse cx='50' cy='21' rx='7' ry='19' fill='%23C65D7B' opacity='0.4' transform='rotate%28180 50 50%29'/%3E%3Cellipse cx='50' cy='21' rx='7' ry='19' fill='%23C65D7B' opacity='0.4' transform='rotate%28225 50 50%29'/%3E%3Cellipse cx='50' cy='21' rx='7' ry='19' fill='%23C65D7B' opacity='0.4' transform='rotate%28270 50 50%29'/%3E%3Cellipse cx='50' cy='21' rx='7' ry='19' fill='%23C65D7B' opacity='0.4' transform='rotate%28315 50 50%29'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%231A1A1A'/%3E%3C/svg%3E"); --lp-divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 26'%3E%3Cpath d='M8 13 H58 M102 13 H152' stroke='%23EBCFD4' stroke-width='1'/%3E%3Cg fill='%23C65D7B' opacity='.55'%3E%3Cellipse cx='80' cy='6.5' rx='3' ry='6.5' transform='rotate%280 80 13%29'/%3E%3Cellipse cx='80' cy='6.5' rx='3' ry='6.5' transform='rotate%2872 80 13%29'/%3E%3Cellipse cx='80' cy='6.5' rx='3' ry='6.5' transform='rotate%28144 80 13%29'/%3E%3Cellipse cx='80' cy='6.5' rx='3' ry='6.5' transform='rotate%28216 80 13%29'/%3E%3Cellipse cx='80' cy='6.5' rx='3' ry='6.5' transform='rotate%28288 80 13%29'/%3E%3C/g%3E%3Ccircle cx='80' cy='13' r='2' fill='%23FFFFFF'/%3E%3C/svg%3E"); }
+.sec::before, .sec::after { content: ''; position: absolute; pointer-events: none; background-repeat: no-repeat; background-size: contain; z-index: 0; }
+section.sec:nth-of-type(odd)::before { background-image: var(--lp-flower); width: 90px; height: 90px; top: -10px; right: 6%; opacity: .14; transform: rotate(35deg); }
+section.sec:nth-of-type(odd)::after { background-image: var(--lp-flower); width: 80px; height: 80px; bottom: 4%; left: 4%; opacity: .12; transform: rotate(160deg); }
+section.sec:nth-of-type(even)::before { background-image: var(--lp-branch); width: 64px; height: 130px; top: 6%; left: -16px; opacity: .16; }
+section.sec:nth-of-type(even)::after { background-image: var(--lp-flower); width: 130px; height: 130px; bottom: -10px; right: -10px; opacity: .14; transform: rotate(-20deg); }
+section.hero.sec::before { background-image: var(--lp-daisy); width: 96px; height: 96px; top: 40px; left: 4%; right: auto; opacity: 1; animation: daisy-spin 22s linear infinite; }
+section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height: 64px; top: 70px; right: 6%; bottom: auto; left: auto; opacity: 1; animation: daisy-spin 28s linear infinite reverse; }
+@keyframes daisy-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { section.hero.sec::before, section.hero.sec::after { animation: none; } }
+@media (max-width: 700px) {
+  section.sec::before, section.sec::after { width: 60px; height: 60px; }
+  section.sec:nth-of-type(even)::before { width: 46px; height: 96px; opacity: .12; }
+  section.hero.sec::before { width: 56px; height: 56px; top: 10px; left: 8px; }
+  section.hero.sec::after { width: 40px; height: 40px; top: 16px; right: 8px; }
+}
+.sec-head h2::after { content: ''; display: block; width: 150px; height: 24px; margin: 16px auto 0; background: var(--lp-divider) no-repeat center / contain; }
+.glass, .pillar, .story-card, .perk, .num-card, .fit-col, .pledge-col, .faq details { box-shadow: 0 12px 32px rgba(198, 93, 123, .08); }
+.story-card { background: linear-gradient(180deg, #FFFFFF 0%, #FFF6F7 100%); }
+.pillar.p1 { border-top: 4px solid #D98AA2; }
+.pillar.p2 { border-top: 4px solid #C5A255; }
+.pillar.p3 { border-top: 4px solid #6ECFCF; }
+.hero h1 .hl, .sec-head h2 .hl { background: linear-gradient(90deg, #C65D7B 0%, #D9849B 55%, #C5A255 110%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* thanh trên đậm */
+.topbar { background: linear-gradient(90deg, #8E3A57 0%, #A24565 45%, #B5506E 100%); border-bottom: 0; box-shadow: 0 6px 20px rgba(126, 47, 76, .25); backdrop-filter: none; }
+.tb-name { color: #FFFFFF; border-left-color: rgba(255, 255, 255, .4); }
+.tb-mid { color: rgba(255, 255, 255, .85); }
+.tb-mid b { color: #FFE3EA; }
+.tb-btn { background: #FFFFFF; color: #A24565; box-shadow: 0 6px 18px rgba(0, 0, 0, .15); }
 </style>
 </head>
 <body>
 <!-- Thanh trên cùng (học trang Maya Inner Circle) -->
 <header class="topbar">
-  <a class="tb-brand" href="/"><img class="tb-logo" src="/img/logo-my-phuong.png" alt="My Phương - Happiness Coach"><span class="tb-name">Soul Circle</span></a>
+  <a class="tb-brand" href="/"><img class="tb-logo" src="/img/logo-my-phuong-white.png" alt="My Phương - Happiness Coach"><span class="tb-name">Soul Circle</span></a>
   <div class="tb-mid"><b>Vòng tròn nhỏ</b> của Phương và đội ngũ · Nhận qua đơn ứng tuyển</div>
   <a class="tb-btn" href="#dang-ky">Ứng tuyển →</a>
 </header>
@@ -455,7 +494,7 @@ body { background: var(--light); }
   <div class="container">
     <div class="eyebrow">My Phương Soul Circle · Vòng tròn nhỏ · Nhận qua đơn ứng tuyển</div>
     <p class="wish-do">From <span>“I Wish”</span> to <span>“I Do”</span></p>
-    <p class="sub" style="margin-bottom:22px">✦ Dành cho phụ nữ độc thân từ 25+ đã thử nhiều cách cải thiện bản thân mà chuyện tình yêu vẫn chưa thay đổi, vẫn mong ước một tình yêu đẹp, một mối quan hệ như ý và một hôn nhân hạnh phúc</p>
+    <p class="sub" style="margin-bottom:22px">✦ Dành cho phụ nữ độc thân từ 25+ đã thử nhiều cách cải thiện bản thân mà chuyện tình yêu vẫn chưa thay đổi, vẫn mong ước một tình yêu đẹp, một mối quan hệ gắn kết, sâu sắc đi đến hôn nhân hạnh phúc</p>
     <p class="personal">Gần 10 năm, Phương từng tự loay hoay một mình trên hành trình tìm bạn đời. Phương không muốn bạn phải đi lại đúng con đường ấy.</p>
     <h1>Trong vòng <span class="hl">16 tuần</span>, Phương đồng hành giúp bạn trở thành người phụ nữ <span class="hl">rạng rỡ và thu hút từ bên trong</span>, sáng suốt lựa chọn người bạn đời phù hợp và tự tin vun đắp tình yêu hướng đến hôn nhân hạnh phúc.</h1>
     <p class="lead">Bạn không cần đợi đến khi mình “hoàn thiện” rồi mới bắt đầu yêu. Bạn vừa trở thành phiên bản ấy, vừa xây dựng mối quan hệ hạnh phúc ngay từ bây giờ.</p>
