@@ -14,7 +14,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* Thiết kế theo trang mẫu: Noto Serif + Manrope, các phần trải rộng xen kẽ nền tối / nền kem,
    thẻ bo góc 24px, số bước trong vòng tròn, nút chuyển sắc bo 16px có mũi tên.
@@ -540,6 +540,25 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
   summary { font-size: 16.5px; }
   .sig { font-size: 1.9rem; }
 }
+
+/* From I Wish to I Do + pill: giống trang chủ */
+.eyebrow-sub { display: flex; align-items: baseline; justify-content: center; gap: 9px; margin: 8px 0 16px; font-family: var(--font-h); font-style: italic; color: #6E5458; font-size: 18px; }
+.eyebrow-sub::before, .eyebrow-sub::after { content: ""; align-self: center; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, #C65D7B); }
+.eyebrow-sub::after { background: linear-gradient(270deg, transparent, #C65D7B); }
+.eyebrow-sub .es-small { font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em; }
+.eyebrow-sub .es-wish, .eyebrow-sub .es-do { font-family: 'Dancing Script', var(--font-h), cursive; font-style: normal; font-size: 1.65rem; font-weight: 600; line-height: 1; }
+.eyebrow-sub .es-wish { color: #A24565; opacity: 0.75; }
+.eyebrow-sub .es-do { color: #C65D7B; }
+.eyebrow-sub .es-ring { flex: 0 0 auto; align-self: center; width: 34px; height: 34px; margin-left: 2px; color: #C65D7B; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.hero .eyebrow-pill { display: inline-block; font-family: var(--font-h); font-size: 15px; font-weight: 700; color: #A24565; letter-spacing: 0.01em; line-height: 1.55; border: 1px dashed #C65D7B; border-radius: 999px; background: #FFF3F4; padding: 12px 26px; margin: 0 auto 26px; max-width: 640px; }
+@media (max-width: 520px) {
+  .eyebrow-sub { gap: 7px; font-size: 17px; }
+  .eyebrow-sub::before, .eyebrow-sub::after { display: none; }
+  .eyebrow-sub .es-wish, .eyebrow-sub .es-do { font-size: 1.45rem; }
+  .eyebrow-sub .es-ring { width: 28px; height: 28px; }
+  .eyebrow-sub .es-wish, .eyebrow-sub .es-do, .eyebrow-sub .es-small { white-space: nowrap; }
+  .hero .eyebrow-pill { font-size: 13.5px; padding: 12px 18px; border-radius: 22px; }
+}
 </style>
 </head>
 <body>
@@ -552,9 +571,8 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
 <!-- 1. Mở đầu (nền tối) -->
 <section class="sec dark hero pre-submit">
   <div class="container">
-    <div class="eyebrow">My Phương Soul Circle · Vòng tròn nhỏ · Nhận qua đơn ứng tuyển</div>
-    <p class="wish-do">From <span>“I Wish”</span> to <span>“I Do”</span></p>
-    <p class="sub" style="margin-bottom:22px">✦ Dành cho phụ nữ độc thân từ 25+ đã thử nhiều cách cải thiện bản thân mà chuyện tình yêu vẫn chưa thay đổi, vẫn mong ước một tình yêu đẹp, một mối quan hệ gắn kết, sâu sắc đi đến hôn nhân hạnh phúc</p>
+    <p class="eyebrow-sub"><span class="es-small">From</span> <span class="es-wish">“I Wish”</span> <span class="es-small">to</span> <span class="es-do">“I Do”</span><svg class="es-ring" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="21" r="8.5"/><path d="M10.5 8.2 13.2 4h5.6l2.7 4.2L16 14Z"/><path d="M10.5 8.2h11M13.2 4 16 8.2 18.8 4M16 8.2V14"/></svg></p>
+    <span class="eyebrow-pill">✦ Dành cho phụ nữ độc thân từ 25+ đã thử nhiều cách cải thiện bản thân mà chuyện tình yêu vẫn chưa thay đổi, vẫn mong ước một tình yêu đẹp, một mối quan hệ gắn kết, sâu sắc đi đến hôn nhân hạnh phúc</span>
     <p class="personal">Gần 10 năm, Phương từng tự loay hoay một mình trên hành trình tìm bạn đời. Phương không muốn bạn phải đi lại đúng con đường ấy.</p>
     <h1>Trong vòng <span class="hl">16 tuần</span>, Phương đồng hành giúp bạn trở thành người phụ nữ <span class="hl">rạng rỡ và thu hút từ bên trong</span>, sáng suốt lựa chọn người bạn đời phù hợp và tự tin vun đắp tình yêu hướng đến hôn nhân hạnh phúc.</h1>
     <p class="lead">Không chỉ để có người yêu hay có một chiếc nhẫn lấp lánh trên tay, mà để bạn trở thành một người phụ nữ có khả năng giữ gìn và nuôi dưỡng một hạnh phúc bền lâu, kể cả sau hôn nhân.</p>
