@@ -586,6 +586,32 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
   .blossomed .bw-jewel { font-size: 18px; }
 }
 .bw-traits b { color: #A24565; font-weight: 700; }
+
+/* v19: màu + highlight theo trang BECOME HER */
+:root { --bh-bg: #FBF5F2; --bh-alt: #F7E4E3; --bh-text: #3A1E2A; }
+body { background: var(--bh-bg); color: var(--bh-text); }
+.white { background: var(--bh-bg); }
+.light { background: var(--bh-alt); }
+.dark { background: linear-gradient(180deg, #F7E4E3 0%, #FBF5F2 100%); }
+.hero.dark { background: radial-gradient(900px 420px at 50% 0%, #F7E4E3 0%, transparent 70%), var(--bh-bg); }
+.sec-head h2, .bw-title, .road-cap h3 { font-weight: 600; color: var(--bh-text); letter-spacing: -.01em; }
+.sec-head h2 .hl, .road-cap h3 .hl, .bw-title .hl { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #C65D7B; }
+.hero h1 { color: var(--bh-text); }
+.hero h1 .hl { color: var(--bh-text); font-weight: 600; font-style: italic; padding: .04em .38em .1em; margin: 0 .02em; border-radius: .55em .9em .5em .85em; background: linear-gradient(104deg, rgba(244,150,180,0) 0%, rgba(244,150,180,.62) 3%, rgba(255,196,212,.7) 50%, rgba(244,150,180,.6) 97%, rgba(244,150,180,0) 100%); -webkit-background-clip: border-box; background-clip: border-box; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.mk { color: var(--bh-text); font-weight: 600; padding: .02em .3em .06em; margin: 0 .02em; border-radius: .5em .8em .45em .75em; background: linear-gradient(104deg, rgba(244,150,180,0) 0%, rgba(244,150,180,.5) 3%, rgba(255,200,216,.62) 50%, rgba(244,150,180,.5) 97%, rgba(244,150,180,0) 100%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.light .mk { background: linear-gradient(104deg, rgba(232,110,150,0) 0%, rgba(232,110,150,.4) 3%, rgba(240,140,172,.46) 50%, rgba(232,110,150,.4) 97%, rgba(232,110,150,0) 100%); }
+.punch .mk { color: #A24565; }
+.glass, .pillar, .story-card, .perk, .num-card, .fit-col, .pledge-col, .faq details, .creds, .try li, .q, .fstep { border-color: rgba(198, 93, 123, .2); }
+.glass, .pillar, .story-card, .perk, .num-card, .fit-col, .pledge-col, .faq details, .creds { background: #FFFFFF; box-shadow: 0 14px 36px rgba(162, 69, 101, .10); }
+.punch .hl { color: #A24565; font-style: italic; padding: .02em .32em .08em; border-radius: .5em .8em .45em .75em; background: linear-gradient(104deg, rgba(244,150,180,0) 0%, rgba(244,150,180,.5) 3%, rgba(255,200,216,.62) 50%, rgba(244,150,180,.5) 97%, rgba(244,150,180,0) 100%); -webkit-background-clip: border-box; background-clip: border-box; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.tb-logo { height: 40px; }
+@media (max-width: 600px) { .tb-logo { height: 34px; } }
+.blossomed { overflow: hidden; }
+.blossomed .bw-hero { position: relative; margin: -44px calc(-1 * clamp(20px, 5vw, 56px)) 30px; }
+.blossomed .bw-photo { display: block; width: 100%; height: 440px; object-fit: cover; object-position: center 22%; }
+.blossomed .bw-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.9)); pointer-events: none; }
+.blossomed .bw-hero figcaption { position: absolute; right: 14px; top: 12px; z-index: 1; font-size: 11px; color: #fff; background: rgba(58,30,42,.35); padding: 3px 10px; border-radius: 99px; letter-spacing: .02em; }
+@media (max-width: 600px) { .blossomed .bw-hero { margin: -32px -18px 24px; } .blossomed .bw-photo { height: 380px; } }
 </style>
 </head>
 <body>
@@ -602,7 +628,7 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
     <span class="eyebrow-pill">✦ Dành cho phụ nữ độc thân từ 25+ đã thử nhiều cách cải thiện bản thân mà chuyện tình yêu vẫn chưa thay đổi, vẫn mong ước một tình yêu đẹp, một mối quan hệ gắn kết, sâu sắc đi đến hôn nhân hạnh phúc</span>
     <p class="personal">Gần 10 năm, Phương từng tự loay hoay một mình trên hành trình tìm bạn đời. Phương không muốn bạn phải đi lại đúng con đường ấy.</p>
     <h1>Trong vòng <span class="hl">16 tuần</span>, Phương đồng hành giúp bạn trở thành người phụ nữ <span class="hl">rạng rỡ và thu hút từ bên trong</span>, sáng suốt lựa chọn người bạn đời phù hợp và tự tin vun đắp tình yêu hướng đến hôn nhân hạnh phúc.</h1>
-    <p class="lead">Không chỉ để có người yêu hay có một chiếc nhẫn lấp lánh trên tay, mà để bạn trở thành một người phụ nữ có khả năng giữ gìn và nuôi dưỡng một hạnh phúc bền lâu, kể cả sau hôn nhân.</p>
+    <p class="lead">Không chỉ để có người yêu hay có một chiếc nhẫn lấp lánh trên tay, mà để bạn trở thành một người phụ nữ có khả năng <span class="mk">giữ gìn và nuôi dưỡng một hạnh phúc bền lâu</span>, kể cả sau hôn nhân.</p>
     <p class="promise-q">“Bạn xứng đáng được rạng rỡ là chính mình, bên người bạn yêu thương, sống cuộc đời đẹp nhất.”</p>
     <div class="cta"><a href="#dang-ky" class="btn-primary">Đặt cuộc gọi khai vấn 1:1</a></div>
     <div class="meta">Cuộc gọi khai vấn 1:1 · 30 phút · Zoom · Miễn phí</div>
@@ -614,7 +640,7 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
   <div class="container">
     <div class="invite-lead pre-submit">
       <p>Nếu bạn thật sự muốn bước sang <span class="hl">chương mới tiếp theo</span> trong chuyện tình yêu và hạnh phúc của mình.</p>
-      <p>Nếu bạn đã đi qua đủ những tan vỡ đến tận cùng, muốn thôi loay hoay trong những vòng lặp cũ và giờ muốn thật sự được hạnh phúc: có những mối quan hệ trọn vẹn, ý nghĩa, sâu sắc, và được sống cuộc đời đẹp nhất theo cách của riêng mình, bên người bạn yêu thương…</p>
+      <p>Nếu bạn đã đi qua đủ những tan vỡ đến tận cùng, muốn thôi loay hoay trong những vòng lặp cũ và giờ muốn <span class="mk">thật sự được hạnh phúc</span>: có những mối quan hệ trọn vẹn, ý nghĩa, sâu sắc, và được <span class="mk">sống cuộc đời đẹp nhất theo cách của riêng mình</span>, bên người bạn yêu thương…</p>
       <p class="then">…thì đây là lời mời Phương dành cho bạn.</p>
     </div>
     <div class="sec-head pre-submit">
@@ -931,7 +957,7 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
       <li class="pillar p2"><img class="pillar-img" src="https://drive.google.com/thumbnail?id=1skQ28CV7TUjI0vHfWwY4ey3wA__k1pzP&sz=w600" alt="Hoa hồng và cuốn sổ hồng, Sáng rõ trong lựa chọn" loading="lazy"><div class="n">02</div><div class="en">Love Intelligence</div><h4>Sáng Rõ Trong Lựa Chọn</h4><p>Xây dựng tiêu chuẩn bạn đời từ trái tim, thấu hiểu tâm lý hẹn hò và các giai đoạn phát triển mối quan hệ, để chọn bằng trí tuệ thay vì chọn theo nỗi sợ.</p><div class="steps-tag">I DESIGN · I UNDERSTAND</div></li>
       <li class="pillar p3"><img class="pillar-img" src="https://drive.google.com/thumbnail?id=1y-ZlOEgxTL2960ixddqzlv47xcMPTkJl&sz=w600" alt="Hai bàn tay nắm lấy nhau, Hiện diện và kết nối từ trái tim" loading="lazy"><div class="n">03</div><div class="en">Presence &amp; Dating</div><h4>Hiện Diện Và Kết Nối Từ Trái Tim</h4><p>Mở rộng cơ hội gặp gỡ, hẹn hò tự tin và rạng rỡ, lựa chọn người bạn đời phù hợp và xứng đáng, cam kết và xây nền hôn nhân hạnh phúc.</p><div class="steps-tag">I OPEN · I CONNECT · I CHOOSE · I DO</div></li>
     </ol>
-    <p class="pillar-note">3 trụ cột không đứng riêng mà lồng vào nhau như những cánh hoa nở từ trong ra ngoài. Tình yêu hạnh phúc nằm ở giao điểm của cả 3.</p>
+    <p class="pillar-note">3 trụ cột không đứng riêng mà lồng vào nhau như những cánh hoa nở từ trong ra ngoài. Tình yêu hạnh phúc nằm ở <span class="mk">giao điểm của cả 3</span>.</p>
   </div>
 </section>
 
@@ -1038,7 +1064,7 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
         </div>
       </div>
     </div>
-    <p class="dest"><b>Đích đến:</b> một trái tim vững vàng và rạng rỡ từ bên trong, một đôi mắt sáng rõ trong lựa chọn, và một tâm thế cởi mở để kết nối thật lòng, để bạn sẵn sàng đón nhận một mối quan hệ nghiêm túc, bền vững, cùng nhau hướng đến hôn nhân.</p>
+    <p class="dest"><b>Cuối hành trình,</b> Phương mong bạn được rạng rỡ từ bên trong, nhẹ nhàng sáng rõ trong từng lựa chọn và mở lòng kết nối bằng cả trái tim, để khi người phù hợp đến, bạn sẵn sàng đón nhận một tình yêu chân thành, bền lâu, và cùng người ấy <span class="mk">hướng đến hôn nhân hạnh phúc</span>.</p>
   </div>
 </section>
 
@@ -1079,8 +1105,8 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
     </div>
     <img class="env-photo" src="/img/become-her/belief-couple.jpg" alt="Cô gái váy trắng nắm tay chàng trai bước đi trên đồng cỏ" loading="lazy">
     <div class="envision">
-      <p>Một buổi sáng, bạn thức dậy trong vòng tay của người mình thương. Ánh nắng xuyên qua rèm cửa, anh ấy mỉm cười, pha cho bạn một tách trà ấm, và bạn biết mình đang ở đúng nơi mình thuộc về.</p>
-      <p>Bạn có một người bạn đời tử tế, thấu hiểu, luôn đồng hành cùng bạn qua mọi thăng trầm. Bên anh ấy, bạn được là chính mình: rạng rỡ, mềm mại, và luôn cảm thấy an toàn, được yêu thương trọn vẹn.</p>
+      <p>Một buổi sáng, bạn thức dậy trong vòng tay của người mình thương. Ánh nắng xuyên qua rèm cửa, anh ấy mỉm cười, pha cho bạn một tách trà ấm, và bạn biết mình đang ở <span class="mk">đúng nơi mình thuộc về</span>.</p>
+      <p>Bạn có một người bạn đời tử tế, thấu hiểu, luôn đồng hành cùng bạn qua mọi thăng trầm. Bên anh ấy, bạn được là chính mình: rạng rỡ, mềm mại, và luôn cảm thấy an toàn, <span class="mk">được yêu thương trọn vẹn</span>.</p>
       <p>Mỗi tối, bạn trở về một tổ ấm bình yên, nơi “bão” dừng lại sau cánh cửa. Hai người cùng nấu một bữa cơm, kể cho nhau nghe những chuyện nhỏ trong ngày, và khi có điều chưa vui, bạn biết cách nói ra nhẹ nhàng để hai người càng hiểu nhau hơn.</p>
       <p>Năm tháng trôi qua, tình yêu ấy không phai đi mà ngày càng sâu đậm. Bạn biết mình đang sống cuộc đời đẹp nhất, bên người bạn yêu thương.</p>
     </div>
@@ -1088,9 +1114,10 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
   <div class="container">
     <p class="env-lead">Và bức tranh ấy bắt đầu từ chính bạn</p>
     <div class="blossomed">
+      <figure class="bw-hero"><img class="bw-photo" src="/img/blossomed-woman.jpg" alt="Người phụ nữ ôm bó hoa trắng giữa khu vườn xanh, mỉm cười bình yên" loading="lazy"><figcaption>Nguồn: Pinterest</figcaption></figure>
       <div class="bw-tag">Blossomed Woman</div>
-      <h3 class="bw-title">Người phụ nữ <span class="hl">rạng rỡ từ bên trong</span></h3>
-      <p class="bw-promise">Trong 16 tuần, bạn trở thành người phụ nữ rạng rỡ từ bên trong, vững vàng với chính mình, cuốn hút trong sự hiện diện và dịu dàng trong khí chất; tự tin hẹn hò, sáng suốt lựa chọn người bạn đời phù hợp, đồng thời biết cách vun đắp tình yêu hướng đến hôn nhân hạnh phúc.</p>
+      <h3 class="bw-title">Đóa hoa <span class="hl">rạng rỡ từ bên trong</span></h3>
+      <p class="bw-promise">Trong 16 tuần, bạn trở thành người phụ nữ <span class="mk">rạng rỡ từ bên trong</span>, vững vàng với chính mình, cuốn hút trong sự hiện diện và dịu dàng trong khí chất; tự tin hẹn hò, <span class="mk">sáng suốt lựa chọn người bạn đời phù hợp</span>, đồng thời biết cách vun đắp tình yêu hướng đến hôn nhân hạnh phúc.</p>
       <ul class="bw-traits">
         <li><span>✧</span><div><b>Có vẻ đẹp tính nữ:</b> đánh thức năng lượng trong trẻo, hạnh phúc và sức hút tự nhiên.</div></li>
         <li><span>✧</span>Có trí tuệ, hiểu biết và chiều sâu.</li>
@@ -1122,7 +1149,7 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
       <img src="https://drive.google.com/thumbnail?id=1FlYE1vDLhpO_zYiwthNaVC5JiSq5r0UL&sz=w800" alt="Câu chuyện tình yêu của My Phương" loading="lazy">
     </div>
     <div class="narrow wish-who">
-      <p>Phương trở thành một người phụ nữ bình an và rạng rỡ hơn bên chồng mình, người mà Phương nhìn thấy mình trong đó, và người ấy nhìn thấy những điều tốt đẹp trong Phương. Cậu con trai nhỏ đến như một món quà, nhắc Phương mỗi ngày rằng một gia đình hạnh phúc bắt đầu từ cách bố mẹ yêu thương nhau.</p>
+      <p>Phương trở thành một người phụ nữ bình an và rạng rỡ hơn bên chồng mình, người mà Phương nhìn thấy mình trong đó, và người ấy nhìn thấy những điều tốt đẹp trong Phương. Cậu con trai nhỏ đến như một món quà, nhắc Phương mỗi ngày rằng <span class="mk">một gia đình hạnh phúc bắt đầu từ cách bố mẹ yêu thương nhau</span>.</p>
     </div>
     <div class="fit">
       <div class="fit-col yes">
@@ -1143,7 +1170,7 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
         </ul>
       </div>
     </div>
-    <p class="no-quick">Soul Circle là vòng tròn nhỏ, nhận qua đơn ứng tuyển. Không nhận nếu bạn đang tìm một cách làm nhanh.</p>
+    <p class="no-quick">Soul Circle là vòng tròn nhỏ, nhận qua đơn ứng tuyển. <span class="mk">Không nhận nếu bạn đang tìm một cách làm nhanh.</span></p>
     <div class="cta"><a href="#dang-ky" class="btn-primary">Đặt cuộc gọi khai vấn 1:1</a></div>
   </div>
 </section>
@@ -1358,7 +1385,16 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
     // Không dùng URLSearchParams: nó đổi dấu cách thành "+" và YouCanBook.me hiện nguyên dấu + trong tên
     const p = { noframe: 'true', skipHeaderFooter: 'true', EMAIL: data.email, Q1: data.hoTen, Q2: intlPhone(data.sdt) };
     const url = BOOKING_URL + '?' + Object.keys(p).map(k => k + '=' + encodeURIComponent(p[k])).join('&');
-    document.getElementById('calFrame').src = url;
+    const frame = document.getElementById('calFrame');
+    // Khi bạn chọn giờ, lịch chuyển sang trang điền thông tin: đưa khung lịch về ngay dưới thanh trên cùng để không bị lạc vị trí
+    let loads = 0;
+    frame.addEventListener('load', () => {
+      if (++loads < 2) return;
+      const bar = document.querySelector('.topbar');
+      const y = frame.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 12;
+      window.scrollTo(0, y);
+    });
+    frame.src = url;
     document.getElementById('bookLink').href = url;
   }
 
@@ -1399,6 +1435,7 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
       await fetch(GAS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
       form.style.display = 'none';
       document.querySelectorAll('.pre-submit').forEach(el => el.style.display = 'none');
+      const tbBtn = document.querySelector('.tb-btn'); if (tbBtn) tbBtn.style.display = 'none';
       document.getElementById('form-sec').style.paddingTop = '';
       if (data.nhom === 'Phù hợp') {
         showCalendar(data);
