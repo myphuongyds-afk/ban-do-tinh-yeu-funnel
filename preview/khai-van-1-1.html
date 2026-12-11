@@ -559,6 +559,33 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
   .eyebrow-sub .es-wish, .eyebrow-sub .es-do, .eyebrow-sub .es-small { white-space: nowrap; }
   .hero .eyebrow-pill { font-size: 13.5px; padding: 12px 18px; border-radius: 22px; }
 }
+
+/* Blossomed Woman - phần chuyển hóa */
+.blossomed { max-width: 820px; margin: 0 auto; padding: 44px clamp(20px, 5vw, 56px); border-radius: 28px; background: rgba(255, 255, 255, .78); border: 1px solid #F0D5DB; box-shadow: 0 18px 44px rgba(198, 93, 123, .10); text-align: center; }
+.bw-tag { display: inline-block; padding: 6px 16px; border-radius: 999px; background: linear-gradient(135deg, #D97A93 0%, #A24565 100%); color: #FFF8F6; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.bw-title { font-family: var(--font-h); font-weight: 400; font-size: 28px; line-height: 1.35; margin: 16px 0 18px; color: var(--text); }
+.blossomed .bw-promise { font-family: var(--font-h); font-style: italic; font-size: 18px; line-height: 1.75; color: #6E5458; max-width: 680px; margin: 0 auto 28px; }
+.bw-traits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0 0 30px; padding: 0; list-style: none; text-align: left; }
+.bw-traits li { display: flex; gap: 10px; align-items: flex-start; padding: 16px 18px; border-radius: 18px; background: #FFF5F7; border: 1px solid #F3DCE1; font-size: 16px; line-height: 1.55; color: var(--text); font-weight: 500; }
+.bw-traits li span { color: #C65D7B; flex: 0 0 auto; }
+.blossomed .bw-portrait { font-size: 16.5px; line-height: 1.8; color: #6E5458; text-align: left; margin: 0 0 22px; }
+.bw-pairs { list-style: none; padding: 0; margin: 0 auto 24px; max-width: 520px; text-align: left; }
+.bw-pairs li { padding: 12px 0 12px 30px; border-bottom: 1px dashed #EBCFD4; position: relative; font-family: var(--font-h); font-size: 17.5px; color: var(--text); }
+.bw-pairs li:last-child { border-bottom: 0; }
+.bw-pairs li::before { content: '❀'; position: absolute; left: 2px; top: 11px; color: #D98AA2; }
+.bw-pairs b { color: #A24565; font-weight: 600; }
+.blossomed .bw-jewel { font-family: var(--font-h); font-style: italic; font-size: 21px; line-height: 1.6; color: #A24565; margin: 30px auto 0; max-width: 560px; }
+@media (max-width: 600px) {
+  .blossomed { padding: 32px 18px; border-radius: 22px; }
+  .bw-title { font-size: 23px; }
+  .blossomed .bw-promise { font-size: 16px; }
+  .bw-traits { grid-template-columns: 1fr; }
+  .bw-traits li { font-size: 15.5px; padding: 14px 16px; }
+  .blossomed .bw-portrait { font-size: 15.5px; }
+  .bw-pairs li { font-size: 16px; }
+  .blossomed .bw-jewel { font-size: 18px; }
+}
+.bw-traits b { color: #A24565; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -1059,13 +1086,27 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
     </div>
   </div>
   <div class="container">
-    <p class="env-lead">Và bức tranh ấy bắt đầu từ chính bạn, với</p>
-    <ul class="glass-grid three">
-      <li class="glass"><div class="ic">✧</div><h4>Một trái tim ấm áp</h4><p>Vững vàng và bình an từ bên trong, không còn phải gồng mình hay đánh đổi chính mình để được yêu.</p></li>
-      <li class="glass"><div class="ic">✧</div><h4>Một tâm thế sáng rõ</h4><p>Hiểu mình mong muốn điều gì, lựa chọn bằng cả trái tim và trí tuệ, dành sự chân thành cho người nghiêm túc.</p></li>
-      <li class="glass"><div class="ic">✧</div><h4>Sự trân trọng dành cho chính mình</h4><p>Mềm mại, cởi mở đón nhận yêu thương, mà vẫn giữ được giá trị và bản sắc riêng.</p></li>
-    </ul>
-    <p class="env-close">Không phải để bạn trở thành một người phụ nữ hoàn hảo, mà để bạn <span class="hl">rạng rỡ là chính mình</span>, và sẵn sàng đón nhận tình yêu mà bạn xứng đáng.</p>
+    <p class="env-lead">Và bức tranh ấy bắt đầu từ chính bạn</p>
+    <div class="blossomed">
+      <div class="bw-tag">Blossomed Woman</div>
+      <h3 class="bw-title">Người phụ nữ <span class="hl">rạng rỡ từ bên trong</span></h3>
+      <p class="bw-promise">Trong 16 tuần, bạn trở thành người phụ nữ rạng rỡ từ bên trong, vững vàng với chính mình, cuốn hút trong sự hiện diện và dịu dàng trong khí chất; tự tin hẹn hò, sáng suốt lựa chọn người bạn đời phù hợp, đồng thời biết cách vun đắp tình yêu hướng đến hôn nhân hạnh phúc.</p>
+      <ul class="bw-traits">
+        <li><span>✧</span><div><b>Có vẻ đẹp tính nữ:</b> đánh thức năng lượng trong trẻo, hạnh phúc và sức hút tự nhiên.</div></li>
+        <li><span>✧</span>Có trí tuệ, hiểu biết và chiều sâu.</li>
+        <li><span>✧</span>Có phẩm hạnh, giá trị và bản lĩnh.</li>
+        <li><span>✧</span>Biết yêu thương bản thân và có năng lực xây dựng tình yêu hạnh phúc.</li>
+      </ul>
+      <p class="bw-portrait">Nàng có vẻ đẹp của một dòng suối mát lành: dịu dàng, trong trẻo, hiền hòa nhưng vẫn có sức sống và chiều sâu. Trong tình yêu, nàng không yêu bằng sự thiếu thốn hay nỗi sợ cô đơn. Nàng biết mình trân trọng điều gì, mong muốn một mối quan hệ ra sao và người đàn ông nào thực sự phù hợp để cùng mình xây dựng tương lai.</p>
+      <ul class="bw-pairs">
+        <li>Biết <b>mở lòng</b>, nhưng không vội trao đi niềm tin.</li>
+        <li>Biết <b>yêu thương</b>, nhưng không đánh mất bản thân.</li>
+        <li>Biết <b>dịu dàng</b>, nhưng vẫn có nguyên tắc.</li>
+        <li>Biết <b>đón nhận</b>, nhưng không phụ thuộc.</li>
+      </ul>
+      <p class="bw-portrait">Và khi gặp được người phù hợp, nàng có khả năng cùng người ấy tạo dựng một mối quan hệ bình yên, sâu sắc, có sự tôn trọng, yêu thương và cam kết.</p>
+      <p class="bw-jewel">“Sự tĩnh tại trong tâm hồn chính là món trang sức đắt giá nhất của nàng.”</p>
+    </div>
   </div>
 </section>
 
