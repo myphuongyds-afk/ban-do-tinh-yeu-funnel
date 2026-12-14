@@ -632,6 +632,24 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
 .ty-steps li.now span { background: #C65D7B; border-color: #C65D7B; color: #fff; }
 @media (max-width: 600px) { .ty-steps { gap: 8px; } .ty-steps li { padding: 12px 6px 10px; font-size: 14px; } .ty-steps li small { font-size: 12px; } #thanks .ty-avatar { width: 88px; height: 88px; } }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '963547762772869');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', { content_name: 'Soul Circle - Dat cuoc goi khai van', content_type: 'product' });
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <!-- Thanh trên cùng (học trang Maya Inner Circle) -->
@@ -866,7 +884,7 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
         <div class="q" data-req="radio" data-name="dongY">
           <span class="q-label"><span class="num">15.</span>Trước khi gửi, bạn đọc kỹ nhé. <span class="req">*</span></span>
           <div class="read-first">
-            <p>My Phương Soul Circle có mức đầu tư <b>từ 15 triệu</b>, tùy gói và thời gian đồng hành. Mức đầu tư này để Phương dành trọn tâm sức cho một vòng tròn nhỏ, gồm những người thật sự sẵn sàng.</p>
+            <p>My Phương Soul Circle có mức đầu tư <b>từ 12 triệu trở lên</b>, tùy gói và thời gian đồng hành. Mức đầu tư này để Phương dành trọn tâm sức cho một vòng tròn nhỏ, gồm những người thật sự sẵn sàng.</p>
             <p>Hành trình không hứa bạn sẽ có người yêu hay kết hôn sau 16 tuần, và không thay thế trị liệu tâm lý. Kết quả là của chính bạn, đến từ sự thực hành của bạn.</p>
           </div>
           <p class="q-hint">Bạn đồng ý với những điều trên chứ?</p>
@@ -1460,6 +1478,10 @@ section.hero.sec::after { background-image: var(--lp-daisy); width: 64px; height
       if (!GAS_URL) throw new Error('missing GAS_URL');
       // text/plain + no-cors: tránh preflight CORS của Apps Script
       await fetch(GAS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+      if (typeof fbq === 'function') {
+        if (data.nhom === 'Phù hợp') fbq('track', 'Lead', { content_name: 'Soul Circle - Dat cuoc goi khai van' });
+        else fbq('trackCustom', 'ApplicationNotFit', { content_name: 'Soul Circle' });
+      }
       form.style.display = 'none';
       document.querySelectorAll('.pre-submit').forEach(el => el.style.display = 'none');
       const tbBtn = document.querySelector('.tb-btn'); if (tbBtn) tbBtn.style.display = 'none';
