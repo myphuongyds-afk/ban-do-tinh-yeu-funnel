@@ -266,7 +266,13 @@ b, strong { font-weight: 600; }
 
 /* ===== v5: câu chuyện, từ→đến, cam kết, đọc kỹ, thanh cố định ===== */
 .stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-@media (max-width: 860px) { .stories { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .stories, .stories.two { grid-template-columns: 1fr; } }
+.stories.two { grid-template-columns: repeat(2, 1fr); margin-top: 18px; }
+.story-card.long blockquote { font-size: 16.5px; line-height: 1.75; margin-bottom: 0; }
+.story-card.long blockquote + blockquote { margin-top: 12px; }
+.chat-pair { display: block; max-width: 420px; margin: 26px auto 0; }
+.chat-pair img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(198, 93, 123, .12); }
+.chat-cap { text-align: center; font-family: var(--font-h); font-style: italic; font-size: 19px; line-height: 1.6; color: var(--text); max-width: 600px; margin: 18px auto 0; }
 .story-card { display: flex; flex-direction: column; padding: 28px 26px; border-radius: 24px; background: var(--light); border: 1px solid var(--line); }
 .story-card .words { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
 .story-card blockquote { font-family: var(--font-h); font-size: 19px; line-height: 1.5; color: var(--text); margin-bottom: 14px; }
@@ -1054,6 +1060,45 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
         <div class="who"><b>Vy</b><span>1 năm khai vấn cùng Phương</span></div>
       </article>
     </div>
+    <div class="stories two">
+      <article class="story-card long">
+        <div class="words">Tận tâm · Kiên nhẫn · Không gian an toàn</div>
+        <blockquote>“Về chị, em cảm nhận chị thật tận tâm, kiên nhẫn, và là một không gian an toàn. Khi làm việc cùng chị, em được đáp ứng rất nhiều điều em cần. Em được mở một không gian an toàn, được chủ động coaching khi trái tim thật sự muốn, và thấy dễ chịu khi cảm nhận được thiện ý của chị muốn chỉ dẫn cho em.”</blockquote>
+        <div class="who"><b>Một nàng đã đồng hành cùng Phương</b></div>
+      </article>
+      <article class="story-card long">
+        <div class="words">Được lắng nghe · Không bị phán xét</div>
+        <blockquote>“Em được lắng nghe mà không bị phán xét. Chương trình có kiến thức gốc rễ, tài liệu đa dạng (video, dẫn thiền, coach trực tiếp, qua tin nhắn, sách, ví dụ cụ thể…), nên em cảm thấy dễ chịu và rất yên tâm tiếp thu. Chị trao cho em đúng câu trả lời em cần biết, và rộng mở kiến thức cho em.”</blockquote>
+        <div class="who"><b>Một nàng đã đồng hành cùng Phương</b></div>
+      </article>
+      <article class="story-card long">
+        <div class="words">Thiết kế riêng · Từng thang bậc</div>
+        <blockquote>“Quan trọng nhất, chương trình coach được xây dựng từng thang bậc, thiết kế riêng theo tiến trình và nền tảng câu chuyện riêng của em. Chương trình không gò ép khuôn mẫu kiến thức hay các bài theo trend, mà chỉ theo những nhu cầu quan trọng nhất, phù hợp với tình hình thực của em. Em được tổng kết và phân tích câu chuyện thật của mình. Em cảm thấy match năng lượng với chị. Trong mắt em, chị thật là mát lành, điềm tĩnh và có vibe truyền thống.”</blockquote>
+        <div class="who"><b>Một nàng đã đồng hành cùng Phương</b></div>
+      </article>
+      <article class="story-card long">
+        <div class="words">Biết ơn · Phiên bản mới</div>
+        <blockquote>“Em biết ơn vì em vẫn đang sống tự do, phát triển nội tâm và nỗ lực để bản thân hạnh phúc tròn đầy trong lúc chồng chưa đến. Nếu ông trời ban cho em người chồng trước khi em trải nghiệm và học hỏi những điều này, em chỉ có thể yêu anh ấy 50%. Từ đây về sau, em có thể yêu anh ấy và gia đình của em 80%, 90%, 100%, và em tin em sẽ nhận được nhiều hơn khi em đã ở một version mới.”</blockquote>
+        <div class="who"><b>Một nàng đã đồng hành cùng Phương</b></div>
+      </article>
+      <article class="story-card long">
+        <div class="words">Lắng nghe tiếng nói bên trong · Không bị phán xét</div>
+        <blockquote>“Sau nửa năm đồng hành cùng chị, em dần thấu tỏ việc lắng nghe tiếng nói bên trong, thật sự tập trung vào điều bản thân mong muốn, đi theo nhịp của riêng mình, và dần đạt được những điều em đã mong muốn từ lâu nhưng dần dà mới sáng tỏ.</blockquote>
+        <blockquote>Về chị, em cảm nhận chị như người bạn, người chị sẽ ở đó lắng nghe khi em chông chênh và đưa ra những cách thức, bài test để em có công cụ đào sâu và làm rõ cảm xúc. Em rất thích trò chuyện với chị: chị luôn chăm chú lắng nghe và thấu hiểu em một cách thật hiền hòa và bao dung. Em cảm thấy an toàn khi không bị phán xét hay yêu cầu phải thế này, thế kia. Chị luôn hướng em lắng nghe trái tim mình và đào sâu vào cảm xúc để nhìn thấy rõ điều gì đang xảy ra trong nội tâm.”</blockquote>
+        <div class="who"><b>Em N.Q</b><span>Nửa năm đồng hành cùng Phương</span></div>
+      </article>
+      <article class="story-card long">
+        <div class="words">Được thấu cảm · Tìm về đúng mình</div>
+        <blockquote>“Với một người vừa trải qua một mối quan hệ đầy tổn thương, vừa đối mặt với guồng quay công việc bất ổn kèm theo hàng loạt thói quen không tốt cho sức khỏe, vừa lẩn quẩn, tự ti với tư duy “Khó quá, tôi không làm được” cùng nhiều vấn đề khác, ban đầu, Vy nghĩ không có ai đủ kiên nhẫn để lắng nghe mình và chính mình cũng chưa thật sự sẵn sàng để chia sẻ.</blockquote>
+        <blockquote>Nhưng qua một năm hành trình với sự hiện diện, thấu hiểu và đồng hành của Phương, Vy đã cảm nhận được sự kết nối sâu sắc và dần chuyển hóa thành niềm tin, động lực, từ đó Vy có thể mở lòng, đón nhận nguồn năng lượng tích cực từ Phương. Những câu hỏi sâu sắc, chạm đến trái tim, sự lắng nghe đầy thấu cảm qua các phiên khai vấn đã giúp Vy vượt qua thời gian đầy khó khăn ấy, tìm về với đúng Vy ngày xưa.</blockquote>
+        <blockquote>Vy của hôm nay là đã trở thành phiên bản lòng biết ơn, chuyển hóa năng lượng tươi mới, gặp được những người bạn tốt, sống hết lòng vì mọi người. Vy bỏ dần những thói quen không tốt cho sức khỏe như thức khuya, ăn ngọt quá nhiều và đã giảm cân để có vóc dáng cân đối hơn… Từ tư duy “không làm được”, Vy mạnh dạn đăng ký lớp múa để thỏa đam mê từ bé.”</blockquote>
+        <div class="who"><b>Vy</b><span>1 năm khai vấn cùng Phương</span></div>
+      </article>
+    </div>
+    <div class="chat-pair">
+      <img src="/img/become-her/testi-xe-hoa-2.jpg" alt="Tin nhắn báo tin vui: ngày 27/05 chị lên xe hoa, và Phương chúc mừng" loading="lazy">
+    </div>
+    <p class="chat-cap">Chỉ 2–3 tháng sau khi có Phương đồng hành, một chị đã báo tin vui: “Chị lên xe hoa rồi.”</p>
     <div style="text-align:center;margin-top:28px"><a class="text-link" href="/cau-chuyen-chuyen-hoa" target="_blank" rel="noopener">Đọc trọn vẹn 3 câu chuyện →</a></div>
     <p class="disclaim">Cảm nhận cá nhân, được các bạn đồng ý chia sẻ. Mỗi người một hành trình, kết quả của bạn phụ thuộc vào sự sẵn sàng và mức độ thực hành của chính bạn.</p>
   </div>
