@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soul Circle · Thanh toán</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400..600;1,400..600&family=Manrope:wght@300..700&display=swap" rel="stylesheet">
+<!-- Trang riêng gửi cho từng bạn: không gắn Pixel/Analytics để địa chỉ có tên và số tiền không bị ghi lại -->
+<style>
+  :root {
+    --bg: #FBF5F2; --surface: #FFFFFF; --text: #3A1E2A; --text-muted: #6E5458;
+    --accent: #C65D7B; --accent-deep: #A24565; --accent-soft: rgba(198, 93, 123, 0.12);
+    --border: rgba(58, 30, 42, 0.12); --radius: 14px;
+    --font-h: 'Noto Serif', Georgia, serif; --font-b: 'Manrope', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-variant-numeric: lining-nums; font-family: var(--font-b); background: var(--bg); color: var(--text); line-height: 1.7; }
+  .topbar { padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .topbar-inner { max-width: 720px; margin: 0 auto; font-family: var(--font-h); font-weight: 500; }
+  .topbar-inner small { display: block; font-family: var(--font-b); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-deep); font-weight: 500; }
+  .container { max-width: 560px; margin: 0 auto; padding: 40px 20px 70px; text-align: center; }
+  .eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-deep); font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: var(--font-h); font-weight: 500; font-size: clamp(1.6rem, 5vw, 2.1rem); line-height: 1.25; margin-bottom: 12px; }
+  h1 em { color: var(--accent); font-style: italic; }
+  .lead { color: var(--text-muted); font-size: 16px; margin-bottom: 24px; }
+  .amount-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 22px; box-shadow: 0 12px 36px var(--accent-soft); }
+  .amount-card .lbl { font-size: 13px; color: var(--text-muted); }
+  .amount-card .val { font-family: var(--font-h); font-size: 34px; color: var(--accent-deep); font-weight: 500; line-height: 1.3; }
+  .qr-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: inline-block; margin-bottom: 22px; box-shadow: 0 12px 36px var(--accent-soft); }
+  .qr-section img { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; }
+  .info { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 20px; margin: 0 auto 18px; text-align: left; box-shadow: 0 12px 36px var(--accent-soft); }
+  .info-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; font-size: 14.5px; border-bottom: 1px solid var(--border); }
+  .info-row:last-child { border-bottom: none; }
+  .info-row > span:first-child { color: var(--text-muted); flex-shrink: 0; }
+  .info-val { display: flex; align-items: center; gap: 10px; text-align: right; flex-wrap: wrap; justify-content: flex-end; }
+  .copy-btn { font: inherit; font-size: 12.5px; font-weight: 600; color: var(--accent-deep); background: var(--accent-soft); border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .copy-btn:hover { background: rgba(198, 93, 123, .2); }
+  .note { font-size: 14px; color: var(--text-muted); margin-bottom: 18px; }
+  .support { font-size: 14px; color: var(--text-muted); }
+  .support a { color: var(--accent-deep); font-weight: 700; }
+  .hidden { display: none; }
+  .btn { display: inline-block; text-decoration: none; background: linear-gradient(135deg, #D97A93 0%, #B5506E 100%); color: #FFF8F6; padding: 14px 26px; font-size: 15px; font-weight: 600; border-radius: 14px; box-shadow: 0 10px 28px rgba(181, 80, 110, .3); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner">My Phương<small>Soul Circle</small></div></div>
+
+<div class="container">
+  <div id="ok" class="hidden">
+    <div class="eyebrow">Soul Circle · Thanh toán</div>
+    <h1>Cảm ơn bạn đã <em>chọn đồng hành</em> cùng Phương</h1>
+    <p class="lead">Bạn quét mã QR hoặc chuyển khoản theo thông tin bên dưới nhé.</p>
+
+    <div class="amount-card"><div class="lbl">Số tiền cần chuyển</div><div class="val" id="amountBig">—</div></div>
+
+    <div class="qr-section"><img id="qrImg" alt="Mã QR thanh toán Soul Circle"></div>
+
+    <div class="info">
+      <div class="info-row"><span>Ngân hàng</span><strong>VietinBank</strong></div>
+      <div class="info-row"><span>Số tài khoản</span><span class="info-val"><strong>109006855197</strong><button type="button" class="copy-btn" data-copy="109006855197">Sao chép</button></span></div>
+      <div class="info-row"><span>Chủ tài khoản</span><strong>TO THI MY PHUONG</strong></div>
+      <div class="info-row"><span>Số tiền</span><span class="info-val"><strong id="amountTxt">—</strong><button type="button" class="copy-btn" id="copyAmount">Sao chép</button></span></div>
+      <div class="info-row"><span>Nội dung</span><span class="info-val"><strong id="ckTxt">—</strong><button type="button" class="copy-btn" id="copyCk">Sao chép</button></span></div>
+    </div>
+
+    <p class="note">Bạn giữ nguyên nội dung chuyển khoản giúp Phương nhé. Sau khi chuyển, bạn nhắn Phương qua Zalo kèm ảnh biên lai, Phương sẽ xác nhận và gửi bạn các bước tiếp theo.</p>
+    <p class="support"><a href="https://zalo.me/0334793060" target="_blank" rel="noopener">Nhắn Phương qua Zalo 0334793060</a></p>
+  </div>
+
+  <div id="bad" class="hidden">
+    <div class="eyebrow">Soul Circle · Thanh toán</div>
+    <h1>Link này <em>chưa đầy đủ</em></h1>
+    <p class="lead">Bạn nhắn Phương qua Zalo để được gửi lại đường link thanh toán nhé.</p>
+    <a class="btn" href="https://zalo.me/0334793060" target="_blank" rel="noopener">Nhắn Phương qua Zalo</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  var BANK_ACCOUNT = '109006855197', BANK_CODE = 'ICB';
+  var params = new URLSearchParams(location.search);
+  var raw = (params.get('tien') || '').replace(/[^0-9]/g, '');
+  var amount = parseInt(raw, 10);
+  // tên: bỏ dấu, viết hoa, chỉ giữ chữ + số + khoảng trắng, tối đa 30 ký tự
+  var name = (params.get('ten') || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
+    .toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 30);
+  var ok = document.getElementById('ok'), bad = document.getElementById('bad');
+  if (!amount || amount < 1000 || amount > 999999999) { bad.classList.remove('hidden'); return; }
+
+  var money = amount.toLocaleString('vi-VN') + 'đ';
+  var content = ('SOULCIRCLE ' + name).trim();
+  document.getElementById('amountBig').textContent = money;
+  document.getElementById('amountTxt').textContent = money;
+  document.getElementById('ckTxt').textContent = content;
+  document.getElementById('qrImg').src = 'https://qr.sepay.vn/img?acc=' + BANK_ACCOUNT + '&bank=' + BANK_CODE +
+    '&amount=' + amount + '&des=' + encodeURIComponent(content);
+  ok.classList.remove('hidden');
+
+  function copy(btn, text) {
+    function done() { var t = btn.textContent; btn.textContent = 'Đã sao chép'; setTimeout(function () { btn.textContent = t; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+    else { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { copy(b, b.getAttribute('data-copy')); }); });
+  document.getElementById('copyAmount').addEventListener('click', function () { copy(this, String(amount)); });
+  document.getElementById('copyCk').addEventListener('click', function () { copy(this, content); });
+})();
+</script>
+</body>
+</html>
