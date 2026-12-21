@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEART Dating Filter: Chọn đúng bạn đời từ trí tuệ và trái tim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400..600;1,400..600&family=Manrope:wght@300..700&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3A1E2A;--rose:#C65D7B;--deep:#A24565;--label:#65393E;--muted:#6E5458;--cream:#FBF5F2;--white:#FFFFFF;--light:#F7E4E3;--soft:#FFF8F6;--line:rgba(58,30,42,.1);
+--serif:'Noto Serif',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--script:'Dancing Script',cursive}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;font-size:16.8px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.narrow{max-width:760px;margin:0 auto;padding:0 24px}
+.narrow p{line-height:1.85}
+section{padding:76px 0;background:transparent}
+.section-alt{background:var(--light)}
+.section-white{background:var(--white)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.3;margin:0 0 16px;color:var(--ink)}
+h1{font-size:42px;letter-spacing:-.4px}
+h2{font-size:32px;letter-spacing:-.3px}
+h3{font-size:20px}
+p{margin:0 0 16px}
+strong{font-weight:600}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.eyebrow{font-family:var(--serif);font-size:13.6px;letter-spacing:.14em;text-transform:uppercase;color:var(--label);font-weight:700;margin:0 0 14px}
+.pill{display:inline-block;background:rgba(198,93,123,.12);color:var(--deep);border-radius:999px;padding:6px 14px;font-family:var(--serif);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin:0 6px 8px 0}
+.lead{font-size:18px;color:var(--muted);max-width:720px}
+.script{font-family:var(--script);font-size:28px;font-weight:600;color:var(--deep);margin:0 0 18px;line-height:1.3}
+.script.rose{color:var(--rose)}
+.pull{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--deep);border-left:3px solid var(--rose);padding-left:20px;margin:26px 0}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:var(--rose);color:var(--white);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;box-shadow:0 4px 18px rgba(162,69,101,.25)}
+.topbar .brand{font-family:var(--serif);font-size:17px;line-height:1.2}
+.topbar .brand small{display:block;font-family:var(--sans);font-size:12px;opacity:.85;letter-spacing:.04em}
+.topbar .note{font-size:13.5px;opacity:.95}
+.topbar a{white-space:nowrap}
+/* buttons */
+.btn{display:inline-block;background:var(--white);color:var(--rose);text-decoration:none;padding:12px 20px;border-radius:14px;font-weight:600;font-size:13.6px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 0 4px rgba(255,255,255,.3),0 8px 20px rgba(0,0,0,.15)}
+.btn-solid{display:inline-block;background:var(--rose);color:var(--soft);text-decoration:none;padding:18px 36px;border-radius:14px;font-weight:600;font-size:13.8px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 28px rgba(198,93,123,.25)}
+/* hero */
+.hero{background:var(--white);padding:84px 0 76px;text-align:center}
+.hero h1 em{font-style:normal;color:var(--rose)}
+.hero h1{margin-bottom:14px}
+.hero .lead{margin:20px auto 28px}
+.lead-star{color:var(--deep);font-family:var(--serif);font-size:19px;max-width:620px}
+.benefits{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.benefits li{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-family:var(--serif);font-size:15px}
+.chip{display:inline-flex;align-items:baseline;gap:12px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 22px;margin:0 0 24px;box-shadow:0 16px 40px rgba(198,93,123,.12)}
+.chip b{font-family:var(--serif);font-size:30px;font-weight:400}
+.chip span{font-size:14px;color:var(--muted)}
+/* cards */
+.card{background:var(--white);border-radius:14px;padding:36px;box-shadow:0 12px 36px rgba(61,34,34,.08)}
+.card .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);font-weight:700}
+.card h3{margin:10px 0 10px}
+.card p{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.card .quote-sm{font-family:var(--serif);font-style:italic;color:var(--deep);margin:0 0 12px;font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.highlight{background:rgba(198,93,123,.12);border-radius:14px;padding:28px 30px}
+.pain{list-style:none;padding:0;margin:22px 0 0}
+.pain li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative}
+.pain li::before{content:"✦";position:absolute;left:0;top:15px;color:var(--rose)}
+.num{font-family:var(--script);font-size:44px;color:var(--rose);line-height:1;margin-bottom:6px}
+.ba .before{background:var(--soft)}
+.ba .after{border:2px solid var(--rose)}
+.ba ul{padding-left:20px;margin:0}
+.ba li{margin-bottom:10px;font-size:15px}
+.steps{list-style:none;padding:0;margin:36px auto 0;max-width:780px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;text-align:left}
+.steps li{background:var(--white);border-radius:14px;padding:16px 20px;font-size:15px;color:var(--muted);box-shadow:0 8px 24px rgba(61,34,34,.06)}
+.steps li b{font-family:var(--serif);color:var(--rose);font-weight:700;margin-right:6px}
+/* arch photo */
+.arch{width:100%;height:auto;border-radius:170px 170px 20px 20px;display:block;box-shadow:0 18px 40px rgba(61,34,34,.18)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.story .beat{font-family:var(--serif);font-size:13.6px;letter-spacing:.14em;text-transform:uppercase;color:var(--label);font-weight:700;margin:26px 0 6px}
+/* content phases */
+.phase{background:var(--white);border-radius:14px;padding:36px;margin-top:22px;box-shadow:0 12px 36px rgba(61,34,34,.08)}
+.phase h3{margin:10px 0 10px}
+.phase ul{margin:10px 0 0;padding-left:20px}
+.phase li{margin-bottom:8px;font-size:16px}
+.fit ul{padding-left:20px;margin:10px 0 0}
+.fit li{margin-bottom:8px;font-size:15px}
+/* checkout */
+.checkout{background:var(--white);border:2px solid var(--rose);border-radius:20px;padding:40px;max-width:720px;margin:0 auto;text-align:left;box-shadow:0 16px 40px rgba(198,93,123,.12)}
+.checkout .big{font-family:var(--serif);font-size:42px;line-height:1;margin:14px 0 10px}
+.row{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;margin-top:12px;background:var(--soft);cursor:pointer}
+.row input{margin-top:6px;accent-color:var(--rose);width:18px;height:18px;flex:0 0 auto}
+.row b{display:block;font-weight:600}
+.row span{font-size:14px;color:var(--muted)}
+.total{display:flex;justify-content:space-between;align-items:center;margin:22px 0 14px;font-weight:600}
+.total span{font-family:var(--serif);font-size:26px;font-weight:400}
+.buy{width:100%;border:0;cursor:pointer;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:18px;background:var(--rose);color:var(--soft);border-radius:14px;box-shadow:0 10px 28px rgba(198,93,123,.25);font-family:var(--sans);font-weight:600}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-family:var(--serif);font-size:18px}
+details p{color:var(--muted);margin:10px 0 0}
+.slot{background:var(--white);border:1px dashed var(--rose);border-radius:14px;padding:22px;color:var(--muted);font-size:15px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:36px auto 0;max-width:780px;text-align:left}
+.choices > div{background:var(--white);border-radius:14px;padding:30px;box-shadow:0 12px 36px rgba(61,34,34,.08)}
+.choices h3{margin:8px 0 10px}
+.choices p{margin:0;font-size:15px;color:var(--muted)}
+footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cream);border-top:1px solid var(--line)}
+@media (max-width:900px){
+  .grid3,.grid2,.about,.choices,.steps{grid-template-columns:1fr}
+  h1{font-size:34px} h2{font-size:26px}
+  section{padding:60px 0}
+  .topbar{padding:10px 16px}
+  .topbar .brand small{display:none}
+  .topbar .btn-solid,.topbar a{white-space:nowrap;padding:10px 14px;font-size:12px;letter-spacing:.08em}
+  .topbar .note{display:none}
+  .checkout{padding:26px 22px}
+  .card,.phase{padding:28px 24px}
+}
+/* hero to match workshop layout */
+.tagline-stack{text-align:center;font-size:20px;line-height:1.35;margin-bottom:16px;white-space:nowrap}
+.ring{display:inline-block;vertical-align:middle;color:var(--rose);margin-left:4px}
+.starbox{display:block;max-width:640px;margin:0 auto 22px;border:1.5px dashed var(--rose);background:rgba(198,93,123,.08);border-radius:28px;padding:18px 28px;font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.6;color:var(--deep)}
+.eyebrow-pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:13.6px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--label);margin:0 0 20px}
+.eyebrow-pill i{width:10px;height:10px;border-radius:50%;background:var(--rose);display:inline-block}
+.benefit-line{max-width:640px;margin:0 auto 22px;font-family:var(--serif);font-size:18px;color:var(--deep)}
+
+.order-box{max-width:960px;margin:0 auto;background:var(--white);border-radius:18px;box-shadow:0 12px 40px rgba(61,34,34,.10);padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.order-box .price{font-family:var(--serif);font-size:44px;color:var(--deep);line-height:1.1;margin:6px 0 4px}
+.order-box label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:var(--deep)}
+.order-box input{width:100%;padding:13px 14px;border:1px solid #e6cfd6;border-radius:10px;font:inherit;margin-bottom:14px;background:#fdf9fa}
+.order-box button{width:100%;padding:15px;border:0;border-radius:12px;background:var(--rose);color:var(--white);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.order-box .small{font-size:12.5px;color:#7a6066;margin:10px 0 0}
+@media (max-width:900px){.order-box{grid-template-columns:1fr;padding:24px}}
+
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero-photo{position:relative;max-width:460px;margin:0 auto}
+.hero-photo img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;object-position:center 20%;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 45%,#000 55%,transparent 100%)}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:28px}.hero-photo{order:-1}.hero-photo img{max-width:300px}}
+</style>
+</head>
+<body>
+<!-- THANH ĐẦU TRANG CỐ ĐỊNH -->
+<div class="topbar">
+  <div class="brand">HEART Dating Filter<small>Chọn đúng bạn đời từ trí tuệ và trái tim</small></div>
+  <a class="btn" href="#gia">Mua ngay · 299K</a>
+</div>
+<!-- 1. HERO (giữ cấu trúc workshop) -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+    <div class="starbox">✦ Dành cho phụ nữ độc thân từ 25+ đã thử nhiều cách cải thiện bản thân mà chuyện tình yêu vẫn chưa thay đổi, vẫn mong ước một tình yêu đẹp, một mối quan hệ như ý và một hôn nhân hạnh phúc.</div>
+    <p class="eyebrow center" style="margin:0 0 10px">Choosing Mr. Right · by Your Heart and Wisdom</p>
+    <h1>Chọn Đúng Bạn Đời Từ <em>Trí Tuệ Và Trái Tim</em></h1>
+    <p class="lead benefit-line">Biết mình thật sự cần gì, nhận ra đúng người khi họ xuất hiện, không kén chọn và cũng không thỏa hiệp sai.</p>
+    <p class="lead"><strong>Một hệ thống đi từ bên trong ra ngoài:</strong> từ bản thể vững vàng, đến những lựa chọn sáng rõ và những kết nối dẫn tới một mối quan hệ hạnh phúc, ý nghĩa.</p>
+    <div><a class="btn-solid" href="#gia">Trọn bộ 3 phần · Mua ngay 299K →</a></div>
+    </div>
+    <div class="hero-photo"><img src="phuong-chan-dung-2.jpg" alt="My Phương, Happiness Coach"></div>
+  </div>
+</header>
+<section class="section-white" style="padding:40px 0">
+  <!-- THANH TOÁN ĐẦU TRANG -->
+<div class="wrap" style="padding:0 0 40px">
+    <form class="order-box" id="dat-hang" onsubmit="event.preventDefault();document.getElementById('gia').scrollIntoView({behavior:'smooth'});">
+      <div>
+        <p class="eyebrow">Gói HEART</p>
+        <h2 style="margin:0 0 10px">Chọn đúng bạn đời từ trí tuệ và trái tim</h2>
+        <p class="price">299.000đ</p>
+        <p style="margin:0 0 14px">Gói trọn bộ: hai buổi Bản Đồ Tình Yêu, bộ video HEART, buổi Biết Nơi Để Hiện Diện, ebook và nhóm Zalo đồng hành.</p>
+        <p class="small">Cam kết hoàn tiền 7 ngày nếu bạn thấy không phù hợp.</p>
+      </div>
+      <div>
+        <label for="ten">Họ và tên</label>
+        <input id="ten" name="ten" type="text" placeholder="Nguyễn Minh Anh" required>
+        <label for="email">Email nhận nội dung</label>
+        <input id="email" name="email" type="email" placeholder="ban@gmail.com" required>
+        <label for="sdt">Số điện thoại / Zalo</label>
+        <input id="sdt" name="sdt" type="tel" placeholder="09xx xxx xxx" required>
+        <button type="submit">Mua ngay · 299K →</button>
+        <p class="small">Bằng cách đăng ký, bạn đồng ý với <a href="chinh-sach-bao-mat-HEART.html">Chính sách bảo mật</a> và <a href="dieu-khoan-HEART.html">Điều khoản dịch vụ</a>.</p>
+      </div>
+    </form>
+  </div>
+</section>
+<!-- 2. BẠN CÓ ĐANG THẤY MÌNH -->
+<section class="section-alt">
+  <div class="wrap">
+    <p class="eyebrow center">Có phải bạn đang...</p>
+    <h2 class="center">Bạn Có Đang Thấy Mình Trong Những Dòng Này?</h2>
+
+    <div class="narrow" style="padding:0">
+      <p>Bạn là một cô gái có học thức, tử tế và chân thành. Bạn có một công việc tốt, tự lo được cho cuộc sống của mình. Người ngoài nhìn vào thường không khỏi thắc mắc: "Xinh xắn, giỏi giang thế này sao vẫn một mình?"</p>
+      <p>Nhưng họ không biết rằng, đằng sau lớp vỏ bọc bình ổn ấy... những đêm cuối tuần đi làm về một mình, bạn thực sự khao khát có một bờ vai để tựa vào.</p>
+      <p>Bạn chỉ muốn một mối quan hệ khiến mình cảm thấy bình yên. Một người mà khi ở bên, bạn không phải đoán ý, tự trấn an mình hay thấp thỏm tự hỏi: "Anh ấy có thật lòng với mình không?"</p>
+      <p>Nhưng sự thật, càng trưởng thành, việc tìm được một người đồng điệu và khiến trái tim mình rung động dường như càng khó. Bạn bắt đầu ngại mở lòng, sợ mất thời gian rồi cuối cùng lại chẳng đi đến đâu.</p>
+      <p>Bạn đã đi một chặng đường rất dài, đã từng mở lòng, từng ôm hy vọng, và từng dốc cạn lòng để vun vén cho những yêu thương. Nhưng đổi lại, thứ bạn nhận về là sự loay hoay trong một vòng lặp cũ. Vẫn gặp những người không phù hợp, vẫn nếm trải những tổn thương quen thuộc, chỉ là dưới một cái tên khác mà thôi.</p>
+      <p>Bạn nhìn quanh và thấy nhiều người yêu một cách thật tự nhiên, còn mình thì dường như phải cố gắng rất nhiều. Dần dần, bạn mất niềm tin rằng một tình yêu đẹp và một cuộc hôn nhân hạnh phúc sẽ có cơ hội dành cho mình.</p>
+      <p class="pull">"Mình sai ở đâu?" "Có phải mình không đủ thu hút?"</p>
+      <p>Là phụ nữ, tất cả chúng ta đều mơ ước được yêu thương, được tìm thấy chỗ dựa, được thấu hiểu, được trân trọng và gắn bó lâu dài với một người đàn ông mà chúng ta tôn trọng và tin tưởng. Một người bạn đời có thể cùng bạn đi qua những mùa nắng gió của cuộc sống bằng sự chân thành, tử tế và thấu hiểu.</p>
+      <p>Và sâu hơn, điều bạn mong muốn không chỉ là có người yêu. Bạn muốn hiểu mình, hiểu tình yêu, để sau này có một gia đình bình yên. Phương biết bạn đã cố gắng bằng tất cả những gì bạn có.</p>
+      <div class="highlight" style="margin:28px 0">
+        <p style="margin:0 0 14px"><strong>Hãy hít một hơi thật sâu và tưởng tượng...</strong></p>
+        <p style="margin:0 0 14px">Bạn có một người bạn đời tử tế, thấu hiểu và luôn đồng hành cùng bạn qua mọi thăng trầm của cuộc sống. Bạn trở về một tổ ấm bình yên sau những giờ làm việc mệt mỏi, nơi "bão" dừng lại sau cánh cửa, cùng nhau nấu một bữa cơm ấm nóng và chia sẻ những câu chuyện dung dị.</p>
+        <p style="margin:0 0 14px">Bạn được là chính mình, tỏa sáng, mềm mại và luôn cảm thấy an toàn, được yêu thương trọn vẹn trong mối quan hệ ấy. Bạn cảm nhận một cách sâu sắc giá trị của bản thân, vững vàng từ bên trong và tự tin đón nhận một tình yêu trọn vẹn, xứng đáng.</p>
+        <p style="margin:0">Tất cả những điều này hoàn toàn có thể trở thành hiện thực khi bạn biết cách kiến tạo mối quan hệ hòa hợp với chính bản thể chân thực và những giá trị cốt lõi của mình.</p>
+      </div>
+      <p>Bạn có từng tự hỏi: nếu người bạn đời xuất hiện ngay trước mặt, mình có nhận ra họ không? Nhiều phụ nữ trả lời là không chắc, vì họ chưa biết mình thật sự tìm điều gì ở một người.</p>
+      <p>Sự mơ hồ ấy âm thầm trở thành một nút chặn trên hành trình tình yêu. Giống như đi chợ mà không biết mình cần mua gì: đứng giữa vô vàn lựa chọn, cái nào cũng muốn, và cuối cùng chẳng chọn được gì.</p>
+      <p><strong>Những vấn đề bạn đang gặp:</strong></p>
+      <ul>
+        <li>Bạn không biết người bạn đời phù hợp trông như thế nào, nên dù người ấy xuất hiện, bạn vẫn có thể bỏ qua.</li>
+        <li>Bạn mong gặp đúng người, nhưng "điều tốt đẹp nhất" vẫn mơ hồ, nên không biết mình đang tìm gì.</li>
+        <li>Bạn bước vào tình yêu bằng cảm xúc, yêu trước rồi mới nhìn lại xem có hợp không, khi đã đi quá xa hoặc ở trong mối quan hệ quá lâu.</li>
+        <li>Bạn dễ chạy theo khuôn mẫu của xã hội, thay vì tiêu chuẩn riêng của chính mình.</li>
+      </ul>
+      <p><strong>Nhưng hãy dừng lại một chút.</strong> Việc bạn chưa gặp được đúng người... không phải vì bạn chưa đủ tốt. Và cũng không phải vì bạn "chưa biết cách hẹn hò". Vấn đề nằm ở chỗ khác.</p>
+      <p>Trong vài phút tới đây, Phương sẽ cho bạn thấy vì sao những lời khuyên như "chỉ cần tập trung phát triển bản thân thì người tuyệt vời sẽ tự đến" lại có thể đang kìm hãm bạn, và một hệ thống 3 bước giúp bạn gỡ những rào cản ngầm để thu hút đúng người bạn đời tử tế.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SỰ THẬT CẦN ĐƯỢC NÓI RA -->
+<section class="section-white">
+  <div class="wrap">
+    <p class="eyebrow center">Sự thật cần được nói ra</p>
+    <h2 class="center">Biết Nhiều Hơn Về Tình Yêu... Không Có Nghĩa Là Sẽ Hạnh Phúc Hơn</h2>
+    <p class="center" style="max-width:680px;margin:0 auto 8px">Điều quan trọng là chọn đúng người, sáng suốt hơn trong lựa chọn.</p>
+    <div class="narrow" style="padding:0">
+      <p>Có thể bạn đã thử rất nhiều cách: đọc sách về tình yêu, xem video, nghe lời khuyên, học yêu bản thân, chữa lành, học cách hẹn hò và cách giao tiếp với đàn ông... nhưng tại sao chuyện tình cảm vẫn chưa thực sự thay đổi?</p>
+      <p>Bởi vì bạn đang giải quyết từng mảnh của bài toán tình yêu, trong khi hành trình tìm bạn đời cần nhiều năng lực cùng kết nối với nhau. Khi chưa thấy gốc rễ, chúng ta rất dễ thay đổi dàn trải: thử rất nhiều thứ mà không biết điều gì thực sự cần được ưu tiên.</p>
+      <p>Khi nhìn sâu hơn, thường có những khoảng trống như thế này:</p>
+      <ul>
+        <li>Chúng ta bước vào tình yêu bằng cảm xúc và bản năng, nhưng thiếu một tấm bản đồ để hiểu mình, biết mình cần gì, chọn ai và xây dựng tình yêu như thế nào.</li>
+        <li>Chúng ta có thể học rất nhiều nhưng chưa biết biến những điều đã biết thành trí tuệ tình yêu để đưa ra lựa chọn sáng suốt.</li>
+        <li>Chúng ta mong muốn một cuộc sống hạnh phúc, nhưng sâu bên trong lại chưa tin mình có thể có được điều đó.</li>
+        <li>Chúng ta khao khát một người bạn đời phù hợp, nhưng đôi khi chưa sẵn sàng trở thành hiện thân của tình yêu và hạnh phúc mà mình mong muốn.</li>
+        <li>Và khi cơ hội đến, chúng ta chưa đủ can đảm để hiện diện và cho phép mình được nhìn thấy, chưa tạo được những kết nối đủ sâu để một mối quan hệ phát triển đến hôn nhân.</li>
+      </ul>
+      <p>Đó là khoảng trống mà Phương muốn đồng hành cùng bạn lấp đầy: không chỉ trở thành người sẵn sàng cho tình yêu, mà còn biết lựa chọn và xây dựng tình yêu mình mong muốn.</p>
+      <p>Thông thường, chúng ta bước vào tình yêu bằng cảm xúc: gặp gỡ, rung động, thân mật, rồi mới tự hỏi người này có phù hợp không. Trình tự đúng là xác định trước mình muốn điều gì, giá trị nào quan trọng, cảm giác nào muốn sống trong tình yêu và hôn nhân. Khi có tiêu chuẩn từ sớm, bạn nhận ra người phù hợp sớm hơn, bớt đi thời gian loay hoay và đau khổ.</p>
+      <p><strong>Sự thật:</strong></p>
+      <ul>
+        <li>Mỗi người có một hình mẫu bạn đời riêng, vì trải nghiệm, tổn thương và giá trị sống của mỗi người khác nhau. Không có một tiêu chuẩn chung cho tất cả.</li>
+        <li>Thứ bạn tập trung vào sẽ hiện ra nhiều hơn. Khi có một bộ lọc rõ, bạn bắt đầu nhận ra người phù hợp dễ hơn.</li>
+        <li>Người phù hợp có thể đã xuất hiện, nhưng nếu chưa có tiêu chuẩn, bạn có thể đã bỏ qua họ mà không biết.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- 4. PHƯƠNG LÀ AI -->
+<section class="section-alt">
+  <div class="wrap">
+    <p class="eyebrow center">Người đồng hành</p>
+    <h2 class="center">My Phương</h2>
+    <p class="script center">Happiness Coach</p>
+    <p class="center" style="font-size:14px;color:var(--muted)">Thạc sĩ, Nhà khai vấn được đào tạo theo tiêu chuẩn EMCC (Hội đồng Khai vấn và Cố vấn Châu Âu).</p>
+    <p class="center" style="margin:0 0 24px"><img src="phuong-san-khau.jpg" alt="My Phương chia sẻ trước đông người" style="max-width:640px;width:100%;border-radius:20px;box-shadow:0 12px 36px rgba(61,34,34,.08)"></p>
+    <p class="center" style="margin:8px 0 24px"><a href="https://coachmyphuong.com/" target="_blank" rel="noopener">Tìm hiểu thêm về Phương tại coachmyphuong.com →</a><br><a href="[LINK CÂU CHUYỆN TÌNH YÊU CỦA PHƯƠNG]" target="_blank" rel="noopener">▶ Xem Câu Chuyện Tình Yêu Của Phương</a></p>
+    <div class="narrow" style="padding:0">
+      <p>Phương hiểu điều đó, vì chính Phương cũng từng trải qua gần 10 năm thanh xuân loay hoay trong những vòng lặp như thế. Cũng giống như bất kỳ cô gái nào khác, Phương khao khát một mái ấm giản dị, một cuộc sống an yên và hạnh phúc trọn vẹn. Nhưng bao lần Phương tự hỏi: "Mình cũng đủ tốt, cũng đã nỗ lực hoàn thiện bản thân, vì sao hạnh phúc vẫn luôn lỡ hẹn?"</p>
+      <p>Suốt những năm tháng ấy, Phương chưa từng ngừng cố gắng. Phương đọc sách tình yêu đến khuya, nghe mỗi lúc rảnh, rồi nhìn lại mình để sửa từng chút một: dịu dàng hơn, kiên nhẫn hơn, hoàn thiện hơn. Vậy mà hết mối tình này đến mối tình khác khép lại.</p>
+      <p>Vốn có hơn 6 năm làm việc trong lĩnh vực y tế, Phương có thói quen nhìn mọi thứ theo tính hệ thống để thay đổi từ gốc rễ vấn đề. Phương áp dụng tư duy đó vào chính đường tình duyên lận đận của mình, kết hợp với hơn 100 giờ khai vấn tình yêu cho những người phụ nữ khác.</p>
+      <p>Và Phương đã tìm ra một "công thức", một quy luật thực sự chứ không phải dựa vào may rủi. Nhờ áp dụng quy luật này, Phương đã tự tay phá vỡ vòng lặp tổn thương của chính mình, và hiện có một mái ấm bình yên bên người chồng tử tế, cùng con trai nhỏ đáng yêu. Phương gọi nó là Tấm Bản Đồ 3 Trụ Cột.</p>
+    </div>
+  </div>
+</section>
+<!-- 5. PHƯƠNG PHÁP CỐT LÕI: TẤM BẢN ĐỒ 3 TRỤ CỘT -->
+<section class="section-white">
+  <div class="wrap">
+    <p class="eyebrow center">Phương pháp cốt lõi</p>
+    <h2 class="center">Tấm Bản Đồ 3 Trụ Cột</h2>
+    <p class="center" style="max-width:680px;margin:0 auto 8px">Ứng dụng nền tảng Blossomed Relationship Model, do Coach My Phương phát triển.</p>
+    <div class="narrow" style="padding:0">
+      <p>Thực tế, nhiều phương pháp chỉ tập trung giải quyết một lát cắt rất nhỏ: chữa lành, hoặc kỹ năng hẹn hò. Tấm Bản Đồ nhìn việc xây dựng mối quan hệ hạnh phúc như một hệ thống toàn diện. Bạn cần phát triển đồng thời cả con người mình, trí tuệ tình yêu và năng lực kết nối.</p>
+      <p>Cách Phương làm không bắt đầu bằng những mẹo hẹn hò hay kiến thức tình yêu rời rạc. Phương bắt đầu bằng việc giúp bạn nhìn rõ chính mình qua một hệ thống toàn diện, bởi tình yêu không thể chỉ giải quyết bằng "chữa lành" hay "hẹn hò".</p>
+    </div>
+    <div class="grid3" style="margin-top:36px">
+      <div class="card"><img src="tru-cot-1.jpg" alt="Rạng rỡ từ bên trong" style="width:100%;height:200px;object-fit:cover;object-position:center 30%;border-radius:10px;margin:-4px 0 18px"><span class="tag">Trụ cột 01</span><h3>Rạng Rỡ Từ Bên Trong</h3><p class="quote-sm">"Không cần gồng mình"</p><p>Bạn là ai và cách bạn nhìn nhận chính mình sẽ ảnh hưởng sâu sắc đến người bạn thu hút và lựa chọn làm bạn đời. Bạn học cách vững vàng từ bên trong, không còn yêu trong nỗi sợ bị bỏ rơi.</p></div>
+      <div class="card"><img src="tru-cot-2.jpg" alt="Sáng rõ khi lựa chọn" style="width:100%;height:200px;object-fit:cover;object-position:center 30%;border-radius:10px;margin:-4px 0 18px"><span class="tag">Trụ cột 02</span><h3>Sáng Rõ Khi Lựa Chọn</h3><p class="quote-sm">"Không còn lựa chọn trong mơ hồ"</p><p>Trí tuệ tình yêu là la bàn giúp bạn đi qua những rung động để nhận ra ai là người phù hợp cùng mình đi đường dài. Bạn có bộ tiêu chuẩn từ trái tim, để biết người này có đáng đi tiếp hay không.</p></div>
+      <div class="card"><img src="tru-cot-3.jpg" alt="Hiện diện và kết nối từ trái tim" style="width:100%;height:200px;object-fit:cover;object-position:center 30%;border-radius:10px;margin:-4px 0 18px"><span class="tag">Trụ cột 03</span><h3>Hiện Diện Và Kết Nối Từ Trái Tim</h3><p class="quote-sm">"Không còn chỉ chờ tình yêu tự tìm đến"</p><p>Chỉ khi bạn xuất hiện, người bạn đời mới có cơ hội tìm thấy bạn. Bạn biết nên xuất hiện ở đâu để tăng khả năng gặp gỡ người phù hợp, và cách nuôi dưỡng một kết nối đủ sâu, an toàn để cùng hướng đến cam kết.</p></div>
+    </div>
+  </div>
+</section>
+<!-- 6. NỘI DUNG: BA CHÌA KHÓA, BA PHẦN -->
+<section class="section-alt">
+  <div class="wrap">
+    <p class="eyebrow center">Nội dung</p>
+    <h2 class="center">Trong Bộ Này, Bạn Sẽ Đi Từ Mơ Hồ Đến Sáng Rõ</h2>
+    <p class="center" style="max-width:680px;margin:0 auto 28px">Ba chìa khóa này là bản thu nhỏ của Tấm Bản Đồ 3 Trụ Cột, cơ chế của gói đồng hành, để bạn áp dụng ngay.</p>
+    <p class="lead center">Ba chìa khóa để chọn đúng bạn đời. Mỗi chìa khóa tương ứng với một phần nội dung, và mỗi phần gỡ một nỗi đau bạn đã gặp.</p>
+    <div class="phase">
+      <span class="pill">Chìa khóa 1 · Phần 01 · Trụ cột 01</span>
+      <h3>Trở thành đúng người</h3>
+      <p><em>Nỗi đau: "Mình cũng không biết mình thực sự thích người như thế nào?" và "Vì sao mình đã cố gắng mà vẫn lặp lại?"</em></p>
+      <ul>
+        <li><strong>Buổi 1 · Diagnose Your Love Journey:</strong> nhìn ra mô thức đang lặp lại, làm bài test chẩn đoán để biết vị trí hiện tại, và biết điều cần thay đổi trước.</li>
+        <li><strong>Buổi 2 · Identity Shifting:</strong> hiểu "nhân dạng", điều bạn tin về chính mình đang âm thầm điều khiển cách bạn chọn người và đón nhận tình yêu.</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <span class="pill">Chìa khóa 2 · Phần 02 · Trụ cột 02</span>
+      <h3>Lựa chọn đúng người · HEART</h3>
+      <p><em>Nỗi đau: "Làm sao biết ai là người phù hợp?" và "Có tiêu chuẩn rồi, mình có quá kén không?"</em></p>
+      <p><strong>Nhận diện và lựa chọn đúng bạn đời theo bộ tiêu chuẩn HEART</strong></p>
+      <p>Sai lầm về thứ tự là gặp gỡ, rung động, rồi mới hỏi người này có phù hợp không. HEART đảo lại thứ tự đó.</p>
+      <p>Bạn sẽ được cung cấp một bộ công cụ thực tế để áp dụng ngay vào hành trình hẹn hò: HEART Dating Filter.</p>
+      <ul>
+        <li><strong>HEART Dating Filter (Bộ lọc hẹn hò từ trái tim):</strong> Bạn sẽ xây dựng một hệ tiêu chuẩn thực tế dựa trên giá trị cốt lõi và điều thực sự quan trọng với mình (không viễn vông) để ngay từ những buổi hẹn đầu tiên, bạn có thể nhận diện sớm mức độ phù hợp và tránh đầu tư quá nhiều cảm xúc vào những kết nối không cùng định hướng.</li>
+        <li><strong>Sáng rõ hơn khi lựa chọn:</strong> Bạn sẽ biết điều gì cần quan sát, điều gì cần thêm thời gian kiểm chứng và chuyển câu hỏi từ "Anh ấy có chọn mình không?" sang "Người này có thực sự phù hợp để cùng mình xây dựng cuộc sống mình mong muốn không?"</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <span class="pill">Chìa khóa 3 · Phần 03 · Trụ cột 03</span>
+      <h3>Xuất hiện, hiện diện đúng nơi để có xác suất gặp bạn đời tương lai cao nhất</h3>
+      <p><em>Nỗi đau: không biết nên gặp người phù hợp ở đâu, khi cuộc sống bận rộn và không quen ai mới.</em></p>
+      <p>Không có nơi hoàn hảo, chỉ có nơi xác suất cao hơn. Chấm điểm một nơi bằng quy tắc 3C: Conversation (dễ trò chuyện), Community (cùng giá trị), Continuity (gặp lại cùng những người ấy nhiều lần). Và bốn cánh cửa: bạn bè và gia đình, tương cận, những kết nối đã có, và không gian online.</p>
+    </div>
+  </div>
+</section>
+<!-- 8. SỰ THAY ĐỔI: TRƯỚC VÀ SAU -->
+<section class="section-alt">
+  <div class="wrap">
+    <p class="eyebrow center">Sự thay đổi</p>
+    <h2 class="center">Bức Tranh Chọn Người Của Bạn Trước Và Sau Khi Có Ba Chìa Khóa Này</h2>
+    <div class="grid2 ba">
+      <div class="card before">
+        <span class="tag">Trước: mơ hồ</span>
+        <h3>Chọn theo cảm xúc nhất thời</h3>
+        <ul>
+          <li><strong>Hỏi "anh ấy có thích mình không?"</strong> thay vì "người này có phù hợp không?"</li>
+          <li><strong>Đi qua mô thức cũ:</strong> gặp, rung động, ràng buộc, rồi mới tự hỏi.</li>
+          <li><strong>Mất thời gian</strong> ở lại những mối quan hệ mập mờ, hy vọng người kia thay đổi.</li>
+        </ul>
+      </div>
+      <div class="card after">
+        <span class="tag">Sau: sáng rõ</span>
+        <h3>Chọn bằng bộ lọc của chính bạn</h3>
+        <ul>
+          <li><strong>Có tiêu chuẩn viết thành hành vi,</strong> và biết điều nào là bắt buộc, điều nào là muốn có.</li>
+          <li><strong>Quan sát người ấy theo thời gian,</strong> bình tĩnh tìm hiểu thay vì chờ được chọn.</li>
+          <li><strong>Biết nên xuất hiện ở đâu,</strong> để người phù hợp có cơ hội thấy bạn.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 9. NĂM ĐIỀU BẠN MANG VỀ -->
+<section class="section-white">
+  <div class="wrap">
+    <p class="eyebrow center">Những gì bạn cầm trên tay</p>
+    <h2 class="center">Năm Điều Bạn Mang Về</h2>
+    <div class="grid3">
+      <div class="card"><span class="tag">1</span><h3>Chẩn đoán đúng vấn đề</h3><p>Hiểu vì sao bạn đang mắc kẹt trong những mối quan hệ không như ý.</p></div>
+      <div class="card"><span class="tag">2</span><h3>Biết thay đổi từ đâu trước</h3><p>Xác định điểm bắt đầu hợp lý, không phải thay đổi tất cả cùng lúc.</p></div>
+      <div class="card"><span class="tag">3</span><h3>Framework Blossomed Relationship Model</h3><p>Ba trụ cột nền tảng để xây dựng một mối quan hệ hạnh phúc.</p></div>
+      <div class="card"><span class="tag">4</span><h3>Bộ lọc hẹn hò từ trái tim và trí tuệ</h3><p>Không phụ thuộc tiêu chuẩn bề nổi bên ngoài, để nhận diện đúng người.</p></div>
+      <div class="card"><span class="tag">5</span><h3>Biết nơi để xuất hiện</h3><p>Nơi có xác suất gặp bạn đời tương lai cao nhất, và xác suất gặp đúng người cao nhất.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="highlight">
+        <span class="tag">Bộ công cụ đo lường</span>
+        <h3 style="margin-top:8px">Biết chính xác mình đang ở đâu</h3>
+        <p style="font-size:15px;color:var(--muted);margin:0">Bài test Chẩn đoán tình yêu (Blossomed Relationship Diagnosis). [Phương điền: hình thức và cách truy cập.]</p>
+      </div>
+      <div class="highlight">
+        <span class="tag">Hai ebook đi kèm</span>
+        <h3 style="margin-top:8px">Tài liệu Phương viết</h3>
+        <ul style="padding-left:20px;margin:0;font-size:15px;color:var(--muted)">
+          <li><em>Để Người Bạn Đời Tương Lai Có Cơ Hội Tìm Thấy Bạn</em></li>
+          <li><em>Xây Dựng Tiêu Chuẩn Bạn Đời Từ Trái Tim</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 10. PHÙ HỢP -->
+<section class="section-alt">
+  <div class="wrap">
+    <p class="eyebrow center">Trước khi bạn quyết định</p>
+    <h2 class="center">Nội Dung Này Có Dành Cho Bạn?</h2>
+    <div class="grid2 fit">
+      <div class="card">
+        <h3>✓ Phù hợp nếu bạn...</h3>
+        <ul>
+          <li>Đang độc thân và thực sự mong một mối quan hệ nghiêm túc, hướng đến hôn nhân.</li>
+          <li>Đang tìm hiểu hoặc hẹn hò, nhưng muốn sáng rõ hơn trong việc nhận ra ai thực sự phù hợp.</li>
+          <li>Đã từng yêu sai hoặc nhiều lần bước vào những kết nối không rõ ràng.</li>
+          <li>Muốn hiểu mình cần gì ở người bạn đời, thay vì chỉ chọn bằng cảm xúc hay một chiếc checklist.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>✕ Có thể chưa phù hợp nếu bạn...</h3>
+        <ul>
+          <li>Đang tìm một công thức để khiến một người cụ thể yêu, theo đuổi hoặc lựa chọn mình.</li>
+          <li>Mong được đảm bảo rằng sau khi học bạn sẽ có người yêu hoặc gặp đúng người.</li>
+          <li>Chưa sẵn sàng nhìn lại và thực hành trên câu chuyện tình yêu của chính mình.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight" style="margin:32px auto 0;max-width:760px">
+      <p style="margin:0 0 12px"><strong>Điều Phương không hứa:</strong> hành trình không đảm bảo bạn sẽ gặp được người phù hợp. Bộ lọc giúp bạn nhìn rõ hơn, không thay thế việc gặp gỡ. Kết quả mỗi người khác nhau.</p>
+      <p style="margin:0"><strong>Điều Phương không phải:</strong> không phải mẹo hẹn hò, cũng không phải cách thao túng người khác. Phần khó nhất là nhìn lại chính mình một cách thật thà, và bạn có thể thấy khó chịu lúc đầu. Nếu bạn chưa sẵn sàng làm điều đó, bộ này có thể chưa dành cho bạn lúc này.</p>
+    </div>
+  </div>
+</section>
+<!-- 11. CẢM NHẬN -->
+<section class="section-white">
+  <div class="wrap">
+    <p class="eyebrow center">Mọi người nói gì</p>
+    <h2 class="center">Những Chia Sẻ Sau Khi Học</h2>
+    <div class="slot" style="max-width:720px;margin:24px auto 0"><strong>[Phương điền: cảm nhận của học viên, có tên hoặc tên viết tắt, và đã được họ cho phép. Không để trống khi đăng.]</strong></div>
+  </div>
+</section>
+<!-- 12. GIÁ -->
+<section class="section-alt" id="gia">
+  <div class="wrap">
+    <p class="eyebrow center">Mua ngay hôm nay</p>
+    <h2 class="center">Gói Trọn Bộ HEART</h2>
+    <div class="checkout">
+      <span class="pill">HEART Dating Filter · Gói trọn bộ</span>
+      <div class="big">299K</div>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:15px">Bạn nhận được:</p>
+      <ul style="margin:0 0 8px;padding-left:20px;font-size:15px;color:var(--ink)">
+        <li><strong>Phần 01 · Hai buổi Bản Đồ Tình Yêu</strong>, video ghi sẵn, [Phương điền thời lượng mỗi buổi].</li>
+        <li><strong>Phần 02 · Bộ video HEART</strong>, video, [Phương điền thời lượng mỗi video].</li>
+        <li><strong>Phần 03 · Biết Nơi Để Hiện Diện</strong>, video, [Phương điền thời lượng].</li>
+        <li><strong>Ebook</strong> <em>Để Người Bạn Đời Tương Lai Có Cơ Hội Tìm Thấy Bạn</em>, file PDF.</li>
+        <li><strong>Truy cập 12 tháng</strong> kể từ khi đăng ký, xem lại bất cứ lúc nào.</li>
+        <li><strong>Nhận qua email</strong> sau khi thanh toán, kèm hướng dẫn truy cập.</li>
+        <li><strong>Nhóm Zalo đồng hành</strong> để đặt câu hỏi và nhận cập nhật. [LINK NHÓM ZALO]</li>
+      </ul>
+      <p style="font-size:14px;color:var(--muted);margin:24px 0 0;font-weight:600">Thêm để làm nhanh hơn (tùy chọn)</p>
+      <label class="row"><input type="checkbox" class="bump" data-price="149000"><div><b>Bộ công cụ đo lường Blossomed Relationship Diagnosis · 149K</b><span>Bài đo để biết vị trí hiện tại của bạn trước khi chọn bộ lọc. [Phương điền: hình thức và cách nhận]</span></div></label>
+      <label class="row"><input type="checkbox" class="bump" data-price="199000"><div><b>Buổi live coaching hướng dẫn xây dựng bộ tiêu chuẩn hẹn hò · 199K</b><span>Buổi live [90 hoặc 120 phút, Phương chọn] hướng dẫn bạn xây bộ tiêu chuẩn trực tiếp, kèm hỏi đáp Q&amp;A. [Phương điền: ngày giờ và cách tham gia]</span></div></label>
+      <label class="row"><input type="checkbox" class="bump" data-price="149000"><div><b>Ebook Tiêu Chuẩn Lựa Chọn Bạn Đời Từ Trái Tim · 149K</b><span>Tài liệu 48 trang để điền các bài tập ngay trên giấy, không phải nhớ.</span></div></label>
+      <div class="total"><span>Tổng cộng</span><span id="total">299.000đ</span></div>
+      <button class="buy" type="button">Thanh toán</button>
+      <p style="font-size:14px;color:var(--muted);margin-top:14px;text-align:center"><strong>Cam kết hoàn tiền 7 ngày:</strong> nếu bạn thấy không phù hợp trong 7 ngày kể từ khi thanh toán, mình hoàn tiền, không cần hỏi lý do.</p>
+    </div>
+  </div>
+</section>
+<!-- 14. HỎI ĐÁP -->
+<section class="section-alt">
+  <div class="wrap narrow">
+    <p class="eyebrow center">Giải đáp</p>
+    <h2 class="center">Câu Hỏi Thường Gặp</h2>
+    <details><summary>Học xong có chắc mình sẽ gặp được người phù hợp không?</summary><p>Không ai có thể hứa điều đó. Nội dung giúp bạn nhìn rõ mình và chọn lọc rõ ràng hơn. Việc gặp gỡ vẫn cần thời gian và sự hiện diện của bạn.</p></details>
+    <details><summary>Có tiêu chuẩn rồi, mình có quá kén không?</summary><p>Tiêu chuẩn không phải nhà tù. Bộ lọc tách điều bắt buộc, điều muốn có, và điều không thể thương lượng, rồi kiểm tra mức độ vừa vặn (khoảng 70–80%).</p></details>
+    <details><summary>Mình đã đọc và xem rất nhiều về tình yêu rồi. Có gì khác?</summary><p>Thay vì thêm một lời khuyên, bộ này cho bạn một bộ lọc viết bằng hành vi quan sát được, và bản đồ nơi để hiện diện.</p></details>
+    <details><summary>Tôi bỏ lỡ một buổi thì sao?</summary><p>Mọi buổi đã ghi hình, bạn xem lại bất cứ lúc nào trong 12 tháng kể từ khi đăng ký.</p></details>
+    <details><summary>Tôi bận, không có giờ cố định thì học được không?</summary><p>Được. Toàn bộ nội dung là video ghi sẵn. Bạn học khi rảnh, theo thứ tự hoặc mở phần đang cần.</p></details>
+    <details><summary>Tôi chưa biết mình đang ở đâu, có cần đang hẹn hò không?</summary><p>Không cần. Hành trình phù hợp dù bạn độc thân hay đang tìm hiểu một người.</p></details>
+    <details><summary>Đây có phải là trị liệu không?</summary><p>Không. Đây là hành trình khai vấn và công cụ tư duy, không thay thế trị liệu tâm lý, tư vấn y khoa hay pháp lý.</p></details>
+  </div>
+</section>
+<!-- 15. LỜI NHẮN -->
+<section class="section-alt">
+  <div class="wrap">
+    <div class="narrow" style="padding:0">
+      <p class="eyebrow center">Lời nhắn từ My Phương</p>
+      <h2 class="center">Phương biết bạn đã cố gắng rồi.</h2>
+      <p>Bạn đã đọc sách, học cách yêu bản thân, chữa lành, phát triển mình và có thể cũng đã thử mở lòng, hẹn hò, cho mình thêm những cơ hội mới. Nhưng dù biết rất nhiều về tình yêu, bạn vẫn có lúc không biết mình đang mắc ở đâu và nên bước tiếp như thế nào.</p>
+      <p>HEART không dạy bạn thêm những "bí quyết" hẹn hò hay công thức để nhanh chóng có người yêu. Bộ này giúp bạn nhìn rõ mình đang ở đâu, mình thực sự mong muốn điều gì và đâu là những điều cần được vun bồi để tiến gần hơn đến một mối quan hệ hạnh phúc.</p>
+      <p>Phương cũng đã mất gần một thập kỷ để đi tìm câu trả lời cho chuyện tình cảm của chính mình. Điều Phương từng thiếu không phải thêm một lời khuyên, mà là một Tấm Bản Đồ đủ rõ để biết mình đang ở đâu và nên bước tiếp như thế nào.</p>
+      <p>Bạn không cần phải hoàn hảo. Bạn cũng không cần chờ đến khi mình "sẵn sàng". Bạn chỉ cần vài buổi tối để bắt đầu nhìn mọi thứ rõ hơn.</p>
+      <p class="center" style="margin:24px 0"><img src="phuong-chan-dung-2.jpg" alt="My Phương" style="max-width:320px;width:100%;border-radius:170px 170px 20px 20px;box-shadow:0 12px 36px rgba(61,34,34,.08)"></p>
+      <p class="script center" style="margin-top:24px">By My Phương, Happiness Coach</p>
+    </div>
+  </div>
+</section>
+<!-- 16. LỰA CHỌN CUỐI -->
+<section class="section-white">
+  <div class="wrap">
+    <div class="narrow" style="padding:0;text-align:center">
+      <p class="eyebrow center">Đã đến lúc bạn đưa ra lựa chọn cho mình</p>
+      <h2>Tiếp tục chọn theo cảm xúc, hay bắt đầu với bộ lọc của riêng bạn?</h2>
+      <p>Bạn có thể đóng trang này và quay về nhịp sống thường ngày. Nhưng hãy thành thật với nhau: ngày mai, mọi thứ sẽ vẫn như cũ.</p>
+      <p>Bạn có một lựa chọn khác tốt hơn rất nhiều: dành vài buổi tối để nhìn rõ mình, rồi đi qua ba chìa khóa để chọn đúng người. Không rủi ro, có cam kết hoàn tiền 7 ngày.</p>
+      <p><a class="btn-solid" href="#gia">Mua ngay · 299K →</a></p>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>My Phương · Happiness Coach</p>
+    <p>Lưu ý: HEART là chương trình phát triển bản thân, không phải chương trình trị liệu tâm lý. Nội dung không thay thế cho việc chẩn đoán, tư vấn hay điều trị y khoa, tâm lý từ bác sĩ hoặc chuyên gia có chuyên môn. Kết quả của mỗi người có thể khác nhau.</p>
+    <p>Bảo mật thông tin: thông tin bạn cung cấp khi đăng ký chỉ được dùng để xác nhận đăng ký, gửi tài liệu và hỗ trợ bạn; không được bán hay dùng cho mục đích khác. Chi tiết tại Chính sách bảo mật và Điều khoản dịch vụ.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  const base = 299000;
+  const bumps = document.querySelectorAll('input.bump');
+  const totalEl = document.getElementById('total');
+  function update(){
+    let t = base;
+    bumps.forEach(b => { if (b.checked) t += Number(b.dataset.price); });
+    totalEl.textContent = t.toLocaleString('vi-VN') + 'đ';
+  }
+  bumps.forEach(b => b.addEventListener('change', update));
+  update();
+})();
+</script>
+</body>
+</html>
