@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEART · Xác nhận đơn hàng · My Phương</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400..600;1,400..600&family=Manrope:wght@300..700&display=swap" rel="stylesheet">
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+// So khớp nâng cao: Pixel tự mã hoá SHA-256 trước khi gửi
+var fbMatching = {};
+try {
+  var fbOrder = JSON.parse(sessionStorage.getItem('order') || '{}');
+  var fbEmail = String(fbOrder.email || '').trim().toLowerCase();
+  if (fbEmail) fbMatching.em = fbEmail;
+  var fbPhone = String(fbOrder.phone || '').replace(/\D/g, '');
+  if (fbPhone.indexOf('0') === 0) fbPhone = '84' + fbPhone.slice(1);
+  if (fbPhone) fbMatching.ph = fbPhone;
+  var fbName = String(fbOrder.name || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (fbName.length) {
+    fbMatching.fn = fbName[fbName.length - 1];
+    if (fbName.length > 1) fbMatching.ln = fbName[0];
+  }
+} catch (e) {}
+fbq('init', '963547762772869', fbMatching);
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<style>
+  :root {
+    --bg: #FBF5F2; --surface: #FFFFFF; --text: #3A1E2A; --text-muted: #6E5458;
+    --accent: #C65D7B; --accent-deep: #A24565; --accent-soft: rgba(198, 93, 123, 0.12);
+    --border: rgba(58, 30, 42, 0.12); --radius: 14px;
+    --font-h: 'Noto Serif', Georgia, serif; --font-b: 'Manrope', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-variant-numeric: lining-nums; font-family: var(--font-b); background: var(--bg); color: var(--text); line-height: 1.6; padding: 40px 20px; }
+  .container { max-width: 560px; margin: 0 auto; background: var(--surface); padding: 44px 32px; border-radius: var(--radius); box-shadow: 0 12px 40px var(--accent-soft); border: 1px solid var(--border); text-align: center; }
+  .check { width: 64px; height: 64px; background: var(--accent); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 32px; margin-bottom: 16px; }
+  h1 { font-family: var(--font-h); font-size: 26px; margin-bottom: 8px; color: var(--text); }
+  .lead { color: var(--text-muted); margin-bottom: 24px; font-size: 15px; }
+  .info { background: var(--bg); border: 1px solid var(--border); padding: 16px; border-radius: 10px; text-align: left; margin: 20px 0; }
+  .info-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; }
+  .steps { text-align: left; margin: 24px 0; }
+  .step { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .step:last-child { border-bottom: none; }
+  .step-num { background: var(--accent); color: #fff; min-width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+  .step-text { flex: 1; }
+  .step-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; color: var(--text); }
+  .step-desc { font-size: 14px; color: var(--text-muted); }
+  .step-desc a { color: var(--accent-deep); text-decoration: none; font-weight: 600; }
+  .zalo-btn { display: block; background: linear-gradient(135deg, #D97A93 0%, #B5506E 100%); color: #FFF8F6; text-decoration: none; font-family: var(--font-b); font-weight: 600; letter-spacing: 0.06em; font-size: 15px; padding: 16px; border-radius: 14px; text-align: center; margin: 20px 0; box-shadow: 0 10px 28px var(--accent-soft); }
+  .back-link { display: block; text-align: center; margin-top: 8px; padding: 13px; border: 1px solid var(--accent); border-radius: 14px; color: var(--accent-deep); text-decoration: none; font-weight: 600; font-size: 14.5px; }
+  .back-link:hover { background: var(--accent-soft); }
+  .vip-note { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; color: var(--text-muted); text-align: left; margin-bottom: 20px; }
+  .back-note { text-align: center; font-size: 12.5px; color: var(--text-muted); margin-top: 8px; }
+  footer { text-align: center; margin-top: 24px; font-size: 13px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="check">✓</div>
+  <h1 id="titleText">Cảm ơn bạn đã đăng ký!</h1>
+  <p class="lead" id="leadText">Cảm ơn bạn đã đăng ký HEART. Thông tin và tài liệu đã được gửi qua email của bạn.</p>
+  
+
+  <div class="info" id="orderInfo" style="display:none">
+    <div class="info-row"><span>Mã đơn</span><strong id="orderId">—</strong></div>
+    <div class="info-row"><span>Họ tên</span><strong id="orderName">—</strong></div>
+    <div class="info-row"><span>Email</span><strong id="orderEmail">—</strong></div>
+    <div class="info-row"><span>Số tiền</span><strong id="orderAmount">—</strong></div>
+  </div>
+
+  <a href="https://zalo.me/g/an7gydkq5e5unxv3o2zu" id="zaloLink" target="_blank" rel="noopener" class="zalo-btn">Tham Gia Nhóm Zalo Ngay →</a>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">
+        <div class="step-title">Kiểm tra hộp thư email</div>
+        <div class="step-desc">Email xác nhận và link truy cập video đã được gửi. Nếu không thấy, check tab Promotions/Spam.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">
+        <div class="step-title">Tham gia Zalo group hỗ trợ</div>
+        <div class="step-desc">Bấm nút phía trên để vào nhóm đồng hành. Lịch buổi live 120 phút sẽ được thông báo trong nhóm.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        <div class="step-title">Chuẩn bị cho Buổi 1</div>
+        <div class="step-desc">Chuẩn bị giấy bút và tâm thế sẵn sàng cho buổi "Chẩn Đoán".</div>
+      </div>
+    </div>
+  </div>
+
+  <a href="index.html" id="backLink" class="back-link">← Quay lại trang chính để sửa thông tin</a>
+  <p class="back-note">Nếu nhập sai email hoặc số điện thoại, bạn có thể đăng ký lại với thông tin đúng.</p>
+
+  <footer>
+    Cần hỗ trợ? Liên hệ 0334793060
+  </footer>
+</div>
+
+<script>
+  // [CẦN ĐIỀN] Link nhóm Zalo đồng hành của HEART.
+  const HEART_ZALO_URL = 'https://zalo.me/g/an7gydkq5e5unxv3o2zu';
+
+  let order = {};
+  try { order = JSON.parse(sessionStorage.getItem('order') || '{}') || {}; } catch (e) { order = {}; }
+
+  const amountNum = Number(order.totalAmount);
+  const hasValidAmount = order.totalAmount !== undefined && order.totalAmount !== null && order.totalAmount !== '' && !isNaN(amountNum);
+  const isPaid = !!order.orderId && hasValidAmount && amountNum > 0;
+
+  document.getElementById('zaloLink').href = HEART_ZALO_URL;
+
+  if (order.orderId) {
+    document.getElementById('orderInfo').style.display = 'block';
+    document.getElementById('orderId').textContent = order.orderId;
+    document.getElementById('orderName').textContent = order.name || '—';
+    document.getElementById('orderEmail').textContent = order.email || '—';
+    const amt = (hasValidAmount ? amountNum : 0).toLocaleString('en-US').replace(/,/g, '.');
+    document.getElementById('orderAmount').textContent = amt + 'đ';
+  }
+
+  if (isPaid) {
+    document.getElementById('titleText').textContent = 'Đã nhận thanh toán!';
+    document.getElementById('leadText').textContent = 'Cảm ơn bạn đã đăng ký HEART. Đơn hàng đã được xác nhận và tài liệu đã gửi qua email.';
+    document.getElementById('backLink').href = 'dang-ky.html';
+    if (typeof fbq === 'function') {
+      const trackedKey = 'fbq_tracked_' + order.orderId;
+      let alreadyTracked = false;
+      try { alreadyTracked = !!localStorage.getItem(trackedKey); } catch (e) {}
+      if (!alreadyTracked) {
+        fbq('track', 'Purchase', { value: amountNum, currency: 'VND', content_name: 'HEART - Trọn bộ' });
+        try { localStorage.setItem(trackedKey, '1'); } catch (e) {}
+      }
+    }
+  }
+</script>
+<div class="legal-foot" style="max-width:640px;margin:0 auto;padding:6px 20px 40px;font-size:12.5px;line-height:1.7;color:#6E5458;text-align:center">
+  <p style="margin:0 0 8px"><b>Lưu ý:</b> HEART là chương trình phát triển bản thân, không phải chương trình trị liệu tâm lý, không thay thế cho chẩn đoán, tư vấn hay điều trị y khoa, tâm lý từ bác sĩ hoặc chuyên gia có chuyên môn.</p>
+  <p style="margin:0"><b>Bảo mật:</b> Thông tin của bạn chỉ dùng để xác nhận đăng ký, gửi tài liệu và hỗ trợ bạn, Phương không lưu thông tin thẻ. <a href="chinh-sach-bao-mat-HEART.html" target="_blank" rel="noopener" style="color:#A24565;font-weight:600">Chính sách bảo mật</a> · <a href="dieu-khoan-HEART.html" target="_blank" rel="noopener" style="color:#A24565;font-weight:600">Điều khoản dịch vụ</a></p>
+</div>
+</body>
+</html>
