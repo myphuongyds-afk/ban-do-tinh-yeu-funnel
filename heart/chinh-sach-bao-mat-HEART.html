@@ -2,104 +2,170 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chính sách bảo mật · HEART Dating Filter</title>
-<meta name="description" content="Cách HEART Dating Filter thu thập, sử dụng và bảo vệ thông tin cá nhân của bạn.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chính sách bảo mật · HEART · My Phương</title>
+<meta name="description" content="Chính sách bảo mật cho HEART: thu thập, dùng, chia sẻ, lưu trữ và quyền của bạn.">
+<meta name="theme-color" content="#07080B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#fbf8f3;color:#2b2622;font:400 16px/1.75 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-.wrap{max-width:820px;margin:0 auto;padding:0 22px}
-header{border-bottom:1px solid #e6ddd0;padding:14px 0}
-header nav a{margin-right:16px;color:#6b5f52;text-decoration:none;font-size:14px}
-header nav a[aria-current]{color:#2b2622;font-weight:600}
-main{padding:44px 0 60px}
-.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9a7a4b;font-weight:700;margin:0 0 8px}
-h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px;line-height:1.15}
-h2{font-size:21px;margin:36px 0 8px}
-.upd{color:#8a8076;font-size:14px;margin:0 0 24px}
-.tldr{background:#f3ece1;border-radius:14px;padding:16px 20px;margin:0 0 28px}
-.tldr strong{display:block;margin-bottom:4px}
+:root{--bg:#07080B;--bg2:#0C0E13;--ivory:#F4EFE6;--muted:#A9A496;--dim:#7E796F;--gold:#D9B97A;--gold2:#F3E2B8;--gold3:#A07C43;
+  --line:rgba(217,185,122,.18);--line2:rgba(244,239,230,.09);--warn:#FFD27A;
+  --sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:'Cormorant Garamond','Times New Roman',serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ivory);font:400 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+@media (min-width:900px){body{font-size:17px}}
+a{color:var(--gold2);text-underline-offset:3px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:calc(820px + 2*clamp(20px,4.4vw,40px));margin:0 auto;padding:0 clamp(20px,4.4vw,40px)}
+.wrap.wide{max-width:calc(1120px + 2*clamp(20px,4.4vw,40px))}
+.bar{position:sticky;top:0;z-index:10;background:rgba(7,8,11,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;max-width:calc(1120px + 2*clamp(20px,4.4vw,40px))}
+.mark{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none;min-height:44px;letter-spacing:-.01em}
+.mark i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;font-size:11px;font-weight:800;color:#1A1408;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3))}
+.bar nav{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px}
+.bar nav a{color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a[aria-current]{color:var(--gold2);font-weight:600}
+main{padding:52px 0 70px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.12;letter-spacing:-.035em;margin:0 0 10px;color:#fff;font-weight:800}
+.upd{color:var(--dim);font-size:14.5px;margin:0 0 28px}
+.intro{color:var(--muted);font-size:17px;margin:0 0 28px}
+h2{font-size:clamp(20px,4.2vw,24px);line-height:1.3;letter-spacing:-.02em;margin:40px 0 10px;color:#fff;font-weight:800}
+h3{font-size:17px;margin:22px 0 6px;color:var(--gold2)}
+p{margin:0 0 1em}
+ul,ol{margin:0 0 1em;padding-left:1.3em}
+li{margin:.3em 0}
+b{color:#fff}
+.box{padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(217,185,122,.04);margin:0 0 1.2em}
+.box p:last-child{margin:0}
+.tldr{padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(217,185,122,.09),rgba(217,185,122,.02));margin:0 0 30px}
+.tldr .t{display:block;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold2);margin-bottom:4px}
 .tldr ul{margin:0;padding-left:1.2em}
-.ph{display:inline-block;border:1.5px dashed #c08a2b;border-radius:6px;padding:0 6px;color:#9a6a12;background:#fff7e6;font-size:.92em}
-footer{border-top:1px solid #e6ddd0;padding:28px 0 40px;color:#6b5f52;font-size:14px}
-footer nav a{margin-right:14px;color:#6b5f52}
+.ph{display:inline-block;border:1.5px dashed var(--warn);border-radius:8px;padding:0 8px;color:var(--warn);background:rgba(255,210,122,.06);font-size:.9em}
+.preview-strip{display:none}
+.is-preview .preview-strip{display:block;background:#17140C;color:var(--warn);font-size:14px;text-align:center;padding:8px 16px;border-bottom:1px dashed rgba(255,210,122,.55)}
+.foot{background:var(--bg2);border-top:1px solid var(--line2);padding:40px 0 56px;color:var(--muted);font-size:15px}
+.disc{margin:0 0 16px;padding:20px 22px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.02);font-size:14px;line-height:1.7;color:var(--dim)}
+.disc p{margin:0 0 .8em}
+.disc p:last-child{margin:0}
+.disc b{color:var(--muted);font-weight:600}
+.disc .sum{display:block;color:var(--gold2);font-weight:700;margin-bottom:4px}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;text-align:center}
+.foot-links a{color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.copy{color:var(--dim);margin-top:10px;text-align:center}
+
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav aria-label="Chính sách"><a href="dieu-khoan-HEART.html">Điều khoản</a><a href="chinh-sach-bao-mat-HEART.html" aria-current="page">Bảo mật</a><a href="chinh-sach-hoan-tien-HEART.html">Hoàn tiền</a></nav></div></header>
+<div class="preview-strip">Bản xem thử. Khung nét đứt là chỗ còn chờ điền. Điền xong trong CONFIG ở cuối file rồi đổi PREVIEW thành false.</div>
+<header class="bar"><div class="wrap"><span class="mark"><i>HT</i><span>HEART · My Phương</span></span><nav aria-label="Chính sách"><a href="dieu-khoan-HEART.html">Điều khoản</a><a href="chinh-sach-bao-mat-HEART.html" aria-current="page">Bảo mật</a><a href="chinh-sach-hoan-tien-HEART.html">Hoàn tiền</a></nav></div></header>
 <main><div class="wrap">
-<p class="eyebrow">HEART Dating Filter · Bản Đồ Tình Yêu</p>
+<p class="eyebrow">HEART · Chọn đúng bạn đời từ trí tuệ và trái tim</p>
 <h1>Chính sách bảo mật</h1>
-<p class="upd">Cập nhật lần cuối: <span class="ph">[ngày đăng]</span></p>
-<p>Chúng tôi tôn trọng quyền riêng tư của bạn. Trang này nói rõ thu thập thông tin nào, dùng để làm gì, chia sẻ với ai, lưu bao lâu và bạn có những quyền gì.</p>
-
-<div class="tldr"><strong>Tóm tắt nhanh</strong><ul>
-<li>Chúng tôi chỉ thu thông tin cần để xử lý đơn, gửi sản phẩm và hỗ trợ bạn.</li>
-<li>Chúng tôi không bán dữ liệu cá nhân và không chuyển cho bên khác để mua bán.</li>
-<li>Chúng tôi không lưu số tài khoản ngân hàng, số thẻ, mật khẩu hay mã OTP.</li>
-</ul></div>
-
-<h2>1. Người chịu trách nhiệm dữ liệu</h2>
-<p>My Phương (Happiness Coach) là người xử lý dữ liệu cá nhân trên các trang này. Thông tin liên hệ ở mục 10.</p>
-
+<p class="upd">Cập nhật lần cuối: 22/12/2026</p>
+<p class="intro">Chúng tôi tôn trọng quyền riêng tư của bạn. Trang này nói rõ thu thập thông tin nào, dùng để làm gì, chia sẻ với ai, lưu bao lâu và bạn có những quyền gì.</p>
+<div class="tldr"><span class="t">Tóm tắt nhanh</span><ul><li>Chúng tôi chỉ thu thông tin cần để xử lý đơn, gửi sản phẩm và hỗ trợ bạn.</li><li>Chúng tôi không bán dữ liệu cá nhân và không yêu cầu số tài khoản ngân hàng, mật khẩu hay mã OTP.</li><li>Bạn có quyền xem, sửa, rút lại đồng ý và yêu cầu xóa dữ liệu.</li></ul></div>
+<div class="box" data-need="OWNER.name|OWNER.id|OWNER.address">
+<p><b>Đơn vị bán:</b> <span data-cfg="OWNER.name" data-ph="Tên cá nhân hoặc hộ kinh doanh chờ điền"></span><br>
+<b>Mã số thuế:</b> <span data-cfg="OWNER.id" data-ph="Mã số thuế chờ điền"></span><br>
+<b>Địa chỉ liên hệ:</b> <span data-cfg="OWNER.address" data-ph="Địa chỉ chờ điền"></span></p>
+</div>
+<h2>1. Người xử lý dữ liệu</h2>
+<p>My Phương (Happiness Coach) là bên xử lý dữ liệu cá nhân trên các trang HEART. Thông tin liên hệ ở mục 11.</p>
 <h2>2. Thông tin chúng tôi thu thập</h2>
 <ul>
 <li><b>Thông tin liên hệ:</b> họ tên, số Zalo, email bạn điền khi đăng ký và thanh toán.</li>
-<li><b>Thông tin đơn hàng:</b> mã đơn, sản phẩm đã chọn, số tiền, nội dung chuyển khoản, thời điểm đặt đơn.</li>
-<li><b>Dữ liệu kỹ thuật:</b> địa chỉ IP, loại thiết bị, trình duyệt, thời gian truy cập, nguồn đến trang.</li>
-<li><b>Dữ liệu đo lường quảng cáo:</b> trang có dùng Facebook Pixel để đo lường quảng cáo. Pixel chỉ chạy khi bạn đồng ý ở thông báo cookie, và bạn có thể từ chối.</li>
+<li><b>Thông tin đơn hàng:</b> mã đơn, sản phẩm đã chọn, số tiền, nội dung chuyển khoản và thời điểm đặt đơn.</li>
+<li><b>Thông tin xác nhận chuyển khoản:</b> trạng thái giao dịch do dịch vụ thanh toán gửi về để xác nhận đơn.</li>
+<li><b>Dữ liệu kỹ thuật:</b> địa chỉ IP, loại thiết bị, trình duyệt, thời gian truy cập và nguồn đến trang.</li>
+<li><b>Dữ liệu đo lường quảng cáo:</b> trang có thể dùng công cụ đo lường quảng cáo (ví dụ Facebook Pixel). Các công cụ này chỉ chạy khi bạn đồng ý ở thông báo cookie, và bạn có thể từ chối.</li>
 </ul>
-<p>Thông tin tài khoản ngân hàng của bạn không được chúng tôi lưu. Chỉ ngân hàng và dịch vụ xác nhận chuyển khoản xử lý phần đó.</p>
-
+<p><b>Chúng tôi không yêu cầu thông tin tài chính nhạy cảm.</b> Chúng tôi không lưu số tài khoản ngân hàng, số thẻ, mật khẩu hay mã OTP của bạn. Thông tin đó chỉ được xử lý bởi ngân hàng và dịch vụ thanh toán.</p>
+<p><b>Nội dung bài tập và câu chuyện cá nhân.</b> Bài tập, nhật ký và suy nghĩ bạn tự ghi cho mình không được gửi cho chúng tôi, trừ khi bạn chủ động chia sẻ trong nhóm Zalo hoặc buổi live. Nếu bạn chia sẻ thông tin về tình cảm, sức khỏe hoặc người khác, bạn chỉ nên chia sẻ phần cần thiết và có sự đồng ý của họ.</p>
 <h2>3. Mục đích sử dụng</h2>
 <ul>
-<li>Xử lý đơn, xác nhận thanh toán, gửi link truy cập qua email và Zalo.</li>
-<li>Thêm bạn vào nhóm Zalo đồng hành và hỗ trợ khi bạn hỏi hoặc gặp lỗi.</li>
-<li>Đo lường hiệu quả quảng cáo và cải thiện nội dung trang (nếu bạn đồng ý).</li>
+<li>Xử lý đơn, xác nhận thanh toán và gửi link truy cập qua email, link vào nhóm Zalo.</li>
+<li>Thêm bạn vào nhóm Zalo đồng hành, gửi lịch buổi live và hỗ trợ khi bạn hỏi hoặc gặp lỗi.</li>
+<li>Gửi thông tin về sản phẩm bạn đã mua. Với nội dung khác, chúng tôi chỉ gửi khi bạn đồng ý và bạn có thể hủy nhận bất cứ lúc nào.</li>
+<li>Đo lường hiệu quả quảng cáo và cải thiện nội dung trang, chỉ khi bạn đồng ý ở thông báo cookie.</li>
 </ul>
-<p>Email của bạn chỉ dùng cho đơn hàng và sản phẩm đã mua. Nếu gửi thông tin khác, bạn có thể hủy nhận bất cứ lúc nào.</p>
-
-<h2>4. Chia sẻ với bên thứ ba</h2>
+<h2>4. Cơ sở xử lý</h2>
+<p>Chúng tôi xử lý dữ liệu để thực hiện hợp đồng mua bán với bạn, tuân thủ nghĩa vụ pháp lý (ví dụ về kế toán và thương mại điện tử), và theo sự đồng ý của bạn đối với các hoạt động không bắt buộc như đo lường quảng cáo và email thông tin.</p>
+<h2>5. Chia sẻ với bên thứ ba</h2>
 <p>Chúng tôi không bán dữ liệu cá nhân. Dữ liệu chỉ được chia sẻ với các bên cung cấp dịch vụ giúp vận hành, trong phạm vi cần thiết:</p>
 <ul>
-<li><b>Zalo:</b> gửi link, vận hành nhóm đồng hành.</li>
-<li><b>Email:</b> <span class="ph">[nhà cung cấp email]</span>, gửi link truy cập và xác nhận đơn.</li>
-<li><b>Dịch vụ chuyển khoản QR:</b> <span class="ph">[tên dịch vụ]</span>, chỉ thông tin giao dịch.</li>
-<li><b>Nền tảng lưu video và tài liệu:</b> <span class="ph">[tên nền tảng]</span>.</li>
+<li><b>Zalo:</b> gửi thông báo và vận hành nhóm đồng hành.</li>
+<li><b>Dịch vụ email:</b> <span class="ph" data-ph="tên nhà cung cấp email">tên nhà cung cấp email</span>, gửi link truy cập và xác nhận đơn.</li>
+<li><b>Dịch vụ thanh toán QR:</b> <span class="ph" data-ph="tên dịch vụ">tên dịch vụ</span>, chỉ dùng thông tin giao dịch để xác nhận đơn.</li>
+<li><b>Nền tảng lưu trữ video và tài liệu:</b> <span class="ph" data-ph="tên nền tảng">tên nền tảng</span>.</li>
 </ul>
-<p>Một số nhà cung cấp đặt máy chủ ngoài Việt Nam, nên dữ liệu có thể được lưu trữ và xử lý ở nước ngoài. Mỗi bên có chính sách bảo mật riêng.</p>
-
-<h2>5. Cookie và bộ nhớ trình duyệt</h2>
+<p>Một số nhà cung cấp đặt máy chủ ngoài Việt Nam, nên dữ liệu có thể được lưu trữ và xử lý ở nước ngoài. Mỗi bên có chính sách bảo mật riêng, và chúng tôi chọn các đơn vị có cam kết bảo vệ dữ liệu phù hợp.</p>
+<h2>6. Cookie và bộ nhớ trình duyệt</h2>
 <p>Trang dùng bộ nhớ trình duyệt để giữ thông tin bạn đã điền giữa các bước đăng ký và thanh toán. Các công cụ đo lường chỉ chạy khi bạn đồng ý. Bạn có thể đổi lựa chọn hoặc xóa cookie trong cài đặt trình duyệt.</p>
-
-<h2>6. Lưu trữ</h2>
+<h2>7. Lưu trữ</h2>
 <ul>
-<li><b>Thông tin đơn hàng:</b> 2 năm, theo quy định về kế toán và thương mại điện tử.</li>
-<li><b>Thông tin liên hệ:</b> đến khi bạn yêu cầu xóa hoặc rút lại đồng ý.</li>
+<li><b>Thông tin đơn hàng và chứng từ:</b> <span class="ph" data-ph="Phương xác nhận thời gian lưu theo quy định kế toán">Phương xác nhận thời gian lưu theo quy định kế toán</span>.</li>
+<li><b>Thông tin liên hệ:</b> đến khi bạn yêu cầu xóa hoặc rút lại đồng ý, trừ phần cần giữ theo luật.</li>
 </ul>
-<p>Chúng tôi giới hạn người được truy cập dữ liệu và bảo vệ tài khoản quản trị bằng mật khẩu mạnh và xác thực hai lớp. Không có cách truyền dữ liệu qua internet nào an toàn tuyệt đối.</p>
-
-<h2>7. Quyền của bạn</h2>
+<p>Chúng tôi giới hạn người được truy cập dữ liệu, bảo vệ tài khoản quản trị bằng mật khẩu mạnh và xác thực hai lớp. Không có cách truyền dữ liệu qua internet nào an toàn tuyệt đối, và chúng tôi sẽ thông báo cho bạn theo quy định nếu có sự cố ảnh hưởng đến dữ liệu của bạn.</p>
+<h2>8. Quyền của bạn</h2>
+<p>Theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân, bạn có quyền:</p>
 <ul>
 <li>Được biết về việc xử lý dữ liệu của mình.</li>
 <li>Đồng ý hoặc rút lại đồng ý, kể cả hủy nhận email bất cứ lúc nào.</li>
 <li>Xem và chỉnh sửa thông tin nếu sai hoặc cũ.</li>
 <li>Yêu cầu xóa hoặc hạn chế xử lý, trừ thông tin giao dịch bắt buộc lưu theo luật.</li>
-<li>Phản đối việc xử lý, khiếu nại theo quy định pháp luật.</li>
+<li>Phản đối việc xử lý và khiếu nại theo quy định pháp luật.</li>
 </ul>
-<p>Bạn gửi yêu cầu qua thông tin liên hệ ở mục 10. Chúng tôi xác nhận đã nhận trong <span class="ph">[số]</span> ngày làm việc và thực hiện trong thời hạn pháp luật quy định.</p>
+<p>Bạn gửi yêu cầu qua thông tin liên hệ ở mục 11. Chúng tôi xác nhận đã nhận trong 02 ngày làm việc và thực hiện trong thời hạn pháp luật quy định.</p>
+<h2>9. Trẻ em</h2>
+<p>HEART dành cho người trưởng thành, không hướng tới người dưới 18 tuổi. Chúng tôi không cố ý thu thập dữ liệu của người dưới 18 tuổi. Nếu bạn phát hiện thông tin như vậy đã được gửi cho chúng tôi, hãy liên hệ để chúng tôi xóa.</p>
+<h2>10. Thay đổi chính sách</h2>
+<p>Chính sách có thể được cập nhật; ngày cập nhật ghi ở đầu trang. Với thay đổi quan trọng, chúng tôi sẽ thông báo qua email hoặc nhóm Zalo.</p>
+<h2>11. Liên hệ</h2>
+<p>Email: <span class="ph" data-ph="email hỗ trợ chờ điền">email hỗ trợ chờ điền</span> · Zalo: <span class="ph" data-ph="số Zalo chờ điền">số Zalo chờ điền</span></p>
 
-<h2>8. Trẻ em</h2>
-<p>Sản phẩm dành cho người trưởng thành, không hướng tới người dưới 18 tuổi.</p>
-
-<h2>9. Thay đổi chính sách</h2>
-<p>Chính sách có thể được cập nhật; ngày cập nhật ghi ở đầu trang.</p>
-
-<h2>10. Liên hệ</h2>
-<p>Email: <span class="ph">[email hỗ trợ]</span> · Zalo: <span class="ph">[số Zalo]</span></p>
 </div></main>
-<footer><div class="wrap">
-<nav><a href="dieu-khoan-HEART.html">Điều khoản sử dụng</a><a href="chinh-sach-bao-mat-HEART.html">Chính sách bảo mật</a><a href="chinh-sach-hoan-tien-HEART.html">Chính sách hoàn tiền</a></nav>
-<p>© 2026 My Phương · Happiness Coach</p>
+<footer class="foot"><div class="wrap wide">
+  <div class="disc" role="note" aria-label="Miễn trừ trách nhiệm">
+  <p><span class="sum">Kết quả không điển hình · Không cam kết tìm được bạn đời · Nội dung chỉ nhằm chia sẻ thông tin và khai vấn</span></p>
+  <p><b>Về sản phẩm.</b> HEART là sản phẩm thông tin điện tử gồm video ghi sẵn, ebook, buổi live hỏi đáp và nhóm Zalo đồng hành. Đây không phải khóa học có học phần, kiểm tra hay cấp chứng chỉ.</p>
+  <p><b>Về nội dung.</b> HEART là chương trình phát triển bản thân và khai vấn, không phải trị liệu tâm lý. Nội dung không thay thế chẩn đoán, tư vấn hay điều trị y khoa, tâm lý hoặc pháp lý.</p>
+  <p><b>Lời chứng thực.</b> Chia sẻ của học viên là trải nghiệm cá nhân, được đăng khi họ đồng ý, không phải kết quả điển hình và không đại diện cho tất cả mọi người.</p>
+  <p>Trang này không thuộc Facebook và không được Facebook hay Meta Platforms, Inc. bảo trợ hay chứng thực dưới bất kỳ hình thức nào. Facebook là thương hiệu của Meta Platforms, Inc. HEART không liên kết và không được bảo trợ bởi Zalo, Google hay các nền tảng khác được nhắc tới; các tên này thuộc về chủ sở hữu tương ứng.</p>
+  </div>
+  <nav class="foot-links" aria-label="Chính sách"><a href="dieu-khoan-HEART.html">Điều khoản</a><a href="chinh-sach-bao-mat-HEART.html" aria-current="page">Bảo mật</a><a href="chinh-sach-hoan-tien-HEART.html">Hoàn tiền</a></nav>
+  <p class="copy">© 2026 My Phương · Happiness Coach</p>
 </div></footer>
+<script>
+const CONFIG = {
+  PREVIEW: true,                    // đổi thành false trước khi đăng. true: chỗ còn trống hiện khung nét đứt
+  OWNER: { name: '', id: '', address: '' }, // [CẦN BỔ SUNG] tên cá nhân hoặc hộ kinh doanh đứng tên bán, mã số thuế, địa chỉ
+  SUPPORT_EMAIL: '',                // [CẦN BỔ SUNG] email hỗ trợ
+  SUPPORT_ZALO: ''                  // [CẦN BỔ SUNG] số Zalo hỗ trợ
+};
+(function () {
+  const has = v => !(v === undefined || v === null || v === '');
+  const get = p => p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), CONFIG);
+  document.documentElement.classList.toggle('is-preview', CONFIG.PREVIEW === true);
+  document.querySelectorAll('[data-need]').forEach(el => {
+    el.hidden = !(CONFIG.PREVIEW || el.dataset.need.split('|').some(k => has(get(k))));
+  });
+  document.querySelectorAll('[data-cfg]').forEach(el => {
+    const v = get(el.dataset.cfg), f = el.dataset.fmt;
+    if (has(v)) {
+      if (f === 'mail') { el.href = 'mailto:' + v; el.textContent = v; }
+      else if (f === 'zalo') { el.href = 'https://zalo.me/' + String(v).replace(/\D/g, ''); if (!el.dataset.keep) el.textContent = v; }
+      else el.textContent = v;
+    } else if (CONFIG.PREVIEW) { el.textContent = el.dataset.ph || 'chờ điền'; el.classList.add('ph'); el.removeAttribute('href'); }
+    else el.hidden = true;
+  });
+})();
+
+</script>
 </body>
 </html>

@@ -2,105 +2,181 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Điều khoản sử dụng · HEART Dating Filter</title>
-<meta name="description" content="Điều khoản khi mua HEART Dating Filter và các sản phẩm mua kèm.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Điều khoản sử dụng · HEART · My Phương</title>
+<meta name="description" content="Điều khoản sử dụng khi mua HEART và các ưu đãi thêm.">
+<meta name="theme-color" content="#07080B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#fbf8f3;color:#2b2622;font:400 16px/1.75 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-.wrap{max-width:820px;margin:0 auto;padding:0 22px}
-header{border-bottom:1px solid #e6ddd0;padding:14px 0}
-header nav a{margin-right:16px;color:#6b5f52;text-decoration:none;font-size:14px}
-header nav a[aria-current]{color:#2b2622;font-weight:600}
-main{padding:44px 0 60px}
-.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9a7a4b;font-weight:700;margin:0 0 8px}
-h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px;line-height:1.15}
-h2{font-size:21px;margin:36px 0 8px}
-h3{font-size:17px;margin:20px 0 6px}
-.upd{color:#8a8076;font-size:14px;margin:0 0 24px}
-.tldr{background:#f3ece1;border-radius:14px;padding:16px 20px;margin:0 0 28px}
-.tldr strong{display:block;margin-bottom:4px}
+:root{--bg:#07080B;--bg2:#0C0E13;--ivory:#F4EFE6;--muted:#A9A496;--dim:#7E796F;--gold:#D9B97A;--gold2:#F3E2B8;--gold3:#A07C43;
+  --line:rgba(217,185,122,.18);--line2:rgba(244,239,230,.09);--warn:#FFD27A;
+  --sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:'Cormorant Garamond','Times New Roman',serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ivory);font:400 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+@media (min-width:900px){body{font-size:17px}}
+a{color:var(--gold2);text-underline-offset:3px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:calc(820px + 2*clamp(20px,4.4vw,40px));margin:0 auto;padding:0 clamp(20px,4.4vw,40px)}
+.wrap.wide{max-width:calc(1120px + 2*clamp(20px,4.4vw,40px))}
+.bar{position:sticky;top:0;z-index:10;background:rgba(7,8,11,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;max-width:calc(1120px + 2*clamp(20px,4.4vw,40px))}
+.mark{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none;min-height:44px;letter-spacing:-.01em}
+.mark i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;font-size:11px;font-weight:800;color:#1A1408;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3))}
+.bar nav{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px}
+.bar nav a{color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a[aria-current]{color:var(--gold2);font-weight:600}
+main{padding:52px 0 70px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.12;letter-spacing:-.035em;margin:0 0 10px;color:#fff;font-weight:800}
+.upd{color:var(--dim);font-size:14.5px;margin:0 0 28px}
+.intro{color:var(--muted);font-size:17px;margin:0 0 28px}
+h2{font-size:clamp(20px,4.2vw,24px);line-height:1.3;letter-spacing:-.02em;margin:40px 0 10px;color:#fff;font-weight:800}
+h3{font-size:17px;margin:22px 0 6px;color:var(--gold2)}
+p{margin:0 0 1em}
+ul,ol{margin:0 0 1em;padding-left:1.3em}
+li{margin:.3em 0}
+b{color:#fff}
+.box{padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(217,185,122,.04);margin:0 0 1.2em}
+.box p:last-child{margin:0}
+.tldr{padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(217,185,122,.09),rgba(217,185,122,.02));margin:0 0 30px}
+.tldr .t{display:block;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold2);margin-bottom:4px}
 .tldr ul{margin:0;padding-left:1.2em}
-.ph{display:inline-block;border:1.5px dashed #c08a2b;border-radius:6px;padding:0 6px;color:#9a6a12;background:#fff7e6;font-size:.92em}
-footer{border-top:1px solid #e6ddd0;padding:28px 0 40px;color:#6b5f52;font-size:14px}
-footer nav a{margin-right:14px;color:#6b5f52}
+.ph{display:inline-block;border:1.5px dashed var(--warn);border-radius:8px;padding:0 8px;color:var(--warn);background:rgba(255,210,122,.06);font-size:.9em}
+.preview-strip{display:none}
+.is-preview .preview-strip{display:block;background:#17140C;color:var(--warn);font-size:14px;text-align:center;padding:8px 16px;border-bottom:1px dashed rgba(255,210,122,.55)}
+.foot{background:var(--bg2);border-top:1px solid var(--line2);padding:40px 0 56px;color:var(--muted);font-size:15px}
+.disc{margin:0 0 16px;padding:20px 22px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.02);font-size:14px;line-height:1.7;color:var(--dim)}
+.disc p{margin:0 0 .8em}
+.disc p:last-child{margin:0}
+.disc b{color:var(--muted);font-weight:600}
+.disc .sum{display:block;color:var(--gold2);font-weight:700;margin-bottom:4px}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;text-align:center}
+.foot-links a{color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.copy{color:var(--dim);margin-top:10px;text-align:center}
+
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav aria-label="Chính sách"><a href="dieu-khoan-HEART.html" aria-current="page">Điều khoản</a><a href="chinh-sach-bao-mat-HEART.html">Bảo mật</a><a href="chinh-sach-hoan-tien-HEART.html">Hoàn tiền</a></nav></div></header>
+<div class="preview-strip">Bản xem thử. Khung nét đứt là chỗ còn chờ điền. Điền xong trong CONFIG ở cuối file rồi đổi PREVIEW thành false.</div>
+<header class="bar"><div class="wrap"><span class="mark"><i>HT</i><span>HEART · My Phương</span></span><nav aria-label="Chính sách"><a href="dieu-khoan-HEART.html" aria-current="page">Điều khoản</a><a href="chinh-sach-bao-mat-HEART.html">Bảo mật</a><a href="chinh-sach-hoan-tien-HEART.html">Hoàn tiền</a></nav></div></header>
 <main><div class="wrap">
-<p class="eyebrow">HEART Dating Filter · Bản Đồ Tình Yêu</p>
+<p class="eyebrow">HEART · Chọn đúng bạn đời từ trí tuệ và trái tim</p>
 <h1>Điều khoản sử dụng</h1>
-<p class="upd">Cập nhật lần cuối: <span class="ph">[ngày đăng]</span></p>
-<p>Khi đặt mua HEART Dating Filter hoặc các sản phẩm mua kèm, bạn đồng ý với các điều khoản dưới đây. Trang này nói rõ bạn mua gì, thanh toán và nhận sản phẩm như thế nào, bạn được dùng nội dung ra sao, và những điều chúng tôi không cam kết.</p>
-
-<div class="tldr"><strong>Tóm tắt nhanh</strong><ul>
-<li>HEART Dating Filter là sản phẩm thông tin điện tử gồm video và tài liệu. Đây không phải khóa học có học phần, kiểm tra hay chứng chỉ. <span class="ph">[Phương xác nhận]</span></li>
-<li>Thanh toán một lần bằng chuyển khoản. Không có phí hằng tháng.</li>
-<li>Có chính sách hoàn tiền, xem chi tiết ở trang Hoàn tiền.</li>
-<li>Chúng tôi không cam kết kết quả tìm được bạn đời. Kết quả mỗi người khác nhau.</li>
-</ul></div>
-
-<p><b>Đơn vị bán:</b> <span class="ph">[tên cá nhân hoặc hộ kinh doanh]</span> · <b>Mã số thuế:</b> <span class="ph">[nếu có]</span> · <b>Địa chỉ:</b> <span class="ph">[địa chỉ]</span></p>
-
+<p class="upd">Cập nhật lần cuối: 22/12/2026</p>
+<p class="intro">Khi đặt mua HEART hoặc các ưu đãi thêm ở trang thanh toán, bạn đồng ý với các điều khoản dưới đây. Trang này nói rõ bạn mua gì, thanh toán và nhận sản phẩm như thế nào, bạn được dùng nội dung ra sao, và những điều chúng tôi không cam kết.</p>
+<div class="tldr"><span class="t">Tóm tắt nhanh</span><ul><li>HEART là sản phẩm thông tin điện tử gồm video, ebook, buổi live hỏi đáp và nhóm Zalo đồng hành. Đây không phải khóa học có học phần, kiểm tra hay chứng chỉ.</li><li>Gói trọn bộ <b>560.000đ</b>, thanh toán một lần, không phí hằng tháng. Truy cập 12 tháng.</li><li>Hoàn tiền 100% trong 14 ngày, không cần lý do. Xem chi tiết ở <a href="chinh-sach-hoan-tien-HEART.html">Chính sách hoàn tiền</a>.</li><li>Chúng tôi không cam kết tìm được bạn đời. Kết quả mỗi người khác nhau.</li></ul></div>
+<div class="box" data-need="OWNER.name|OWNER.id|OWNER.address">
+<p><b>Đơn vị bán:</b> <span data-cfg="OWNER.name" data-ph="Tên cá nhân hoặc hộ kinh doanh chờ điền"></span><br>
+<b>Mã số thuế:</b> <span data-cfg="OWNER.id" data-ph="Mã số thuế chờ điền"></span><br>
+<b>Địa chỉ liên hệ:</b> <span data-cfg="OWNER.address" data-ph="Địa chỉ chờ điền"></span></p>
+</div>
 <h2>1. Ai vận hành</h2>
-<p>HEART Dating Filter do My Phương (Happiness Coach) xây dựng và vận hành. Mọi câu hỏi về đơn hàng, sản phẩm, bạn liên hệ qua thông tin ở mục 11.</p>
-
+<p>HEART do My Phương (Happiness Coach) xây dựng và vận hành. Mọi câu hỏi về đơn hàng, sản phẩm và truy cập, bạn liên hệ qua thông tin ở mục 12.</p>
 <h2>2. Bạn mua gì</h2>
+<p>Gói trọn bộ HEART gồm:</p>
 <ul>
-<li><b>Phần 01 · Hai buổi workshop Bản Đồ Tình Yêu:</b> bản ghi hình hai buổi, xem bất cứ lúc nào trong 12 tháng.</li>
-<li><b>Phần 02 · Năm video HEART:</b> mỗi video một chữ cái, kèm bản tiêu chuẩn cá nhân.</li>
-<li><b>Phần 03 · Một video về nơi hiện diện</b>, kèm ebook <i>Để Người Bạn Đời Tương Lai Có Cơ Hội Tìm Thấy Bạn</i>.</li>
+<li><b>4 phần video ghi sẵn:</b> Phần 01 · DIAGNOSE (chẩn đoán vì sao bạn chưa có mối quan hệ như ý), Phần 02 · BECOMING (nâng tầm bản thể và đón nhận tình yêu), Phần 03 · HEART (bộ tiêu chí nhận diện và chọn đúng bạn đời), Phần 04 · PRESENCE (hiện diện đúng nơi để tăng cơ hội gặp người phù hợp).</li>
+<li><b>Quà tặng kèm:</b> Ebook 01 "Để người bạn đời tương lai tìm thấy bạn" và Ebook 02 "Để kiến tạo may mắn trong tình yêu", dạng file PDF.</li>
+<li><b>Buổi live 120 phút</b> hướng dẫn xây bộ tiêu chuẩn hẹn hò trực tiếp, kèm hỏi đáp. Lịch buổi live được thông báo qua nhóm Zalo. <span class="ph" data-ph="Phương xác nhận: buổi live có bản ghi hay không">Phương xác nhận: buổi live có bản ghi hay không</span>.</li>
+<li><b>Nhóm Zalo đồng hành</b> để đặt câu hỏi và nhận cập nhật trong suốt quá trình. Link vào nhóm được gửi sau khi thanh toán.</li>
 </ul>
-<p>Món mua kèm tùy chọn ở trang thanh toán (ví dụ ebook <i>Tiêu Chuẩn Bạn Đời Từ Trái Tim</i>) là sản phẩm thông tin điện tử riêng, có cùng điều khoản này.</p>
-<p>Sản phẩm không bao gồm đồng hành 1-1, tư vấn cá nhân hay cam kết kết quả hẹn hò. <span class="ph">[Phương xác nhận]</span></p>
-
+<p>Ở trang thanh toán, bạn có thể chọn thêm các <b>ưu đãi thêm (tùy chọn)</b>: Ebook Tiêu Chuẩn Lựa Chọn Bạn Đời Từ Trái Tim và Bộ công cụ chẩn đoán năng lực xây dựng mối quan hệ hạnh phúc. Mỗi món là sản phẩm thông tin điện tử riêng, có cùng điều khoản này. Hình thức và cách truy cập bộ công cụ chẩn đoán: <span class="ph" data-ph="Phương xác nhận">Phương xác nhận</span>.</p>
+<p>Sản phẩm không bao gồm đồng hành 1-1, tư vấn cá nhân hay cam kết kết quả hẹn hò.</p>
 <h2>3. Giá và thanh toán</h2>
 <ul>
-<li>Giá là số tiền hiển thị ở trang thanh toán tại thời điểm bạn đặt đơn, bằng đồng Việt Nam. Đơn đã thanh toán giữ nguyên giá.</li>
-<li>Thanh toán bằng chuyển khoản ngân hàng qua mã QR, giữ đúng nội dung chuyển khoản (mã đơn) để hệ thống xác nhận.</li>
-<li>Đơn được xác nhận khi tiền về tài khoản. Nếu chuyển thiếu hoặc sai nội dung, nhắn chúng tôi kèm mã đơn để đối soát.</li>
-<li>Phí dùng ChatGPT, Claude, Zalo, internet hay thiết bị của bạn không nằm trong giá sản phẩm.</li>
+<li>Giá là số tiền hiển thị ở trang thanh toán tại thời điểm bạn đặt đơn, bằng đồng Việt Nam. Gói trọn bộ HEART hiện có giá <b>560.000đ</b>, đã bao gồm buổi live hỏi đáp và nhóm Zalo đồng hành. Đơn đã thanh toán giữ nguyên giá.</li>
+<li>Thanh toán một lần bằng chuyển khoản ngân hàng qua mã QR, giữ đúng nội dung chuyển khoản (mã đơn) để hệ thống xác nhận. Không có phí hằng tháng.</li>
+<li>Đơn được xác nhận khi tiền về tài khoản. Nếu chuyển thiếu tiền hoặc ghi sai nội dung, bạn nhắn chúng tôi kèm mã đơn để đối soát.</li>
+<li>Phí internet, thiết bị, ứng dụng bạn dùng để xem video và các khoản chi tiêu khác của bạn không nằm trong giá sản phẩm.</li>
 </ul>
-
 <h2>4. Nhận sản phẩm và thời hạn truy cập</h2>
-<p>Sau khi chuyển khoản được xác nhận, link truy cập được gửi qua email. Không thấy thư, bạn kiểm tra thư mục Spam, rồi nhắn chúng tôi kèm mã đơn. Thời hạn truy cập: 12 tháng kể từ ngày xác nhận đơn.</p>
-
+<p>Sau khi thanh toán được xác nhận, link truy cập video và quà tặng được gửi qua email, và link vào nhóm Zalo đồng hành được gửi riêng. Không thấy email, bạn kiểm tra thư mục Spam hoặc Quảng cáo, rồi nhắn chúng tôi kèm mã đơn.</p>
+<p><b>Thời hạn truy cập là 12 tháng</b> kể từ ngày đơn được xác nhận. Lịch buổi live được thông báo qua Zalo; nếu bạn không tham gia trực tiếp, bạn vẫn có đầy đủ nội dung video trong thời hạn truy cập.</p>
 <h2>5. Hoàn tiền</h2>
-<p>Điều kiện và cách yêu cầu nằm ở <a href="chinh-sach-hoan-tien-HEART.html">Chính sách hoàn tiền</a>.</p>
-
+<p>Cam kết hoàn tiền 100% trong 14 ngày, điều kiện và cách yêu cầu nằm ở <a href="chinh-sach-hoan-tien-HEART.html">Chính sách hoàn tiền</a>.</p>
 <h2>6. Quyền và nghĩa vụ của bạn</h2>
+<h3>Quyền của bạn</h3>
 <ul>
 <li>Nhận đúng sản phẩm như mô tả ở trang bán và trang thanh toán.</li>
-<li>Nội dung bạn tự viết ra khi làm bài tập (tiêu chuẩn, nhật ký, bài viết) là của bạn.</li>
-<li>Không bán lại, không chia sẻ công khai, không đăng lại, không phát tán video, ebook hay tài liệu dưới bất kỳ hình thức nào.</li>
-<li>Khi chia sẻ câu chuyện hoặc ảnh của người khác trong nhóm học, bạn cần có sự đồng ý của họ hoặc che thông tin cá nhân.</li>
+<li>Được hoàn tiền theo <a href="chinh-sach-hoan-tien-HEART.html">Chính sách hoàn tiền</a>.</li>
+<li>Nội dung bạn tự viết ra khi làm bài tập (tiêu chuẩn, nhật ký, ghi chú) là của bạn.</li>
+<li>Được bảo vệ thông tin cá nhân theo <a href="chinh-sach-bao-mat-HEART.html">Chính sách bảo mật</a>, và gửi phản ánh, khiếu nại theo mục 12.</li>
 </ul>
-<p>Nếu bạn vi phạm các điều trên, chúng tôi có quyền khóa quyền truy cập mà không hoàn tiền.</p>
-
+<h3>Nghĩa vụ của bạn</h3>
+<ul>
+<li>Cung cấp đúng họ tên, số Zalo và email để nhận sản phẩm; chuyển khoản đúng số tiền và nội dung.</li>
+<li>Video, ebook, tài liệu và link truy cập chỉ dành cho cá nhân bạn. Bạn không bán lại, không chia sẻ công khai, không đăng lại, không quay màn hình hay phát tán dưới bất kỳ hình thức nào.</li>
+<li>Khi chia sẻ câu chuyện, tin nhắn hoặc ảnh của người khác trong nhóm Zalo hoặc buổi live, bạn cần có sự đồng ý của họ hoặc che thông tin cá nhân trước.</li>
+<li>Tôn trọng các thành viên khác trong nhóm. Nội dung xúc phạm, quảng cáo hoặc spam trong nhóm có thể bị gỡ bỏ.</li>
+</ul>
+<p>Nếu bạn vi phạm các điều trên, chúng tôi có quyền khóa link truy cập hoặc mời bạn rời nhóm Zalo.</p>
 <h2>7. Quyền và nghĩa vụ của chúng tôi</h2>
 <ul>
-<li>Giao sản phẩm đúng mô tả và hỗ trợ khi bạn gặp lỗi truy cập.</li>
+<li>Giao sản phẩm đúng mô tả, hỗ trợ khi bạn gặp lỗi truy cập hoặc không nhận được link.</li>
 <li>Bảo vệ thông tin cá nhân của bạn theo <a href="chinh-sach-bao-mat-HEART.html">Chính sách bảo mật</a>.</li>
+<li>Hoàn tiền đúng cam kết ở <a href="chinh-sach-hoan-tien-HEART.html">Chính sách hoàn tiền</a>.</li>
 </ul>
-
 <h2>8. Không cam kết kết quả</h2>
-<p>Chúng tôi không đảm bảo bạn sẽ gặp được người phù hợp, có mối quan hệ hay kết hôn trong bất kỳ thời gian nào. HEART là bộ lọc giúp bạn nhìn rõ hơn, không thay thế việc gặp gỡ và xây dựng mối quan hệ. Kết quả mỗi người khác nhau.</p>
-<p>Nội dung chỉ mang tính giáo dục và khai vấn. Sản phẩm không thay thế trị liệu tâm lý, tư vấn y khoa hoặc pháp lý.</p>
-
+<p>Chúng tôi không đảm bảo bạn sẽ gặp được người phù hợp, có mối quan hệ hay kết hôn trong bất kỳ thời gian nào. HEART giúp bạn nhìn rõ mình và có bộ tiêu chí để lựa chọn, nhưng không thay thế việc gặp gỡ và xây dựng mối quan hệ. Kết quả của mỗi người khác nhau và phụ thuộc vào nhiều yếu tố, trong đó có chính sự thực hành của bạn.</p>
+<p>Nội dung chỉ mang tính giáo dục và khai vấn, không thay thế trị liệu tâm lý, tư vấn y khoa hoặc pháp lý. Nếu bạn đang ở trong mối quan hệ có bạo lực, đe dọa hoặc gây nguy hiểm cho bản thân, hãy tìm đến sự hỗ trợ chuyên môn và cơ quan có thẩm quyền ngay.</p>
 <h2>9. Lời chứng thực</h2>
-<p>Chia sẻ của học viên trên trang là kết quả cá nhân, được đăng khi họ đồng ý. Không phải kết quả điển hình và không đại diện cho tất cả mọi người. Đã có sự đồng ý của học viên cho từng chia sẻ được đăng.</p>
+<p>Chia sẻ của học viên trên trang là trải nghiệm cá nhân của từng người, được đăng khi họ đồng ý. Không phải kết quả điển hình và không đại diện cho kết quả của tất cả mọi người. Trước khi đăng, chúng tôi xin phép từng người và che thông tin cá nhân không cần thiết.</p>
+<h2>10. Sở hữu trí tuệ</h2>
+<p>Video, ebook, slide, tài liệu, mô hình HEART và nội dung trên trang thuộc quyền sở hữu của My Phương. Bạn được sử dụng theo đúng mục 6, không được sao chép, chỉnh sửa hay dùng cho mục đích thương mại khi chưa có sự đồng ý bằng văn bản.</p>
+<h2>11. Công cụ của bên thứ ba</h2>
+<p>HEART sử dụng Zalo để vận hành nhóm và gửi thông báo, email để gửi link truy cập, dịch vụ chuyển khoản QR để xác nhận thanh toán, và nền tảng lưu trữ video. Chúng tôi không liên kết với các đơn vị này. Bạn tự chịu trách nhiệm tuân thủ điều khoản của từng nền tảng khi sử dụng.</p>
+<h2>12. Liên hệ, phản ánh và khiếu nại</h2>
+<p>Email: <span class="ph" data-ph="email hỗ trợ chờ điền">email hỗ trợ chờ điền</span> · Zalo: <span class="ph" data-ph="số Zalo chờ điền">số Zalo chờ điền</span></p>
+<ol>
+<li>Bạn gửi phản ánh hoặc khiếu nại qua email hoặc Zalo ở trên, ghi rõ mã đơn (nếu có), nội dung và bằng chứng kèm theo.</li>
+<li>Chúng tôi xác nhận đã nhận trong 02 ngày làm việc và trả lời kết quả giải quyết trong 07 ngày làm việc kể từ khi nhận đủ thông tin.</li>
+<li>Nếu chưa đồng ý với kết quả, hai bên tiếp tục thương lượng, hòa giải. Bạn có quyền yêu cầu cơ quan quản lý nhà nước về bảo vệ quyền lợi người tiêu dùng hỗ trợ, hoặc khởi kiện tại tòa án theo quy định pháp luật.</li>
+</ol>
+<h2>13. Giới hạn trách nhiệm, luật áp dụng, thay đổi</h2>
+<p>Trong phạm vi pháp luật cho phép, trách nhiệm của chúng tôi với mỗi đơn hàng không vượt quá số tiền bạn đã trả cho đơn hàng đó. Điều khoản này không giới hạn các quyền của người tiêu dùng theo pháp luật về bảo vệ quyền lợi người tiêu dùng. Điều khoản áp dụng theo pháp luật Việt Nam.</p>
+<p>Điều khoản có thể được cập nhật; ngày cập nhật ghi ở đầu trang. Điều khoản có hiệu lực tại thời điểm bạn đặt đơn và áp dụng cho đơn đó.</p>
 
-<h2>10. Thay đổi điều khoản</h2>
-<p>Điều khoản có thể được cập nhật. Ngày cập nhật ghi ở đầu trang. Điều khoản áp dụng theo thời điểm bạn đặt đơn.</p>
-
-<h2>11. Liên hệ và khiếu nại</h2>
-<p>Email: <span class="ph">[email hỗ trợ]</span> · Zalo: <span class="ph">[số Zalo]</span></p>
-<p>Khi có phản ánh, bạn gửi qua email hoặc Zalo, ghi rõ mã đơn, nội dung và bằng chứng nếu có. Chúng tôi xác nhận đã nhận trong <span class="ph">[số]</span> ngày làm việc và trả lời kết quả trong <span class="ph">[số]</span> ngày làm việc. Nếu chưa đồng ý, bạn có quyền yêu cầu cơ quan quản lý về bảo vệ quyền lợi người tiêu dùng hỗ trợ, hoặc khởi kiện theo pháp luật Việt Nam.</p>
 </div></main>
-<footer><div class="wrap">
-<nav><a href="dieu-khoan-HEART.html">Điều khoản sử dụng</a><a href="chinh-sach-bao-mat-HEART.html">Chính sách bảo mật</a><a href="chinh-sach-hoan-tien-HEART.html">Chính sách hoàn tiền</a></nav>
-<p>Nội dung mang tính giáo dục và khai vấn, không thay thế trị liệu tâm lý, tư vấn y khoa hoặc pháp lý.</p>
-<p>© 2026 My Phương · Happiness Coach</p>
+<footer class="foot"><div class="wrap wide">
+  <div class="disc" role="note" aria-label="Miễn trừ trách nhiệm">
+  <p><span class="sum">Kết quả không điển hình · Không cam kết tìm được bạn đời · Nội dung chỉ nhằm chia sẻ thông tin và khai vấn</span></p>
+  <p><b>Về sản phẩm.</b> HEART là sản phẩm thông tin điện tử gồm video ghi sẵn, ebook, buổi live hỏi đáp và nhóm Zalo đồng hành. Đây không phải khóa học có học phần, kiểm tra hay cấp chứng chỉ.</p>
+  <p><b>Về nội dung.</b> HEART là chương trình phát triển bản thân và khai vấn, không phải trị liệu tâm lý. Nội dung không thay thế chẩn đoán, tư vấn hay điều trị y khoa, tâm lý hoặc pháp lý.</p>
+  <p><b>Lời chứng thực.</b> Chia sẻ của học viên là trải nghiệm cá nhân, được đăng khi họ đồng ý, không phải kết quả điển hình và không đại diện cho tất cả mọi người.</p>
+  <p>Trang này không thuộc Facebook và không được Facebook hay Meta Platforms, Inc. bảo trợ hay chứng thực dưới bất kỳ hình thức nào. Facebook là thương hiệu của Meta Platforms, Inc. HEART không liên kết và không được bảo trợ bởi Zalo, Google hay các nền tảng khác được nhắc tới; các tên này thuộc về chủ sở hữu tương ứng.</p>
+  </div>
+  <nav class="foot-links" aria-label="Chính sách"><a href="dieu-khoan-HEART.html" aria-current="page">Điều khoản</a><a href="chinh-sach-bao-mat-HEART.html">Bảo mật</a><a href="chinh-sach-hoan-tien-HEART.html">Hoàn tiền</a></nav>
+  <p class="copy">© 2026 My Phương · Happiness Coach</p>
 </div></footer>
+<script>
+const CONFIG = {
+  PREVIEW: true,                    // đổi thành false trước khi đăng. true: chỗ còn trống hiện khung nét đứt
+  OWNER: { name: '', id: '', address: '' }, // [CẦN BỔ SUNG] tên cá nhân hoặc hộ kinh doanh đứng tên bán, mã số thuế, địa chỉ
+  SUPPORT_EMAIL: '',                // [CẦN BỔ SUNG] email hỗ trợ
+  SUPPORT_ZALO: ''                  // [CẦN BỔ SUNG] số Zalo hỗ trợ
+};
+(function () {
+  const has = v => !(v === undefined || v === null || v === '');
+  const get = p => p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), CONFIG);
+  document.documentElement.classList.toggle('is-preview', CONFIG.PREVIEW === true);
+  document.querySelectorAll('[data-need]').forEach(el => {
+    el.hidden = !(CONFIG.PREVIEW || el.dataset.need.split('|').some(k => has(get(k))));
+  });
+  document.querySelectorAll('[data-cfg]').forEach(el => {
+    const v = get(el.dataset.cfg), f = el.dataset.fmt;
+    if (has(v)) {
+      if (f === 'mail') { el.href = 'mailto:' + v; el.textContent = v; }
+      else if (f === 'zalo') { el.href = 'https://zalo.me/' + String(v).replace(/\D/g, ''); if (!el.dataset.keep) el.textContent = v; }
+      else el.textContent = v;
+    } else if (CONFIG.PREVIEW) { el.textContent = el.dataset.ph || 'chờ điền'; el.classList.add('ph'); el.removeAttribute('href'); }
+    else el.hidden = true;
+  });
+})();
+
+</script>
 </body>
 </html>
