@@ -222,7 +222,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
 <section class="section-white" style="padding:40px 0">
   <!-- THANH TOÁN ĐẦU TRANG -->
 <div class="wrap" style="padding:0 0 40px">
-    <form class="order-box" id="dat-hang" onsubmit="event.preventDefault();window.location.href='/heart/dang-ky.html';">
+    <form class="order-box" id="dat-hang" onsubmit="event.preventDefault();try{sessionStorage.setItem('heartLead',JSON.stringify({name:this.ten.value,email:this.email.value,phone:this.sdt.value}));}catch(e){}window.location.href='/heart/dang-ky.html';">
       <div>
         <p class="eyebrow">Gói HEART</p>
         <h2 style="margin:0 0 10px">Chọn đúng bạn đời từ trí tuệ và trái tim</h2>
@@ -288,7 +288,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
         <div class="gia-price">397.000đ</div>
         <p class="gia-note">Thanh toán một lần. Không phí hằng tháng.<br><span style="font-size:13px;opacity:.85;display:block">Ưu đãi ra mắt dịp Lễ Giáng sinh: từ 25/12 đến 27/12/2026 là 397.000đ. Từ 28/12 đến 31/12/2026 là 567.000đ. Từ 1/1/2027 là 789.000đ.</span><span style="font-size:13px;opacity:.85">Trọn bộ HEART, bao gồm buổi live hỏi đáp và hướng dẫn xây bộ tiêu chí.</span></p>
         <div class="total"><span>Tổng cộng</span><span id="total">397.000đ</span></div>
-        <a class="buy" href="/heart/dang-ky.html" style="display:block;text-align:center;text-decoration:none">Có, mình lấy với 397K →</a>
+        <a class="buy" href="/heart/dang-ky.html" style="display:block;text-align:center;text-decoration:none" onclick="var f=document.getElementById('dat-hang');if(f&&!(f.ten.value&&f.email.value&&f.sdt.value)){event.preventDefault();f.scrollIntoView({behavior:'smooth',block:'center'});f.ten.focus();}else if(f){event.preventDefault();try{sessionStorage.setItem('heartLead',JSON.stringify({name:f.ten.value,email:f.email.value,phone:f.sdt.value}));}catch(e){}window.location.href='/heart/dang-ky.html';}">Có, mình lấy với 397K →</a>
         <p style="text-align:center;margin:14px 0 0"><a href="#lo-trinh" style="color:var(--deep);font-weight:700;text-decoration:underline">Xem chi tiết Lộ trình HEART ↓</a></p>
         <div class="gia-guarantee-box"><p class="gia-tag-line" style="margin:0 0 6px">Cam kết</p><p class="gia-guarantee-title">Hoàn tiền 100% trong 14 ngày</p><p class="gia-guarantee" style="margin:0">Không hợp thì nhắn mình một tin là được hoàn tiền, không cần lý do.</p></div>
       </div>
@@ -827,9 +827,9 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
     <h2 class="center">Câu Hỏi Thường Gặp</h2>
     <details><summary>Sau khi xem xong, có chắc mình sẽ gặp được người phù hợp không?</summary><p>Phương không thể hứa điều đó, và cũng không ai làm được. Điều HEART giúp bạn là nhìn rõ mình hơn, biết mình đang cần gì và nhận ra những dấu hiệu quan trọng ở một người. Khi bạn đã chọn lọc rõ ràng, việc gặp gỡ sẽ có định hướng hơn. Còn việc gặp đúng người vẫn cần thời gian, và cần chính sự hiện diện, cởi mở của bạn.</p></details>
     <details><summary>Mình đã đọc và xem rất nhiều về tình yêu rồi. Có gì khác?</summary><p>Khác biệt nằm ở chỗ: thay vì nghe thêm nhiều lời khuyên kiểu "nên chọn người thế này, tránh người thế kia", bạn có một hệ thống để nhận diện. HEART không chỉ đưa ra danh sách dấu hiệu. Nó giúp bạn nhìn hành vi của một người theo thời gian, đối chiếu với điều bạn thật sự cần, và hiểu mình đang đứng ở đâu trong mối quan hệ để biết bước tiếp theo. Nhờ vậy, bạn không bị cuốn theo từng hành vi đơn lẻ.</p></details>
-    <details><summary>Tôi xem chậm thì sao?</summary><p><span class="hl">Mọi video đã ghi sẵn, bạn xem lại bất cứ lúc nào trong 12 tháng kể từ ngày mở truy cập đầy đủ.</span></p></details>
-    <details><summary>Tôi bận, không có giờ cố định thì xem được không?</summary><p>Được. Toàn bộ nội dung là video ghi sẵn. Bạn xem khi rảnh, theo thứ tự hoặc mở phần đang cần.</p></details>
-    <details><summary>Tôi chưa biết mình đang ở đâu, có cần đang hẹn hò không?</summary><p>Không cần. Hành trình phù hợp dù bạn độc thân hay đang tìm hiểu một người.</p></details>
+    <details><summary>Nếu mình xem chậm một chút thì có sao không?</summary><p><span class="hl">Mọi video đã ghi sẵn, bạn xem lại bất cứ lúc nào trong 12 tháng kể từ ngày mở truy cập đầy đủ.</span></p></details>
+    <details><summary>Nếu mình bận, không có giờ cố định thì có xem được không?</summary><p>Được. Toàn bộ nội dung là video ghi sẵn. Bạn xem khi rảnh, theo thứ tự hoặc mở phần đang cần.</p></details>
+    <details><summary>Nếu mình chưa rõ mình đang ở giai đoạn nào, có cần đang hẹn hò không?</summary><p>Không cần. Hành trình phù hợp dù bạn độc thân hay đang tìm hiểu một người.</p></details>
     <details><summary>Nhận bộ video qua đâu?</summary><p>Sau khi thanh toán thành công, bạn hãy nán lại: trang sẽ tự chuyển ngay sang bộ video, cộng đồng và tài liệu mua kèm (nếu bạn có chọn). Nếu bạn thoát ra sớm thì sẽ chỉ nhận qua email.</p><p>Email đầu tiên có thể rơi vào Quảng cáo, Spam hoặc Cập nhật thay vì Hộp thư chính, và email Phương gửi lại cũng sẽ rơi vào đó. Bạn hãy chủ động mở từng hòm thư để tìm, đừng chỉ gõ vào thanh tìm kiếm.</p></details>
     <details><summary>Phần 03 HEART mở khi nào?</summary><p>Phần 03 HEART mở truy cập từ ngày 10/01/2027. Các phần còn lại và tài liệu được gửi ngay sau khi thanh toán, bạn có thể xem trước.</p></details>
     <details><summary>Tài liệu thực hành mua thêm khác gì ebook quà tặng?</summary><p>Ebook quà tặng và tài liệu Bản đồ cảm xúc đi kèm mọi đơn. Tài liệu thực hành Bộ tiêu chí lựa chọn bạn đời bằng trái tim và trí tuệ là phần mua thêm, có 48 trang bài tập để bạn tự xây bộ tiêu chí của mình.</p></details>
