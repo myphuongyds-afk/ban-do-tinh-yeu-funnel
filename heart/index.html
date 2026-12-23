@@ -190,8 +190,10 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
 </style>
 <style>.hl{font-weight:700;color:var(--rose)}</style>
 <style>
-.shot{display:block;width:100%;height:420px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 10px 26px rgba(198,93,123,.08);margin:0}
-@media (max-width:640px){.shot{height:360px}}
+.shot{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 10px 26px rgba(198,93,123,.08);margin:0}
+.fb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px;margin:0 auto;align-items:start}
+.fb-stack{display:flex;flex-direction:column;gap:16px;max-width:520px;margin:22px auto 0}
+@media (max-width:640px){.fb-grid{grid-template-columns:minmax(0,1fr)}.fb-stack{max-width:100%}}
 </style>
 </head>
 <body>
@@ -352,6 +354,8 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
         <p>Hai bạn có thể trò chuyện hàng giờ về những ước mơ, những điều cả hai tin tưởng và dự định cho tương lai. Cũng có khi, chỉ đơn giản là kể nhau nghe một câu chuyện vui nơi công sở, một món ăn ngon vừa khám phá hay một điều thú vị tình cờ gặp trên đường. Giữa hai người luôn có sự đồng điệu, gần gũi và cảm giác được thấu hiểu, ngay cả trong những điều bình dị nhất.</p>
         <p>Sau một ngày dài, bạn được trở về nhà, một mái ấm bình yên, ấm êm và vững chãi, nơi có người bạn đời luôn yêu thương, thấu hiểu và đồng hành cùng bạn. Hai người cùng chuẩn bị bữa tối, chia sẻ những câu chuyện trong ngày, đôi khi cùng cười vì một điều rất nhỏ. Bạn có thể gác lại những bộn bề bên ngoài, thả lỏng và tận hưởng cảm giác bình yên khi được ở bên người mình yêu thương.</p>
         <p>Trong vòng tay anh ấy, bạn cảm nhận được mình thực sự có một nơi để thuộc về. Bạn được là chính mình, không cần gồng lên, không cần cố tỏ ra mạnh mẽ hay che giấu những cảm xúc thật. Bạn được mềm mại, được nghỉ ngơi, được tự do theo đuổi những điều mình yêu thích và được yêu thương ngay cả khi không hoàn hảo. Bạn cảm thấy an toàn, được lắng nghe, trân trọng và đón nhận. Bởi bạn biết rằng, dù ngoài kia có bao nhiêu bộn bề, hai người vẫn luôn có nhau để sẻ chia, nâng đỡ và cùng nhau đi qua những thăng trầm của cuộc sống.</p>
+        <p><span class="hl">Và đây chính xác là những gì Phương đang trải qua trong mối quan hệ hiện tại với chồng của mình.</span></p>
+        <p>Và bạn cũng có thể có được điều đó, không phải là một ước mơ xa xôi.</p>
       </div>
     </div>
   </div>
@@ -475,7 +479,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
     </div>
     </div>
     <div style="margin:36px auto 0;max-width:820px">
-      <img src="/heart/hinh/dieu-phuong-nhan-gui-ban.jpg" alt="Điều Phương nhắn gửi bạn: Bạn xứng đáng được rạng rỡ là chính mình, bên người bạn yêu thương, sống cuộc đời đẹp nhất" loading="lazy" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 12px 32px rgba(198,93,123,.12)">
+      <img src="/heart/hinh/dieu-phuong-nhan-gui-ban-v2.jpg" alt="Điều Phương nhắn gửi bạn: Bạn xứng đáng được rạng rỡ là chính mình, bên người bạn yêu thương, sống cuộc đời đẹp nhất" loading="lazy" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 12px 32px rgba(198,93,123,.12)">
     </div>
   </div>
 </section>
@@ -511,7 +515,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
       </div>
     </div>
 
-    <div style="margin:22px auto 0;max-width:420px;text-align:center">
+    <div class="fb-stack" style="text-align:center">
       <img class="shot" src="/heart/feedback/phan-hoi-20.jpg" alt="Tin nhắn của Thy sau buổi chia sẻ Phần 01" loading="lazy">
       <p style="margin:12px 0 0;font-size:14px;color:var(--muted);font-style:italic">Tin nhắn của Thy sau buổi chia sẻ Phần 01</p>
     </div>
@@ -545,11 +549,11 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
       </div>
     </div>
 
-    <div style="margin:22px auto 0;max-width:420px;text-align:center">
+    <div class="fb-stack" style="text-align:center">
       <img class="shot" src="/heart/feedback/phan-hoi-21.jpg" alt="Tin nhắn của người tham gia cùng Phương sau buổi chia sẻ Phần 02" loading="lazy">
     </div>
 
-    <div style="margin:22px auto 0;max-width:420px;display:flex;flex-direction:column;gap:16px">
+    <div class="fb-stack">
       <img class="shot" src="/heart/feedback/hoc2-1.jpg" alt="Tin nhắn của người tham gia cùng Phương sau buổi chia sẻ 2" loading="lazy">
       <img class="shot" src="/heart/feedback/hoc2-2.jpg" alt="Tin nhắn của người tham gia cùng Phương sau buổi chia sẻ 2" loading="lazy">
       <img class="shot" src="/heart/feedback/hoc2-3.jpg" alt="Tin nhắn của người tham gia cùng Phương sau buổi chia sẻ 2" loading="lazy">
@@ -593,14 +597,14 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
     
     </div>
 
-        <div style="margin:22px auto 0;max-width:420px;text-align:center">
+        <div class="fb-stack" style="text-align:center">
       <img class="shot" src="/heart/feedback/phan-hoi-23.jpg" alt="Tin nhắn của người tham gia cùng Phương sau buổi chia sẻ HEART" loading="lazy">
     </div>
 
     <div class="phase" style="margin-top:22px">
       <h3 class="center" style="margin-bottom:6px">Mọi người nói gì sau buổi chia sẻ</h3>
       <p class="center" style="max-width:680px;margin:0 auto 22px;color:var(--muted)">Chia sẻ tin nhắn thật của các bạn tham gia.</p>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:820px;margin:0 auto">
+      <div class="fb-grid">
         <img class="shot" src="/heart/feedback/phan-hoi-24.jpg" alt="Tin nhắn sau buổi chia sẻ" loading="lazy">
         <img class="shot" src="/heart/feedback/phan-hoi-25.webp" alt="Tin nhắn sau buổi chia sẻ" loading="lazy">
         <img class="shot" src="/heart/feedback/phan-hoi-26.webp" alt="Tin nhắn sau buổi chia sẻ" loading="lazy">
@@ -632,7 +636,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
         </div>
       </div>
     </div>
-    <div style="margin:22px auto 0;max-width:420px;display:flex;flex-direction:column;gap:16px">
+    <div class="fb-stack">
       <img class="shot" src="/heart/feedback/phan4-1.jpg" alt="Tin nhắn sau buổi chia sẻ Phần 04" loading="lazy">
       <img class="shot" src="/heart/feedback/phan4-2.jpg" alt="Tin nhắn sau buổi chia sẻ Phần 04" loading="lazy">
       <img class="shot" src="/heart/feedback/phan4-3.jpg" alt="Tin nhắn sau buổi chia sẻ Phần 04" loading="lazy">
@@ -642,7 +646,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
     <div class="feedback-gallery" id="cam-nhan" style="margin-top:40px">
       <h3 class="center" style="margin-bottom:6px">Cảm nhận từ các buổi chia sẻ</h3>
       <p class="center" style="max-width:680px;margin:0 auto 22px;color:var(--muted)">Những tin nhắn và ghi chú sau buổi chia sẻ, được người tham gia cùng Phương đồng ý chia sẻ.</p>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:820px;margin:0 auto">
+      <div class="fb-grid">
       <img class="shot" src="/heart/feedback/img-3379.jpg" alt="Cảm nhận của người tham gia cùng Phương" loading="lazy">
       <img class="shot" src="/heart/feedback/img-3691.jpg" alt="Cảm nhận của người tham gia cùng Phương" loading="lazy">
       <img class="shot" src="/heart/feedback/img-3692.jpg" alt="Cảm nhận của người tham gia cùng Phương" loading="lazy">
@@ -801,7 +805,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
         </table>
       </div>
       <p><strong>Và có lẽ, điều đáng tiếc nhất là:</strong> bạn không chỉ mất đi những gì đã bỏ ra cho một mối quan hệ không phù hợp, mà còn có thể đánh mất những cơ hội đẹp đẽ mà mình hoàn toàn có thể tạo dựng trong chính khoảng thời gian ấy.</p>
-      <p><span class="hl">Bạn có một lựa chọn khác tốt hơn rất nhiều:</span> dành vài buổi tối để nhìn rõ mình, rồi đi qua ba chìa khóa để chọn đúng người. Không rủi ro, có cam kết hoàn tiền 14 ngày.</p>
+      <p><span class="hl">Bạn có một lựa chọn khác tốt hơn rất nhiều:</span> chỉ cần khoảng 30 phút mỗi ngày trong vòng 14 ngày là có thể xem hết nội dung, để nhìn rõ mình, rồi đi qua ba chìa khóa để chọn đúng người. Không rủi ro, có cam kết hoàn tiền 14 ngày.</p>
       <p><a class="btn-solid" href="#gia">Giữ suất 397K →</a></p>
     </div>
   </div>
@@ -824,7 +828,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
   <div class="wrap narrow">
     <p class="eyebrow center">Miễn trừ trách nhiệm</p>
     <div style="font-size:15px;line-height:1.75;color:var(--muted)">
-      <p>"Bản Đồ Tình Yêu" và các sản phẩm đi kèm là sản phẩm thông tin điện tử do My Phương - Happiness Coach tạo ra và vận hành, gồm video hướng dẫn, video chia sẻ trải nghiệm và kiến thức, buổi chia sẻ trực tuyến, không gian trao đổi dưới hình thức nhóm, và văn bản tài liệu. Đây không phải khóa học: không cấp chứng chỉ hay chứng nhận. Đây cũng không phải lời khuyên đầu tư, tài chính, pháp lý hay y khoa. Nội dung là chia sẻ từ kinh nghiệm cá nhân của Phương và các tài liệu nghiên cứu, không thay thế cho tư vấn chuyên môn của bác sĩ, luật sư hay chuyên gia tâm lý khi bạn cần.</p>
+      <p>"HEART" và các sản phẩm đi kèm là sản phẩm thông tin điện tử do My Phương - Happiness Coach tạo ra và vận hành, gồm video hướng dẫn, video chia sẻ trải nghiệm và kiến thức, buổi chia sẻ trực tuyến, không gian trao đổi dưới hình thức nhóm, và văn bản tài liệu. Đây không phải khóa học: không cấp chứng chỉ hay chứng nhận. Đây cũng không phải lời khuyên đầu tư, tài chính, pháp lý hay y khoa. Nội dung là chia sẻ từ kinh nghiệm cá nhân của Phương và các tài liệu nghiên cứu, không thay thế cho tư vấn chuyên môn của bác sĩ, luật sư hay chuyên gia tâm lý khi bạn cần.</p>
       <p>Phương tạo ra HEART để giúp những người độc thân muốn chọn đúng bạn đời, nhìn nhận bản thân rõ hơn và xây dựng mối quan hệ lành mạnh, hạnh phúc. Phương tin vào giá trị thực sự, sự nỗ lực và sự chuyển hóa từ bên trong.</p>
       <p>Tuy nhiên, Phương không thể và sẽ không bao giờ đảm bảo kết quả về tình cảm, hôn nhân hay thu nhập từ các kiến thức, hướng dẫn và công cụ trong HEART.</p>
       <p>Kết quả của mỗi người sẽ khác nhau, phụ thuộc vào nhiều yếu tố như sự cam kết, nỗ lực, hoàn cảnh cá nhân và đôi khi cả sự may mắn. Bất kỳ ví dụ hay câu chuyện nào được chia sẻ đều là từ kinh nghiệm cá nhân của Phương và những người đã áp dụng kiến thức tương tự.</p>
