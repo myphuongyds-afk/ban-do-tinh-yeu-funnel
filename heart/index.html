@@ -34,7 +34,7 @@ strong{font-weight:600}
 .script.rose{color:var(--rose)}
 .pull{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--deep);border-left:3px solid var(--rose);padding-left:20px;margin:26px 0}
 /* top bar */
-.topbar{position:sticky;top:0;z-index:10;background:var(--rose);color:var(--white);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;box-shadow:0 4px 18px rgba(162,69,101,.25)}
+.topbar{position:sticky;top:36px;z-index:10;background:var(--rose);color:var(--white);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;box-shadow:0 4px 18px rgba(162,69,101,.25)}
 .topbar .brand{font-family:var(--serif);font-size:17px;line-height:1.2}
 .topbar .brand small{display:block;font-family:var(--sans);font-size:12px;opacity:.85;letter-spacing:.04em}
 .topbar .note{font-size:13.5px;opacity:.95}
@@ -113,7 +113,7 @@ strong{font-weight:600}
 .gia-item strong{display:block;font-size:15.5px;color:var(--ink)}
 .gia-item span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 .gia-item em{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);font-weight:700;white-space:nowrap;padding-top:3px}
-.gia-panel{text-align:center;position:sticky;top:90px}
+.gia-panel{text-align:center;position:sticky;top:110px}
 .gia-price{font-family:var(--serif);font-size:48px;color:var(--deep);line-height:1.1;margin:14px 0 6px}
 .gia-note{font-size:14px;color:var(--muted);margin:0 0 20px}
 .gia-guarantee{font-size:13px;color:var(--muted);margin:16px 0 0}
@@ -167,7 +167,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
 .order-box .small a{color:var(--deep)}
 @media (max-width:900px){.order-box{grid-template-columns:1fr;padding:26px}}
 
-.flash-bar{background:linear-gradient(90deg,#A24565,#C65D7B);color:#fff;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600;padding:9px 0;position:relative;z-index:20}
+.flash-bar{background:linear-gradient(90deg,#A24565,#C65D7B);color:#fff;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600;height:36px;display:flex;align-items:center;position:sticky;top:0;z-index:30}
 .flash-track{display:inline-block;width:max-content;animation:flash-scroll 24s linear infinite}
 .flash-track span{display:inline-block;padding:0 36px}
 @keyframes flash-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -237,7 +237,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
           <span><b style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--deep);color:var(--deep);font-size:12px;margin-right:6px">2</b>Chuyển khoản</span>
           <span><b style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--deep);color:var(--deep);font-size:12px;margin-right:6px">3</b>Vào nhóm Zalo</span>
         </div>
-        <p class="small">Bằng cách đăng ký, bạn đồng ý với <a href="chinh-sach-bao-mat-HEART.html">Chính sách bảo mật</a> và <a href="dieu-khoan-HEART.html">Điều khoản dịch vụ</a>.</p>
+        <p class="small">Bằng cách đăng ký, bạn đồng ý với <a href="/heart/chinh-sach-bao-mat-HEART.html">Chính sách bảo mật</a> và <a href="/heart/dieu-khoan-HEART.html">Điều khoản dịch vụ</a>.</p>
       </div>
     </form>
   </div>
@@ -391,6 +391,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
       <p>Khi hiểu rõ những điều này, bạn sẽ có một hệ quy chiếu để quan sát, tìm hiểu và đánh giá sự phù hợp, thay vì chỉ để những rung động ban đầu quyết định hướng đi của mình.</p>
       <p>Điều đó không có nghĩa là biến tình yêu thành một danh sách kiểm tra cứng nhắc hay vội vàng đánh giá một người ngay từ lần gặp đầu tiên. Đó là cách bạn giữ được sự cởi mở của trái tim, đồng thời không đánh mất sự sáng suốt khi lựa chọn.</p>
       <p>Bạn vẫn có thể rung động, vẫn có thể tận hưởng những khoảnh khắc đẹp của tình yêu, nhưng bạn không còn phải phó mặc những quyết định quan trọng cho cảm xúc nhất thời.</p>
+      <div class="facts-box" style="background:var(--white);border:1px solid var(--line);border-radius:18px;padding:30px 28px;margin:28px 0;box-shadow:0 12px 32px rgba(198,93,123,.08)">
       <h4>3 sự thật có thể thay đổi cách bạn lựa chọn tình yêu</h4>
       <p><strong>1. Không có một hình mẫu bạn đời hoàn hảo dành cho tất cả mọi người.</strong><br>Mỗi người có hệ giá trị, nhu cầu tình cảm, định hướng sống và trải nghiệm riêng. Vì vậy, người phù hợp với người khác chưa chắc đã phù hợp với bạn. Điều quan trọng là hiểu rõ bản thân để xác định đâu là sự phù hợp thực sự với cuộc sống mình mong muốn.</p>
       <p><strong>2. Khi có tiêu chí rõ ràng, bạn sẽ biết mình cần quan sát điều gì.</strong><br>Một bộ tiêu chí phù hợp giúp bạn nhìn nhận đối phương có cơ sở hơn: không chỉ qua lời nói hay cảm xúc ban đầu, mà còn qua hành động, cách ứng xử, sự tương đồng trong giá trị sống và tính nhất quán theo thời gian. Nhờ đó, bạn có thể nhận diện những điểm phù hợp, khác biệt và đưa ra quyết định có ý thức hơn.</p>
@@ -399,6 +400,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
       <p>Đó cũng chính là lý do Phương phát triển <strong>HEART</strong> Model, mô hình 5 tiêu chí giúp bạn lựa chọn người bạn đời bằng cả trái tim và trí tuệ.</p>
       <p>Thông qua <strong>HEART</strong>, bạn sẽ từng bước làm rõ điều gì thực sự quan trọng với mình, xây dựng bộ tiêu chí lựa chọn bạn đời phù hợp và học cách ứng dụng những tiêu chí ấy trong hành trình tìm hiểu, hẹn hò và xây dựng mối quan hệ.</p>
       <p><strong>Bởi Phương tin rằng:</strong> bạn không cần tìm kiếm một người hoàn hảo. Bạn cần hiểu rõ mình đang tìm kiếm điều gì, biết cách nhận diện sự phù hợp và đủ sáng suốt để lựa chọn người có thể cùng mình xây dựng một tình yêu hạnh phúc, bền vững.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -502,9 +504,6 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
       <p style="margin:12px 0 0;font-size:14px;color:var(--muted);font-style:italic">Tin nhắn của Thy sau buổi chia sẻ Phần 01</p>
     </div>
 
-    <div style="margin:22px auto 0;max-width:420px;text-align:center">
-      <img src="/heart/feedback/hoc1-cam-on.png" alt="Tin nhắn cảm ơn sau buổi chia sẻ 1" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block;box-shadow:0 12px 30px rgba(61,34,34,.10)">
-    </div>
 
     <div class="phase">
       <div class="phase-two">
@@ -810,10 +809,10 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
 </section>
 <footer>
   <div class="wrap">
-    <p>My Phương · Happiness Coach</p>
+    <p>© 2026 My Phương - Happiness Coach. All rights reserved.</p>
     <p>Lưu ý: <strong>HEART</strong> là chương trình phát triển bản thân, không phải chương trình trị liệu tâm lý. Nội dung không thay thế cho việc chẩn đoán, tư vấn hay điều trị y khoa, tâm lý từ bác sĩ hoặc chuyên gia có chuyên môn. Kết quả của mỗi người có thể khác nhau.</p>
-    <p>Bảo mật thông tin: thông tin bạn cung cấp khi đăng ký chỉ được dùng để xác nhận đăng ký, gửi tài liệu và hỗ trợ bạn; không được bán hay dùng cho mục đích khác. Chi tiết tại <a href="chinh-sach-bao-mat-HEART.html">Chính sách bảo mật</a>, <a href="dieu-khoan-HEART.html">Điều khoản dịch vụ</a> và <a href="chinh-sach-hoan-tien-HEART.html">Chính sách hoàn tiền</a>.</p>
-    <p><a href="chinh-sach-bao-mat-HEART.html">Chính sách bảo mật</a> · <a href="dieu-khoan-HEART.html">Điều khoản dịch vụ</a> · <a href="chinh-sach-hoan-tien-HEART.html">Chính sách hoàn tiền</a></p>
+    <p>Bảo mật thông tin: thông tin bạn cung cấp khi đăng ký chỉ được dùng để xác nhận đăng ký, gửi tài liệu và hỗ trợ bạn; không được bán hay dùng cho mục đích khác. Chi tiết tại <a href="/heart/chinh-sach-bao-mat-HEART.html">Chính sách bảo mật</a>, <a href="/heart/dieu-khoan-HEART.html">Điều khoản dịch vụ</a> và <a href="/heart/chinh-sach-hoan-tien-HEART.html">Chính sách hoàn tiền</a>.</p>
+    <p><a href="/heart/chinh-sach-bao-mat-HEART.html">Chính sách bảo mật</a> · <a href="/heart/dieu-khoan-HEART.html">Điều khoản dịch vụ</a> · <a href="/heart/chinh-sach-hoan-tien-HEART.html">Chính sách hoàn tiền</a></p>
   </div>
 </footer>
 <script>
