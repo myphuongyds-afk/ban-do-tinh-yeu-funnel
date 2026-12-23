@@ -171,7 +171,9 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
 .flash-track{display:inline-block;width:max-content;animation:flash-scroll 24s linear infinite}
 .flash-track span{display:inline-block;padding:0 36px}
 @keyframes flash-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.flash-track{animation:none}}
+@keyframes xmas-twinkle{0%,100%{opacity:1;text-shadow:0 0 0 rgba(255,255,255,0)}50%{opacity:.8;text-shadow:0 0 10px rgba(255,236,190,.9)}}
+.flash-track span.xmas{animation:xmas-twinkle 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.flash-track{animation:none}.flash-track span.xmas{animation:none}}
 .subnav{background:var(--soft);border-bottom:1px solid var(--line)}
 .subnav-in{display:flex;justify-content:center;gap:6px;overflow-x:auto;padding:8px 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .subnav-in::-webkit-scrollbar{display:none}
@@ -197,7 +199,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px;background:var(--cr
 </style>
 </head>
 <body>
-<div class="flash-bar" role="status" aria-label="Flash sale Giáng sinh"><div class="flash-track"><span>✦ Ưu đãi ra mắt dịp Lễ Giáng sinh duy nhất từ 25/12-27/12 : HEART trọn bộ chỉ 397.000đ, từ 28/12-31/12: 567K ✦</span><span>✦ Ưu đãi ra mắt dịp Lễ Giáng sinh duy nhất từ 25/12-27/12 : HEART trọn bộ chỉ 397.000đ, từ 28/12-31/12: 567K ✦</span></div></div>
+<div class="flash-bar" role="status" aria-label="Flash sale Giáng sinh"><div class="flash-track"><span class="xmas">🎄 Ưu đãi ra mắt dịp Lễ Giáng sinh duy nhất từ 25/12-27/12 : HEART trọn bộ chỉ 397.000đ, từ 28/12-31/12: 567K 🎅</span><span class="xmas">🎄 Ưu đãi ra mắt dịp Lễ Giáng sinh duy nhất từ 25/12-27/12 : HEART trọn bộ chỉ 397.000đ, từ 28/12-31/12: 567K 🎅</span></div></div>
 <!-- THANH ĐẦU TRANG CỐ ĐỊNH -->
 <div class="topbar">
   <div class="brand">HEART <small>Chọn đúng bạn đời từ trí tuệ và trái tim</small></div>
