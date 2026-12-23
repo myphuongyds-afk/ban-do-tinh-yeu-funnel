@@ -90,7 +90,11 @@
       <div><h3>Ebook 02: Để kiến tạo may mắn trong tình yêu</h3><p>Quà tặng đi kèm.</p></div>
       <a class="btn ghost" href="/heart/tai-lieu/ebook-02-kien-tao-may-man-trong-tinh-yeu.pdf" target="_blank" rel="noopener">Tải về</a>
     </div>
-    <div class="card">
+    <div class="card" id="cardDiag" hidden>
+      <div><h3>Bộ công cụ chẩn đoán năng lực xây dựng mối quan hệ hạnh phúc</h3><p>Chẩn đoán chuyên sâu, giúp bạn nhìn rõ con đường chuyển hóa phù hợp với chính mình.</p></div>
+      <a class="btn" href="https://workshop.coachmyphuong.com/chan-doan-chuyen-sau" target="_blank" rel="noopener">Mở bộ công cụ</a>
+    </div>
+    <div class="card" id="cardEbookTC" hidden>
       <div><h3>Ebook Tiêu Chuẩn Lựa Chọn Bạn Đời Từ Trái Tim</h3><p>Dành cho bạn đã chọn mua thêm.</p></div>
       <a class="btn ghost" href="/heart/tai-lieu/ebook-tieu-chuan-ban-doi-tu-trai-tim.pdf" target="_blank" rel="noopener">Tải về</a>
     </div>
@@ -111,7 +115,9 @@
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbynTO1DjkO_VBwgnXUFVwVRxmJqXWO_MWKylSxXYLTdwxNoEy3boMt-8EwLDCtUOsjSXg/exec';
   const HEART_OPEN = new Date('2027-01-10T00:00:00+07:00');
 
-  function showContent(){
+  function showContent(bump2, bump1){
+    document.getElementById('cardEbookTC').hidden = !bump2;
+    document.getElementById('cardDiag').hidden = !bump1;
     document.getElementById('gate').hidden = true;
     document.getElementById('content').hidden = false;
     const open = new Date() >= HEART_OPEN;
@@ -121,6 +127,8 @@
     window.scrollTo(0,0);
   }
 
+  // Chỉ xem thử trên máy local (không có tác dụng trên trang công khai)
+  if (['127.0.0.1','localhost'].includes(location.hostname) && new URLSearchParams(location.search).get('xem') === '1') { showContent(new URLSearchParams(location.search).get('bump') === '1', new URLSearchParams(location.search).get('diag') === '1'); }
   document.getElementById('gateForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const id = document.getElementById('orderId').value.trim();
@@ -129,7 +137,7 @@
     try {
       const res = await fetch(GAS_URL + '?action=getStatus&orderId=' + encodeURIComponent(id));
       const data = await res.json();
-      if (data.success && data.status === 'PAID') { showContent(); }
+      if (data.success && data.status === 'PAID') { showContent(data.bump2 === true, data.bump1 === true); }
       else if (data.status === 'PENDING') { msg.textContent = 'Đơn của bạn chưa được xác nhận thanh toán. Nếu vừa chuyển khoản, bạn chờ vài phút rồi thử lại.'; }
       else { msg.textContent = 'Không tìm thấy đơn này. Kiểm tra lại mã đơn trong email xác nhận.'; }
     } catch (err) {
