@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>HEART · Khu vực học viên · My Phương</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400..600;1,400..600&family=Manrope:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#3A1E2A;--rose:#C65D7B;--deep:#A24565;--muted:#6E5458;--light:#F7E4E3;--soft:#FFF8F6;--line:rgba(58,30,42,.12);--serif:'Noto Serif',serif;--sans:'Manrope',sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--soft);line-height:1.6}
+  header{background:var(--rose);color:#fff;padding:18px 20px}
+  header .wrap{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  header b{font-family:var(--serif);font-size:20px}
+  header span{font-size:13px;opacity:.9}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 20px}
+  h1{font-family:var(--serif);font-size:28px;margin:0 0 8px}
+  h2{font-family:var(--serif);font-size:22px;margin:36px 0 14px}
+  .muted{color:var(--muted);font-size:15px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .card h3{font-family:var(--serif);font-size:18px;margin:0 0 4px}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .btn{display:inline-block;background:var(--rose);color:#fff;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+  .btn.ghost{background:transparent;color:var(--deep);border:1px solid var(--rose)}
+  .btn[aria-disabled="true"]{background:#d9c3c8;pointer-events:none}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--light);color:var(--deep)}
+  .gate{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;max-width:520px}
+  label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+  input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit}
+  .gate button{margin-top:16px;background:var(--rose);color:#fff;border:0;padding:12px 22px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+  .msg{margin-top:12px;font-size:14px;color:var(--deep);min-height:20px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding:0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <b>HEART</b><span>Khu vực học viên · My Phương</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Bước 1: nhập mã đơn -->
+  <section id="gate">
+    <h1>Vào khu vực học viên</h1>
+    <p class="muted">Nhập mã đơn trong email xác nhận để xem video và tài liệu của bạn.</p>
+    <div class="gate">
+      <form id="gateForm">
+        <label for="orderId">Mã đơn</label>
+        <input id="orderId" name="orderId" placeholder="Ví dụ: HT2612231530123" required autocomplete="off">
+        <button type="submit">Xem nội dung</button>
+        <div class="msg" id="gateMsg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Bước 2: nội dung -->
+  <section id="content" hidden>
+    <h1>Chào bạn, đây là nội dung HEART</h1>
+    <p class="muted">Video và tài liệu nằm ở đây. Bạn có thể xem lại bất cứ lúc nào trong thời gian truy cập.</p>
+
+    <h2>Video</h2>
+    <div class="card">
+      <div><h3>Phần 01 · DIAGNOSE</h3><p>Chẩn đoán vì sao bạn chưa có mối quan hệ như ý.</p></div>
+      <div style="display:flex;gap:10px;align-items:center"><span class="tag">Đã mở</span><a class="btn" href="https://youtu.be/ca_TxhFqj_w" target="_blank" rel="noopener">Xem video</a></div>
+    </div>
+    <div class="card">
+      <div><h3>Phần 02 · BECOMING</h3><p>Trở thành phiên bản mình mong muốn trong tình yêu.</p></div>
+      <div style="display:flex;gap:10px;align-items:center"><span class="tag">Đã mở</span><a class="btn" href="https://youtu.be/BltSneI4LkA" target="_blank" rel="noopener">Xem video</a></div>
+    </div>
+    <div class="card">
+      <div><h3>Phần 03 · HEART</h3><p>Thiết lập bộ tiêu chuẩn chọn bạn đời từ trí tuệ và trái tim.</p></div>
+      <div style="display:flex;gap:10px;align-items:center"><span class="tag" id="heartTag">Mở truy cập ngày 10.01.2027</span><a class="btn" id="heartBtn" aria-disabled="true" href="[CẦN ĐIỀN: link video Phần 03]" target="_blank" rel="noopener">Xem video</a></div>
+    </div>
+    <div class="card">
+      <div><h3>Phần 04 · PRESENCE</h3><p>Hiện diện đúng nơi để tăng cơ hội gặp người phù hợp.</p></div>
+      <div style="display:flex;gap:10px;align-items:center"><span class="tag">Đã mở</span><a class="btn" href="https://youtu.be/JGcVQxRtvI8" target="_blank" rel="noopener">Xem video</a></div>
+    </div>
+
+    <h2>Tài liệu</h2>
+    <div class="card">
+      <div><h3>Ebook 01: Để người bạn đời tương lai tìm thấy bạn</h3><p>Quà tặng đi kèm.</p></div>
+      <a class="btn ghost" href="/heart/tai-lieu/ebook-01-de-nguoi-ban-doi-tuong-lai-tim-thay-ban.pdf" target="_blank" rel="noopener">Tải về</a>
+    </div>
+    <div class="card">
+      <div><h3>Ebook 02: Để kiến tạo may mắn trong tình yêu</h3><p>Quà tặng đi kèm.</p></div>
+      <a class="btn ghost" href="/heart/tai-lieu/ebook-02-kien-tao-may-man-trong-tinh-yeu.pdf" target="_blank" rel="noopener">Tải về</a>
+    </div>
+    <div class="card">
+      <div><h3>Ebook Tiêu Chuẩn Lựa Chọn Bạn Đời Từ Trái Tim</h3><p>Dành cho bạn đã chọn mua thêm.</p></div>
+      <a class="btn ghost" href="/heart/tai-lieu/ebook-tieu-chuan-ban-doi-tu-trai-tim.pdf" target="_blank" rel="noopener">Tải về</a>
+    </div>
+    <div class="card">
+      <div><h3>Tài liệu: Bản đồ cảm xúc trong tình yêu</h3><p>Quà tặng đi kèm.</p></div>
+      <a class="btn ghost" href="/heart/tai-lieu/tai-lieu-ban-do-cam-xuc-trong-tinh-yeu.pdf" target="_blank" rel="noopener">Tải về</a>
+    </div>
+
+    <h2>Nhóm đồng hành</h2>
+    <div class="card">
+      <div><h3>Nhóm Zalo HEART</h3><p>Trao đổi với các bạn cùng hành trình.</p></div>
+      <a class="btn" href="https://zalo.me/g/an7gydkq5e5unxv3o2zu" target="_blank" rel="noopener">Vào nhóm</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbynTO1DjkO_VBwgnXUFVwVRxmJqXWO_MWKylSxXYLTdwxNoEy3boMt-8EwLDCtUOsjSXg/exec';
+  const HEART_OPEN = new Date('2027-01-10T00:00:00+07:00');
+
+  function showContent(){
+    document.getElementById('gate').hidden = true;
+    document.getElementById('content').hidden = false;
+    const open = new Date() >= HEART_OPEN;
+    const btn = document.getElementById('heartBtn');
+    const tag = document.getElementById('heartTag');
+    if (open) { btn.setAttribute('aria-disabled','false'); tag.textContent = 'Đã mở'; }
+    window.scrollTo(0,0);
+  }
+
+  document.getElementById('gateForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('orderId').value.trim();
+    const msg = document.getElementById('gateMsg');
+    msg.textContent = 'Đang kiểm tra đơn...';
+    try {
+      const res = await fetch(GAS_URL + '?action=getStatus&orderId=' + encodeURIComponent(id));
+      const data = await res.json();
+      if (data.success && data.status === 'PAID') { showContent(); }
+      else if (data.status === 'PENDING') { msg.textContent = 'Đơn của bạn chưa được xác nhận thanh toán. Nếu vừa chuyển khoản, bạn chờ vài phút rồi thử lại.'; }
+      else { msg.textContent = 'Không tìm thấy đơn này. Kiểm tra lại mã đơn trong email xác nhận.'; }
+    } catch (err) {
+      msg.textContent = 'Chưa kết nối được. Bạn thử lại sau ít phút.';
+    }
+  });
+</script>
+</body>
+</html>
