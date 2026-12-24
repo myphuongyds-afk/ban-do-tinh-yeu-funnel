@@ -1,7 +1,7 @@
 // Trạm trung gian nhận webhook SePay cho HEART, rồi chuyển tiếp sang Apps Script bằng GET.
 // Lý do: Apps Script trả 302 khi nhận POST, SePay coi 302 là lỗi. GET được Apps Script xử lý ổn định.
 // Khóa ?key= do Apps Script kiểm tra. Kết quả của Apps Script được trả lại trong phần phản hồi.
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbynTO1DjkO_VBwgnXUFVwVRxmJqXWO_MWKylSxXYLTdwxNoEy3boMt-8EwLDCtUOsjSXg/exec';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwhcFZbMSiPocvG18UZAj9uGtMVgC9vyKn6zhM4sJPZkrDOWVPnaJqjToAE27eHFim6dA/exec';
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
