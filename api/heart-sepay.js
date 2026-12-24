@@ -1,6 +1,6 @@
-// Trạm trung gian nhận webhook SePay cho HEART, rồi chuyển tiếp sang Apps Script.
-// Lý do: Apps Script trả 302 khi nhận POST, SePay coi 302 là lỗi nên không gửi được.
-// Hàm này luôn trả 200 cho SePay sau khi đã chuyển tiếp. Khóa ?key= do Apps Script kiểm tra.
+// Trạm trung gian nhận webhook SePay cho HEART, rồi chuyển tiếp sang Apps Script bằng GET.
+// Lý do: Apps Script trả 302 khi nhận POST, SePay coi 302 là lỗi. GET được Apps Script xử lý ổn định.
+// Khóa ?key= do Apps Script kiểm tra. Kết quả của Apps Script được trả lại trong phần phản hồi.
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbynTO1DjkO_VBwgnXUFVwVRxmJqXWO_MWKylSxXYLTdwxNoEy3boMt-8EwLDCtUOsjSXg/exec';
 
 module.exports = async (req, res) => {
@@ -8,17 +8,24 @@ module.exports = async (req, res) => {
     res.status(200).json({ service: 'HEART webhook relay' });
     return;
   }
+  let body = req.body;
+  if (typeof body === 'string') {
+    try { body = JSON.parse(body); } catch (e) { body = {}; }
+  }
+  body = body || {};
   const key = (req.query && req.query.key) || '';
-  const payload = typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {});
+  const params = new URLSearchParams({
+    action: 'sepay',
+    key: key,
+    transferType: String(body.transferType || ''),
+    content: String(body.content || ''),
+    transferAmount: String(body.transferAmount || 0),
+    id: String(body.id || ''),
+  });
   try {
-    const r = await fetch(GAS_URL + '?key=' + encodeURIComponent(key), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: payload,
-      redirect: 'follow',
-    });
-    await r.text();
-    res.status(200).json({ forwarded: true });
+    const r = await fetch(GAS_URL + '?' + params.toString(), { method: 'GET', redirect: 'follow' });
+    const text = await r.text();
+    res.status(200).json({ forwarded: true, gas: text.slice(0, 300) });
   } catch (e) {
     res.status(500).json({ forwarded: false });
   }
