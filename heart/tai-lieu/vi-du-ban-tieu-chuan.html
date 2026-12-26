@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEART · Ví dụ: Thảo và bản tiêu chuẩn của cô ấy</title>
+<style>
+  :root{ --ink:#2b1a1f; --muted:#7a5b63; --rose:#C65D7B; --deep:#7b1e3a; --paper:#fffaf7; --line:#e0c3cb; --soft:#fbf1f4; }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#f3e9ec;font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;color:var(--ink)}
+  .page{width:210mm;height:297mm;margin:20px auto;background:var(--paper);padding:13mm 15mm 9mm;box-shadow:0 6px 24px rgba(123,30,58,.12);display:flex;flex-direction:column;overflow:hidden}
+  h1{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:23px;margin:0 0 2px;color:var(--deep);text-align:center}
+  .sub{font-size:11.5px;color:var(--muted);margin:0 0 6px;text-align:center}
+  .demo{background:var(--soft);border-left:3px solid var(--rose);padding:6px 10px;font-size:11.2px;line-height:1.45;margin:0 0 8px}
+  h2{font-size:14.5px;color:var(--deep);margin:9px 0 4px;border-bottom:2px solid var(--line);padding-bottom:3px}
+  h3{font-size:12.8px;color:var(--deep);margin:7px 0 3px}
+  p{font-size:11.8px;line-height:1.5;margin:0 0 5px}
+  .hint{font-size:11px;color:var(--muted);line-height:1.45;margin:0 0 5px}
+  .fill{font-style:italic}
+  .tick{font-size:11.8px;line-height:1.6;margin:0 0 2px}
+  .box{display:inline-block;width:11px;height:11px;border:1px solid var(--deep);margin-right:6px;vertical-align:-1px;background:#fff;text-align:center;font-size:9px;line-height:9px;color:#fff}
+  .on{background:var(--deep)}
+  .test{background:var(--soft);border-left:3px solid var(--rose);padding:6px 10px;font-size:11.3px;line-height:1.45;margin:4px 0 6px}
+  table.t{width:100%;border-collapse:collapse;margin:3px 0 6px}
+  table.t th{text-align:left;font-size:11px;color:var(--deep);border-bottom:2px solid var(--line);padding:4px 6px 4px 0;font-weight:600;vertical-align:bottom}
+  table.t td{border-bottom:1px solid var(--line);padding:4px 8px 4px 0;font-size:11px;line-height:1.4;vertical-align:top}
+  ul.fl{margin:2px 0 5px 18px;padding:0;font-size:11.8px;line-height:1.5}
+  .foot{margin-top:auto;padding-top:6px;font-size:10.8px;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid var(--line)}
+  @media print{
+    html,body{background:#fff}
+    .page{margin:0;box-shadow:none;width:210mm;height:297mm;page-break-after:always;break-after:page}
+    .page:last-child{page-break-after:auto;break-after:auto}
+    @page{size:A4;margin:0}
+  }
+</style>
+</head>
+<body>
+
+<!-- TRANG 1: THẢO, BƯỚC 1 VÀ BƯỚC 2 -->
+<div class="page">
+  <h1>Bản tiêu chuẩn của tôi</h1>
+  <p class="sub">Ví dụ cụ thể · Thảo, 29 tuổi · Thông tin giả định để minh họa</p>
+  <div class="demo"><b>Về Thảo:</b> kế toán ở một công ty xây dựng tại Đà Nẵng, sống một mình, bố mẹ ở Quảng Nam. Hai năm trước Thảo có một mối quan hệ mà người kia hay kiểm tra điện thoại và bỏ đi khi hai người bất đồng. Giờ Thảo muốn kết hôn trong hai đến ba năm, và tìm một người có thể cùng bàn bạc.</div>
+
+  <h2>Bước 1 · Viết ra tất cả mong muốn</h2>
+  <p class="hint">Lấy ý từ người yêu cũ, crush, những người xung quanh và những cặp đôi mình ngưỡng mộ. Với người yêu cũ, Thảo viết điều không thích rồi lấy điều ngược lại.</p>
+  <ul class="fl">
+    <li class="fill">Anh ấy nhìn mình khi mình nói chuyện, và đặt điện thoại xuống lúc ăn.</li>
+    <li class="fill">Nói thật với mình, kể cả khi chuyện khó nói như tiền bạc hay bố mẹ.</li>
+    <li class="fill">Bình tĩnh khi cãi nhau, và hẹn lại nói chuyện khi cả hai đã bình tĩnh.</li>
+    <li class="fill">Tôn trọng riêng tư và các mối quan hệ của mình.</li>
+    <li class="fill">Cùng định hướng: kết hôn trong hai đến ba năm, có con sau đó.</li>
+    <li class="fill">Quản lý tiền bạc có kế hoạch, và tự lo được phần của mình.</li>
+    <li class="fill">Cùng đi du lịch mỗi năm một chuyến, dù gần hay xa.</li>
+    <li class="fill">Biết nấu vài món đơn giản, thích nấu ăn cùng mình cuối tuần.</li>
+    <li class="fill">Thích đọc sách, có sách để trò chuyện.</li>
+    <li class="fill">Không đánh, không đe dọa khi bất đồng.</li>
+  </ul>
+
+  <h2>Bước 2 · Hỏi sâu để tìm nhu cầu thật</h2>
+  <table class="t">
+    <tr><th style="width:31%">Mong muốn</th><th style="width:37%">Thảo muốn điều này vì sao?</th><th>Nhu cầu thật đằng sau</th></tr>
+    <tr><td class="fill">Nhìn mình khi nói chuyện</td><td class="fill">Mình từng ngồi nói mà người kia cứ cầm điện thoại. Mình thấy mình không quan trọng.</td><td class="fill">Được trân trọng, được lắng nghe</td></tr>
+    <tr><td class="fill">Nói thật, kể cả khi khó nói</td><td class="fill">Mình không muốn đoán ý người ấy, đoán mãi thấy mệt</td><td class="fill">An toàn về cảm xúc, không sống trong nghi ngờ</td></tr>
+    <tr><td class="fill">Bình tĩnh khi cãi nhau, hẹn lại nói chuyện</td><td class="fill">Mình từng bị bỏ lại giữa đường vì cãi nhau. Lần đó mình sợ.</td><td class="fill">Bình yên khi có bất đồng</td></tr>
+    <tr><td class="fill">Tôn trọng riêng tư và các mối quan hệ của mình</td><td class="fill">Mình có bạn thân từ đại học, và mình muốn giữ họ</td><td class="fill">Được là chính mình</td></tr>
+    <tr><td class="fill">Cùng định hướng kết hôn và có con</td><td class="fill">Mình muốn có gia đình ổn định trước tuổi 32</td><td class="fill">Cùng đi về một hướng, không lệch nhau về tương lai</td></tr>
+    <tr><td class="fill">Quản lý tiền bạc có kế hoạch</td><td class="fill">Mình đã lo tiền nhà một mình, không muốn gánh thêm nợ</td><td class="fill">Cảm giác an toàn về tài chính</td></tr>
+    <tr><td class="fill">Cùng đi du lịch mỗi năm</td><td class="fill">Mình thích được nghỉ ngơi và có kỷ niệm chung</td><td class="fill">Vui, gần nhau hơn</td></tr>
+    <tr><td class="fill">Biết nấu ăn, cùng nấu cuối tuần</td><td class="fill">Mình thích những buổi tối giản dị ở nhà</td><td class="fill">Được đồng hành trong việc nhỏ</td></tr>
+    <tr><td class="fill">Không đánh, không đe dọa khi bất đồng</td><td class="fill">Mình cần cảm thấy an toàn về thể chất khi có chuyện lớn xảy ra</td><td class="fill">An toàn về thể chất và lời nói</td></tr>
+  </table>
+
+  <div class="foot"><span>Tên: Thảo (giả định)</span><span>Ngày: 26/12/2026</span></div>
+</div>
+
+<!-- TRANG 2: BƯỚC 3, HAI TẦNG -->
+<div class="page">
+  <h2 style="margin-top:0">Bước 3 · Phân loại: Bắt buộc hoặc Mong muốn</h2>
+  <p class="hint">Chỉ có hai tầng. Ô đậm là tiêu chí Thảo tick.</p>
+
+  <h3>Bắt buộc (Must-have)</h3>
+  <p class="hint"><b>Định nghĩa:</b> phẩm chất hoặc nhu cầu nền tảng. Thiếu đi, mình không thể cam kết lâu dài, dù người ấy có đủ mọi điều khác.</p>
+  <div class="test"><b>Câu kiểm tra:</b> nếu anh ấy có đủ 100% những điều còn lại, nhưng thiếu đúng điều này, mình có chấp nhận được không? Thảo trả lời không cho năm dòng dưới đây.</div>
+  <p class="tick"><span class="box on">✓</span>Thiếu đi, mình không thể cam kết lâu dài</p>
+  <p class="tick"><span class="box on">✓</span>Liên quan đến an toàn, sự tôn trọng, sự trung thực, lòng chung thủy hoặc hướng hôn nhân</p>
+  <p class="tick"><span class="box on">✓</span>Nhìn thấy được qua hành vi hằng ngày</p>
+
+  <h3>Mong muốn (Want)</h3>
+  <p class="hint"><b>Định nghĩa:</b> điều làm cuộc sống chung thêm vui và đẹp. Có thì tốt, không có vẫn ổn.</p>
+  <p class="tick"><span class="box on">✓</span>Có thì tốt, không có vẫn hạnh phúc</p>
+  <p class="tick"><span class="box on">✓</span>Có thể đạt được theo nhiều cách khác nhau</p>
+  <p class="hint" style="margin-top:4px">Ví dụ: "Cùng đi du lịch mỗi năm", "Biết nấu ăn, cùng nấu cuối tuần", "Thích đọc sách" đều tick đủ hai ô.</p>
+
+  <div class="foot"><span>Tên: Thảo (giả định)</span><span>Ngày: 26/12/2026</span></div>
+</div>
+
+<!-- TRANG 3: BẢN TIÊU CHUẨN CỦA THẢO -->
+<div class="page">
+  <h1 style="font-size:21px">Bản tiêu chuẩn của Thảo</h1>
+  <p class="sub">Kết quả sau khi phân loại · Thông tin giả định</p>
+
+  <h2>Bắt buộc</h2>
+  <ul class="fl">
+    <li><b>Điềm tĩnh:</b> bình tĩnh khi cãi nhau, và hẹn lại nói chuyện khi cả hai đã bình tĩnh.</li>
+    <li><b>Trung thực:</b> nói thật, kể cả về tiền bạc và bố mẹ.</li>
+    <li><b>Tôn trọng:</b> tôn trọng riêng tư và các mối quan hệ của mình.</li>
+    <li><b>Cùng định hướng hôn nhân:</b> kết hôn trong hai đến ba năm, và cùng bàn chuyện con cái.</li>
+    <li><b>An toàn về thể chất và lời nói:</b> không đánh, không đẩy, không đập đồ và không đe dọa mình, kể cả khi bất đồng. <span class="fill">Mình dừng lại ngay khi việc này xảy ra một lần.</span></li>
+    <li><b>Quyền tự quyết của mình:</b> công việc, tiền bạc, bạn bè và quyết định về cơ thể thuộc về mình. <span class="fill">Mình dừng lại khi người ấy lặp lại việc quyết thay sau khi mình đã nói không.</span></li>
+  </ul>
+
+  <h2>Mong muốn</h2>
+  <ul class="fl">
+    <li>Quản lý tiền bạc có kế hoạch, tự lo được phần của mình.</li>
+    <li>Cùng đi du lịch mỗi năm một chuyến.</li>
+    <li>Biết nấu vài món, thích nấu ăn cùng mình cuối tuần.</li>
+    <li>Thích đọc sách.</li>
+  </ul>
+
+  <h2>Khi nào dùng và cập nhật</h2>
+  <p class="hint">Thảo mang bản này khi đi gặp người mới. Đọc lại sau một tháng hoặc sau ba buổi gặp. Ngày cập nhật: 26/12/2026.</p>
+
+  <div class="foot"><span>Tên: Thảo (giả định)</span><span>Ngày cập nhật: 26/12/2026</span></div>
+</div>
+
+</body>
+</html>
