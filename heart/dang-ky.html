@@ -177,7 +177,7 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
         <li>Video HEART cùng ba phần quà: DIAGNOSE, BECOMING, PRESENCE</li>
         <li>Ebook 01: Để người bạn đời tương lai tìm thấy bạn</li>
         <li>Ebook 02: Để kiến tạo may mắn trong tình yêu</li>
-        <li>Tài liệu: Bản đồ cảm xúc trong tình yêu ứng dụng theo mô hình HEART</li>
+
         <li>Hướng dẫn xây dựng bản tiêu chuẩn bạn đời lý tưởng (Your Ideal Mr Right)</li>
         <li>Buổi live 120 phút hỏi đáp</li>
         <li>Nhóm Zalo đồng hành</li>
@@ -255,6 +255,21 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
               </div>
             </div>
           </label>
+          <label class="bump" data-key="map">
+            <input type="checkbox" id="optMap">
+            <div class="bump-info">
+              <div class="bump-top">
+                <span class="bump-name">Bản đồ cảm xúc trong tình yêu ứng dụng theo mô hình HEART</span>
+                <span class="bump-price-wrap"><span class="bump-price">+99.000đ</span></span>
+              </div>
+              <div class="bump-desc">25 trang đi sâu vào chữ E trong HEART, giúp bạn lắng nghe cảm xúc và trực giác khi tìm hiểu một người.</div>
+              <div class="bump-benefits">
+                <div>• Phân biệt cảm giác bình yên với cảm giác bất an, phải gồng</div>
+                <div>• Nhận diện điều lấn cấn trong trực giác và cách rời đi khi thấy không an toàn</div>
+                <div>• Bộ câu hỏi tự soi để kiểm tra mình có đang được là chính mình khi ở bên người ấy</div>
+              </div>
+            </div>
+          </label>
         </div>
 
         <div style="margin:0 0 18px;text-align:center">
@@ -268,6 +283,7 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
         </div>
         <div class="summary">
           <div class="summary-row"><span>HEART · Trọn bộ</span><span id="base">457.000đ</span></div>
+          <div class="summary-row" id="rowMap" style="display:none"><span>Bản đồ cảm xúc trong tình yêu ứng dụng theo mô hình HEART</span><span>+99.000đ</span></div>
           <div class="summary-row" id="rowEbook" style="display:none"><span>Tài liệu thực hành: Bộ tiêu chí lựa chọn bạn đời bằng trái tim và trí tuệ</span><span>+149.000đ</span></div>
           <div class="summary-row" id="rowDiag" style="display:none"><span>Bộ công cụ chẩn đoán năng lực xây dựng mối quan hệ hạnh phúc</span><span>+149.000đ</span></div>
           <div class="summary-row summary-total"><span>Tổng</span><span id="total">99.000đ</span></div>
@@ -309,6 +325,7 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
   const BASE_PRICE = 457000;
   const DIAG_PRICE = 149000;
   const EBOOK_PRICE = 149000;
+  const MAP_PRICE = 99000;
   const BANK_ACCOUNT = '109006855197';
   const BANK_CODE = 'ICB';
 
@@ -335,6 +352,7 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
       promo: form.get('promo') || '',
       bump1: false,
       bump2: false,
+      bump3: false,
       totalAmount: BASE_PRICE
     };
 
@@ -382,6 +400,7 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
 
     const optDiag = document.getElementById('optDiag');
     const optEbook = document.getElementById('optEbook');
+    const optMap = document.getElementById('optMap');
 
     function syncCardStyles() {
       document.querySelectorAll('#step2Vip .bump').forEach(card => {
@@ -394,9 +413,11 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
       let total = BASE_PRICE - (order.discount || 0);
       let bump1 = false;
       let bump2 = false;
+      let bump3 = false;
       if (optDiag.checked) { total += DIAG_PRICE; bump1 = true; }
       if (optEbook.checked) { total += EBOOK_PRICE; bump2 = true; }
-      return { total, bump1, bump2 };
+      if (optMap.checked) { total += MAP_PRICE; bump3 = true; }
+      return { total, bump1, bump2, bump3 };
     }
 
     function updateQR(amount) {
@@ -406,26 +427,28 @@ src="https://www.facebook.com/tr?id=963547762772869&ev=PageView&noscript=1"
       document.getElementById('total').textContent = formatVnd(amount) + 'đ';
     }
 
-    async function updateOrderAPI(b1, b2, total) {
+    async function updateOrderAPI(b1, b2, b3, total) {
       try {
         await fetch(GAS_URL, {
           method: 'POST',
-          body: JSON.stringify({ action: 'updateOrder', orderId: order.orderId, data: { bump1: b1, bump2: b2, totalAmount: total } })
+          body: JSON.stringify({ action: 'updateOrder', orderId: order.orderId, data: { bump1: b1, bump2: b2, bump3: b3, totalAmount: total } })
         });
       } catch (err) { console.error('updateOrder failed', err); }
     }
 
     function refresh() {
-      const { total, bump1, bump2 } = calcTotal();
+      const { total, bump1, bump2, bump3 } = calcTotal();
       document.getElementById('rowDiag').style.display = optDiag.checked ? 'flex' : 'none';
       document.getElementById('rowEbook').style.display = optEbook.checked ? 'flex' : 'none';
+      document.getElementById('rowMap').style.display = optMap.checked ? 'flex' : 'none';
       syncCardStyles();
       updateQR(total);
-      updateOrderAPI(bump1, bump2, total);
+      updateOrderAPI(bump1, bump2, bump3, total);
     }
 
     optDiag.addEventListener('change', refresh);
     optEbook.addEventListener('change', refresh);
+    optMap.addEventListener('change', refresh);
 
     updateQR(BASE_PRICE - (order.discount || 0));
     syncCardStyles();
